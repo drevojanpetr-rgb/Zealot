@@ -30,7 +30,7 @@ public class PlayerMovement : MonoBehaviour
         transform.Translate(move * speed * Time.deltaTime, 0, 0);
 
         // Jump with Space
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (Keyboard.current.spaceKey.wasPressedThisFrame||Keyboard.current.upArrowKey.wasPressedThisFrame)
         {
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
