@@ -8,47 +8,41 @@ public class PlayerMovement : MonoBehaviour
 
 
     private Rigidbody2D rb;
+    private PlayerStats PlayerStats;
     private bool isGrounded = false;
+    private float horizontalInput=0f;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        PlayerStats = GetComponent<PlayerStats>();
     }
 
     void Update()
     {
-        float move = 0f;
+        if (Keyboard.current == null) return;
 
-        if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
-        {
-            move = -1f;
-        }
-
-        if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
-        {
-            move = 1f;
-        }
-
-        transform.Translate(move * speed * Time.deltaTime, 0, 0);
-
-        // Jump with Space
-        if (Keyboard.current.spaceKey.wasPressedThisFrame&&isGrounded)
+        horizontalInput = 0f;
+        if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;
+        if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) horizontalInput = 1f;
+        
+        if(Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
         {
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
     }
+
+    void MovementUpdate()
+    {
+        if(PlayerStats != null&&PlayerStats.isDashing)return;
+        rb.linearVelocity =  new Vector2 (horizontalInput * speed, rb.linearVelocity.y);
+    }
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-            isGrounded = true;
-        }
+        if (collision.gameObject.CompareTag("Ground")) isGrounded = true;
     }
 
     void OnCollisionExit2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-            isGrounded = false;
-        }
+        if (collision.gameObject.CompareTag("Ground")) isGrounded=false;
     }
 }
