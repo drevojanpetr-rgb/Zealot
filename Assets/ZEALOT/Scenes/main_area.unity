@@ -408,6 +408,8 @@ GameObject:
   - component: {fileID: 503613031}
   - component: {fileID: 503613030}
   - component: {fileID: 503613029}
+  - component: {fileID: 503613035}
+  - component: {fileID: 503613034}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -576,6 +578,36 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &503613034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503613028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e336ecdc698ffdd43b5fa5054a9369f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dash
+--- !u!114 &503613035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503613028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 283126f6b7f30ba48aabdeb6a0c10683, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  playerDashKey: 304
+  playerHasDash: 0
+  playerDashCount: 0
+  playerLastDashTime: 0
+  dashCount: 1
+  dashCooldown: 3
 --- !u!1 &535744900
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/ZEALOT/Scenes/Main Menu.unity
+    guid: 58b196608032fda41a2aeefd0fbdc2b6
+  - enabled: 1
+    path: Assets/ZEALOT/Scenes/main_area.unity
+    guid: a00dc0682bf70be46b7672eff07383c8
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:
