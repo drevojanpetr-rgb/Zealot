@@ -31,7 +31,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    void MovementUpdate()
+    void FixedUpdate()
     {
         if(PlayerStats != null&&PlayerStats.isDashing)return;
         rb.linearVelocity =  new Vector2 (horizontalInput * speed, rb.linearVelocity.y);
