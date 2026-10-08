@@ -14,18 +14,22 @@ public class Dash : MonoBehaviour
     private char lastKey = 'A';
     void Update()
     {
-        if (playerStats.dashCount > 0)
+        if (playerStats.playerDashCount > 0)
         {
             playerStats.playerHasDash = true;
+        }
+        else
+        {
+            playerStats.playerHasDash = false;
         }
         if (Input.GetKeyDown(playerStats.playerDashKey))
         {
             if(playerStats.playerHasDash)
             {
-                Debug.Log("GotHere");
+                Debug.Log("Dashes left: " + playerStats.playerDashCount);
                 float dashDirection = 0f;
-                if (Input.GetKey(KeyCode.D)) { dashDirection = 1f;}
-                else if (Input.GetKey(KeyCode.A)) { dashDirection = -1f; }
+                if (Input.GetKey(KeyCode.D)) { dashDirection = 1f;lastKey = 'D'; }
+                else if (Input.GetKey(KeyCode.A)) { dashDirection = -1f; lastKey = 'A'; }
                 else
                 {
                     if(lastKey=='D'){ dashDirection = 1f; }
@@ -35,7 +39,7 @@ public class Dash : MonoBehaviour
                 if (dashDirection != 0f)
                 {
                     Debug.Log("Dash");
-                    rb.linearVelocity = new Vector2(dashDirection * 30,0f);
+                    rb.linearVelocity = new Vector2(dashDirection * 15,0f);
                     playerStats.playerDashCount--;
                     playerStats.playerLastDashTime = Time.time;
                 }
