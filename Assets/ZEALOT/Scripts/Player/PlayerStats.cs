@@ -4,6 +4,13 @@ public class PlayerStats : MonoBehaviour
 {
     // Put ur shit here including controls
 
+    //STATES
+    public bool isDashing = false;
+ 
+
+
+
+  
 
     //dash
     public KeyCode playerDashKey = KeyCode.LeftShift;

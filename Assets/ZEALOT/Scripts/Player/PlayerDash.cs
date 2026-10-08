@@ -38,16 +38,23 @@ public class Dash : MonoBehaviour
 
                 if (dashDirection != 0f)
                 {
-                    Debug.Log("Dash");
+
                     rb.linearVelocity = new Vector2(dashDirection * 15,0f);
                     playerStats.playerDashCount--;
                     playerStats.playerLastDashTime = Time.time;
+
                 }
 
 
                 
             }
         }
+        if(Time.time - playerStats.playerLastDashTime > 0.3 )
+        {
+            rb.linearVelocity = new Vector2(0,0f);
+        }
+
+
         if (Time.time - playerStats.playerLastDashTime > playerStats.dashCooldown && playerStats.playerDashCount < playerStats.dashCount)
         {
             playerStats.playerDashCount++;
