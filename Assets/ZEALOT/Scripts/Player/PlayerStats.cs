@@ -18,6 +18,8 @@ public class PlayerStats : MonoBehaviour
     public short playerDashCount = 0;
     public float playerLastDashTime = 0;
 
+    public short dashSpeed = 20;
+    public double dashDuration = 0.3;
     public short dashCount = 1;
     public float dashCooldown = 3;
 
