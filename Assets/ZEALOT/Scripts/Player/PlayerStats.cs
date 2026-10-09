@@ -7,7 +7,7 @@ public class PlayerStats : MonoBehaviour
 
     //STATES
     public bool isDashing = false;
-
+    public bool hasDoubleJump = true;
 
 
 
@@ -22,6 +22,10 @@ public class PlayerStats : MonoBehaviour
     public Vector2 attackSize = new Vector2(1.5f, 1f);
 
 
+
+    //double jump
+    public float lastDoubleJumpTime = 0;
+    public float doubleJumpCooldown = 2;
 
 
     //dash

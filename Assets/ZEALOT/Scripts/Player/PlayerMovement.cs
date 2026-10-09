@@ -24,10 +24,24 @@ public class PlayerMovement : MonoBehaviour
         horizontalInput = 0f;
         if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;
         if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) horizontalInput = 1f;
-        
-        if(Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
+
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
         {
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+        }
+        else if (PlayerStats.hasDoubleJump&& Keyboard.current.spaceKey.wasPressedThisFrame) 
+        {
+            rb.linearVelocityY = 0f;
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            PlayerStats.hasDoubleJump = false;
+            PlayerStats.lastDoubleJumpTime = Time.time;
+            Debug.Log("DoubleJumped");
+        }
+        
+        if (Time.time - PlayerStats.lastDoubleJumpTime > PlayerStats.doubleJumpCooldown)
+        {
+            PlayerStats.hasDoubleJump = true;
+            PlayerStats.lastDoubleJumpTime = Time.time;
         }
     }
 
