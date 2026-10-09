@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
@@ -6,11 +7,22 @@ public class PlayerStats : MonoBehaviour
 
     //STATES
     public bool isDashing = false;
- 
 
 
 
-  
+
+
+    //attacking
+    public KeyCode playerAttackKey = KeyCode.Mouse0;
+    public float playerLastAttackTime = 0;
+
+
+    public short attackCooldown = 1;
+    public short attackDamage = 1;
+    public Vector2 attackSize = new Vector2(1.5f, 1f);
+
+
+
 
     //dash
     public KeyCode playerDashKey = KeyCode.LeftShift;
