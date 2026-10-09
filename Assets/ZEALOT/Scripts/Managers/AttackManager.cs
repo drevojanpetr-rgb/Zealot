@@ -5,6 +5,7 @@ public class AttackManager : MonoBehaviour
     public void AttackStationary(Vector2 AttackCenter, Vector2 AttackSize, float damage)
     {
         Debug.Log("attacked");
+
         Collider2D[] targetHits = Physics2D.OverlapBoxAll(AttackCenter, AttackSize, 0f);
 
         foreach (Collider2D target in targetHits)
@@ -15,6 +16,7 @@ public class AttackManager : MonoBehaviour
 
             if (targetHealth != null)
             {
+                Debug.Log("Has HealthManager");
                 targetHealth.TakeDamage(damage);
             }
         }
