@@ -47,7 +47,7 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        if(PlayerStats != null&&PlayerStats.isDashing)return;
+        if(PlayerStats != null&& PlayerStats.currentState == PlayerStats.States.isDashing)return;
         rb.linearVelocity =  new Vector2 (horizontalInput * speed, rb.linearVelocity.y);
     }
     void OnCollisionEnter2D(Collision2D collision)
