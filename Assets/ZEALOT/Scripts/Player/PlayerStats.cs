@@ -12,6 +12,7 @@ public class PlayerStats : MonoBehaviour
         isFree,
         isAttacking,
         isDashing,
+
     }
     public States currentState = States.isFree;
 
@@ -26,11 +27,13 @@ public class PlayerStats : MonoBehaviour
 
     public Movement lastMove = Movement.right;
 
+
     //moving
     public KeyCode jumpButton = KeyCode.Space;
     public KeyCode moveRight = KeyCode.D;
     public KeyCode moveLeft = KeyCode.A;
     public KeyCode moveDown = KeyCode.S;
+
 
     //attacking
     public KeyCode playerAttackKey = KeyCode.Mouse0;
@@ -60,24 +63,60 @@ public class PlayerStats : MonoBehaviour
     public float dashCooldown = 3;
 
 
+
+
+
+
+
+
+
+    private float lastJumpTime = 0;
+    private bool lastFlatMoveD = true;
     void Update()
     {
-        if (Input.GetKeyDown(moveLeft))
+
+
+        //last move dir
+
+
+        if (Input.GetKey(jumpButton))
         {
-            lastMove = Movement.left;
-        }
-        if (Input.GetKeyDown(moveRight))
-        {
-            lastMove = Movement.right;
-        }
-        if (Input.GetKeyDown(jumpButton))
-        {
+            Debug.Log("Changed to jump");
             lastMove = Movement.up;
+            lastJumpTime = Time.time;
         }
-        if (Input.GetKey(moveDown))
+        else
         {
-            lastMove = Movement.down;
+            if (Input.GetKey(moveLeft))
+            {
+                lastMove = Movement.left;
+                lastFlatMoveD = false;
+            }
+            if (Input.GetKey(moveRight))
+            {
+                lastMove = Movement.right;
+                lastFlatMoveD = true;
+            }
+
+            if (Input.GetKey(moveDown))
+            {
+                lastMove = Movement.down;
+            }
         }
+
+        if ((lastMove == Movement.up || lastMove == Movement.down) && Time.time > lastJumpTime + 0.5  && lastMove == Movement.up) //cuz it would be wierd if it stayed up
+        {
+
+            if (lastFlatMoveD)
+            {
+                lastMove = Movement.right;
+            }
+            else
+            {
+                lastMove = Movement.left;
+            }
+        }
+        Debug.Log("after check and change : " + lastMove);
     }
 
 }

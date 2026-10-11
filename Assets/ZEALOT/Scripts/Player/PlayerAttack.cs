@@ -14,18 +14,30 @@ public class PlayerAttack : MonoBehaviour
         attackManager = GetComponent<AttackManager>();
     }
 
-    private char lastDir = 'A';
-    private float lastJump = 0;
+    
     void Update()
     {
-        if(Input.GetKeyDown(playerStats.playerAttackKey))
+        if (Input.GetKey(playerStats.playerAttackKey) && Time.time - playerStats.playerLastAttackTime > playerStats.attackCooldown)
         {
-            if(playerStats.currentState == PlayerStats.States.isFree && Time.time - playerStats.playerLastAttackTime < playerStats.attackCooldown)
+
+            Vector2 attackOffset = Vector2.zero;
+            switch (playerStats.lastMove)
             {
-
+                case PlayerStats.Movement.left:
+                    attackOffset = new Vector2(-1f, 0f);
+                    break;
+                case PlayerStats.Movement.right:
+                    attackOffset = new Vector2(1f, 0f);
+                    break;
+                case PlayerStats.Movement.up:
+                    attackOffset = new Vector2(0f, 1f);
+                    break;
+                case PlayerStats.Movement.down:
+                    attackOffset = new Vector2(0f, -1f);
+                    break;
             }
-
-
+            Vector2 attackCenter = (Vector2)transform.position + attackOffset;
+            attackManager.AttackStationary(attackCenter, playerStats.attackSize, 1);
         }
 
     }

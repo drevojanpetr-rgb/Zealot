@@ -11,7 +11,7 @@ public class Dash : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
-    private char lastKey = 'A';
+
 
     void Update()
     {   //dash
@@ -19,20 +19,13 @@ public class Dash : MonoBehaviour
        {
             if (playerStats.currentState == PlayerStats.States.isFree)
             {
-                if (playerStats.playerDashCount > 0 && Time.time - playerStats.playerLastDashTime > playerStats.dashDuration+0.2)
+                if (playerStats.playerDashCount > 0 && Time.time - playerStats.playerLastDashTime > playerStats.dashDuration+0.15)
                 {
-                    Debug.Log("almostDashed");
-                    float dashDir = 0f;
-                    if (Input.GetKey(KeyCode.D)){ lastKey = 'D';dashDir = 1f; }
-                    else if (Input.GetKey(KeyCode.A)){ lastKey = 'A';dashDir = -1f; }
-                    else
-                    {
-                        if (lastKey == 'D'){ dashDir = 1f; }
-                        else{ dashDir = -1f; }
-                    }
+                    float dashDir = 0f;  
+                        if (playerStats.lastFlatMove == PlayerStats.Movement.right){ dashDir = 1f; }
+                        else if(playerStats.lastFlatMove == PlayerStats.Movement.left){ dashDir = -1f; }
                     if (dashDir != 0f)
                     {
-                        Debug.Log("dashed");
                         rb.linearVelocity = new Vector2(dashDir * playerStats.dashSpeed, 0f);
                         playerStats.playerDashCount--;
                         playerStats.currentState = PlayerStats.States.isDashing;
