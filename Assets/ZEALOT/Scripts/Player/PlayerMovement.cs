@@ -6,10 +6,14 @@ public class PlayerMovement : MonoBehaviour
     public float speed = 5f;
     public float jumpForce = 10f;
 
+    public Transform groundCheck;
+    public float groundCheckRadius = 0.2f;
+    public LayerMask groundLayer;
+    private bool isGrounded;
 
     private Rigidbody2D rb;
     private PlayerStats PlayerStats;
-    private bool isGrounded = false;
+
     private float horizontalInput=0f;
     void Start()
     {
@@ -19,6 +23,12 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        // Vypoèítá pozici pøímo na spodní hranici kolizoru postavy (u noh)
+        Vector2 feetPosition = new Vector2(transform.position.x, GetComponent<Collider2D>().bounds.min.y);
+        isGrounded = Physics2D.OverlapCircle(feetPosition, groundCheckRadius, groundLayer);
+
+        GetComponent<Animator>().SetBool("isGrounded", isGrounded);
+
         if (Keyboard.current == null) return;
 
         horizontalInput = 0f;
@@ -30,7 +40,7 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
             GetComponent<Animator>().SetTrigger("Jump");
         }
-        else if (PlayerStats.hasDoubleJump&& Keyboard.current.spaceKey.wasPressedThisFrame) 
+        else if (PlayerStats.hasDoubleJump && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             rb.linearVelocityY = 0f;
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
@@ -38,7 +48,7 @@ public class PlayerMovement : MonoBehaviour
             PlayerStats.lastDoubleJumpTime = Time.time;
             Debug.Log("DoubleJumped");
         }
-        
+
         if (Time.time - PlayerStats.lastDoubleJumpTime > PlayerStats.doubleJumpCooldown)
         {
             PlayerStats.hasDoubleJump = true;
@@ -51,7 +61,7 @@ public class PlayerMovement : MonoBehaviour
         if(PlayerStats != null&&PlayerStats.isDashing)return;
         rb.linearVelocity =  new Vector2 (horizontalInput * speed, rb.linearVelocity.y);
     }
-    void OnCollisionEnter2D(Collision2D collision)
+    /*void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground")) isGrounded = true;
     }
@@ -59,5 +69,5 @@ public class PlayerMovement : MonoBehaviour
     void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground")) isGrounded=false;
-    }
+    }*/
 }
