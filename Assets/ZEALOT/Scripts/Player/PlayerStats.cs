@@ -26,7 +26,7 @@ public class PlayerStats : MonoBehaviour
     }
 
     public Movement lastMove = Movement.right;
-
+    public Movement lastFlatMove = Movement.left;
 
     //moving
     public KeyCode jumpButton = KeyCode.Space;
@@ -42,7 +42,8 @@ public class PlayerStats : MonoBehaviour
 
     public short attackCooldown = 1;
     public short attackDamage = 1;
-    public Vector2 attackSize = new Vector2(1.5f, 1f);
+    public double attackDuration = 0.3;
+    public Vector2 attackSize = new Vector2(5f, 3f);
 
 
 
@@ -54,7 +55,7 @@ public class PlayerStats : MonoBehaviour
 
     //dash
     public KeyCode playerDashKey = KeyCode.LeftShift;
-    public short playerDashCount = 0;
+    public short playerDashCount = 4;
     public float playerLastDashTime = 0;
 
     public short dashSpeed = 20;
@@ -90,11 +91,13 @@ public class PlayerStats : MonoBehaviour
             if (Input.GetKey(moveLeft))
             {
                 lastMove = Movement.left;
+                lastFlatMove = Movement.left;
                 lastFlatMoveD = false;
             }
             if (Input.GetKey(moveRight))
             {
                 lastMove = Movement.right;
+                lastFlatMove = Movement.right;
                 lastFlatMoveD = true;
             }
 
@@ -104,7 +107,7 @@ public class PlayerStats : MonoBehaviour
             }
         }
 
-        if ((lastMove == Movement.up || lastMove == Movement.down) && Time.time > lastJumpTime + 0.5  && lastMove == Movement.up) //cuz it would be wierd if it stayed up
+        if ((lastMove == Movement.up || lastMove == Movement.down) && Time.time > lastJumpTime + 0.5) //cuz it would be wierd if it stayed up
         {
 
             if (lastFlatMoveD)

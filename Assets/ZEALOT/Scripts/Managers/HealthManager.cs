@@ -3,7 +3,7 @@ using UnityEngine;
 public class HealthManager : MonoBehaviour
 {
     public int maxHealth = 10;
-    private float currentHealth = 1;
+    private float currentHealth = 10;
 
     private SpriteRenderer spriteRenderer;
 

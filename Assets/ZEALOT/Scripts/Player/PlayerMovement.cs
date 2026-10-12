@@ -20,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         if (Keyboard.current == null) return;
+        if (PlayerStats.currentState != PlayerStats.States.isFree) return;
 
         horizontalInput = 0f;
         if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;

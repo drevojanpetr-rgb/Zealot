@@ -969,10 +969,10 @@ GameObject:
   - component: {fileID: 503613031}
   - component: {fileID: 503613030}
   - component: {fileID: 503613029}
-  - component: {fileID: 503613035}
   - component: {fileID: 503613034}
   - component: {fileID: 503613037}
   - component: {fileID: 503613036}
+  - component: {fileID: 503613038}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1153,35 +1153,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e336ecdc698ffdd43b5fa5054a9369f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dash
---- !u!114 &503613035
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 503613028}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 283126f6b7f30ba48aabdeb6a0c10683, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  isDashing: 0
-  hasDoubleJump: 1
-  playerAttackKey: 323
-  playerLastAttackTime: 0
-  attackCooldown: 1
-  attackDamage: 1
-  attackSize: {x: 1.5, y: 1}
-  lastDoubleJumpTime: 0
-  doubleJumpCooldown: 2
-  playerDashKey: 304
-  playerHasDash: 0
-  playerDashCount: 0
-  playerLastDashTime: 0
-  dashSpeed: 20
-  dashDuration: 0.3
-  dashCount: 1
-  dashCooldown: 3
 --- !u!114 &503613036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1206,6 +1177,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c014d2d137948e945a12a7062b7e3e03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackManager
+--- !u!114 &503613038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503613028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 283126f6b7f30ba48aabdeb6a0c10683, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  currentState: 0
+  lastMove: 1
+  lastFlatMove: 0
+  jumpButton: 32
+  moveRight: 100
+  moveLeft: 97
+  moveDown: 115
+  playerAttackKey: 323
+  playerLastAttackTime: 0
+  attackCooldown: 1
+  attackDamage: 1
+  attackDuration: 0.3
+  attackSize: {x: 1.5, y: 1}
+  hasDoubleJump: 0
+  lastDoubleJumpTime: 0
+  doubleJumpCooldown: 2
+  playerDashKey: 304
+  playerDashCount: 4
+  playerLastDashTime: 0
+  dashSpeed: 20
+  dashDuration: 0.3
+  dashCount: 4
+  dashCooldown: 3
 --- !u!1 &518125373
 GameObject:
   m_ObjectHideFlags: 0
