@@ -23,36 +23,46 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-
         if (Keyboard.current == null) return;
 
         horizontalInput = 0f;
         if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;
+
         if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) horizontalInput = 1f;
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
         {
+
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+
             GetComponent<Animator>().SetTrigger("Jump");
+
         }
         else if (PlayerStats.hasDoubleJump && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
+
             rb.linearVelocityY = 0f;
+
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+
             PlayerStats.hasDoubleJump = false;
+
             PlayerStats.lastDoubleJumpTime = Time.time;
+
             Debug.Log("DoubleJumped");
+
         }
 
         if (Time.time - PlayerStats.lastDoubleJumpTime > PlayerStats.doubleJumpCooldown)
         {
-            PlayerStats.hasDoubleJump = true;
-            PlayerStats.lastDoubleJumpTime = Time.time;
-        }
-        // Vypoèítá pozici pøímo na spodní hranici kolizoru postavy (u noh)
-        Vector2 feetPosition = new Vector2(transform.position.x, GetComponent<Collider2D>().bounds.min.y);
-        isGrounded = Physics2D.OverlapCircle(feetPosition, groundCheckRadius, groundLayer);
 
+            PlayerStats.hasDoubleJump = true;
+
+            PlayerStats.lastDoubleJumpTime = Time.time;
+
+        }
+
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
         GetComponent<Animator>().SetBool("isGrounded", isGrounded);
     }
 
