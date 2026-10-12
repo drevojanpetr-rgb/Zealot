@@ -28,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
         if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
         {
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            GetComponent<Animator>().SetTrigger("Jump");
         }
         else if (PlayerStats.hasDoubleJump&& Keyboard.current.spaceKey.wasPressedThisFrame) 
         {
