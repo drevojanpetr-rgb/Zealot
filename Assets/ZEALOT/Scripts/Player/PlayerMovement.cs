@@ -23,11 +23,6 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        // Vypoèítá pozici pøímo na spodní hranici kolizoru postavy (u noh)
-        Vector2 feetPosition = new Vector2(transform.position.x, GetComponent<Collider2D>().bounds.min.y);
-        isGrounded = Physics2D.OverlapCircle(feetPosition, groundCheckRadius, groundLayer);
-
-        GetComponent<Animator>().SetBool("isGrounded", isGrounded);
 
         if (Keyboard.current == null) return;
 
@@ -54,6 +49,11 @@ public class PlayerMovement : MonoBehaviour
             PlayerStats.hasDoubleJump = true;
             PlayerStats.lastDoubleJumpTime = Time.time;
         }
+        // Vypoèítá pozici pøímo na spodní hranici kolizoru postavy (u noh)
+        Vector2 feetPosition = new Vector2(transform.position.x, GetComponent<Collider2D>().bounds.min.y);
+        isGrounded = Physics2D.OverlapCircle(feetPosition, groundCheckRadius, groundLayer);
+
+        GetComponent<Animator>().SetBool("isGrounded", isGrounded);
     }
 
     void FixedUpdate()
@@ -61,7 +61,7 @@ public class PlayerMovement : MonoBehaviour
         if(PlayerStats != null&&PlayerStats.isDashing)return;
         rb.linearVelocity =  new Vector2 (horizontalInput * speed, rb.linearVelocity.y);
     }
-    /*void OnCollisionEnter2D(Collision2D collision)
+    void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground")) isGrounded = true;
     }
@@ -69,5 +69,6 @@ public class PlayerMovement : MonoBehaviour
     void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground")) isGrounded=false;
-    }*/
+    }
+
 }
