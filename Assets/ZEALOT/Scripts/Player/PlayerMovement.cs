@@ -1,63 +1,91 @@
+﻿using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 public class PlayerMovement : MonoBehaviour
 {
     public float speed = 5f;
     public float jumpForce = 10f;
 
-
     private Rigidbody2D rb;
-    private PlayerStats PlayerStats;
+    private PlayerStats playerStats;
     private bool isGrounded = false;
-    private float horizontalInput=0f;
+    private float horizontalInput = 0f;
+    private bool jumpRequested = false;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        PlayerStats = GetComponent<PlayerStats>();
+        playerStats = GetComponent<PlayerStats>();
     }
 
     void Update()
     {
         if (Keyboard.current == null) return;
-        if (PlayerStats.currentState != PlayerStats.States.isFree) return;
+        if (playerStats == null || playerStats.currentState != PlayerStats.States.isFree) return;
 
+        // Pohyb doleva / doprava
         horizontalInput = 0f;
-        if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;
-        if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) horizontalInput = 1f;
+        if (Input.GetKey(playerStats.moveLeft)) horizontalInput = -1f;
+        if (Input.GetKey(playerStats.moveRight)) horizontalInput = 1f;
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
+        // jump
+        if (Input.GetKeyDown(playerStats.jumpButton))
         {
-            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            jumpRequested = true;
         }
-        else if (PlayerStats.hasDoubleJump&& Keyboard.current.spaceKey.wasPressedThisFrame) 
+
+        // Obnova double jumpu po uplynutí cooldownu (pouze pokud je spotřebován)
+        if (!playerStats.hasDoubleJump && Time.time - playerStats.lastDoubleJumpTime > playerStats.doubleJumpCooldown)
         {
-            rb.linearVelocityY = 0f;
-            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-            PlayerStats.hasDoubleJump = false;
-            PlayerStats.lastDoubleJumpTime = Time.time;
-            Debug.Log("DoubleJumped");
-        }
-        
-        if (Time.time - PlayerStats.lastDoubleJumpTime > PlayerStats.doubleJumpCooldown)
-        {
-            PlayerStats.hasDoubleJump = true;
-            PlayerStats.lastDoubleJumpTime = Time.time;
+            playerStats.hasDoubleJump = true;
         }
     }
 
     void FixedUpdate()
     {
-        if(PlayerStats != null&& PlayerStats.currentState == PlayerStats.States.isDashing)return;
-        rb.linearVelocity =  new Vector2 (horizontalInput * speed, rb.linearVelocity.y);
+        // Pohyb postavy (pokud nedashuje)
+        if (playerStats != null && playerStats.currentState == PlayerStats.States.isDashing)
+        {
+            return;
+        }
+
+        rb.linearVelocity = new Vector2(horizontalInput * speed, rb.linearVelocity.y);
+
+        // Zpracování skoku v rámci fyzikálního cyklu
+        if (jumpRequested)
+        {
+            if (isGrounded)
+            {
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f); // Vynulování vertikální rychlosti před skokem
+                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            }
+            else if (playerStats.hasDoubleJump)
+            {
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+                playerStats.hasDoubleJump = false;
+                playerStats.lastDoubleJumpTime = Time.time;
+                Debug.Log("DoubleJumped");
+            }
+
+            jumpRequested = false; // Resetování požadavku na skok
+        }
     }
+
+    // Ground check přes kolize
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground")) isGrounded = true;
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            isGrounded = true;
+            playerStats.hasDoubleJump = true; 
+        }
     }
 
     void OnCollisionExit2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground")) isGrounded=false;
+        if (collision.gameObject.CompareTag("Ground")) isGrounded = false;
     }
 }
