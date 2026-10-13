@@ -13,6 +13,8 @@ public class PlayerStats : MonoBehaviour
         isAttacking,
         isDashing,
 
+
+
     }
     public States currentState = States.isFree;
 
