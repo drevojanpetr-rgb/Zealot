@@ -64,6 +64,20 @@ public class PlayerMovement : MonoBehaviour
 
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
         GetComponent<Animator>().SetBool("isGrounded", isGrounded);
+
+        float horizontal = Input.GetAxisRaw("Horizontal");
+
+        GetComponent<Animator>().SetFloat("speed", Mathf.Abs(horizontal));
+
+        if (horizontal > 0)
+        {
+            transform.localScale = new Vector3(2, 2, 1);
+        }
+        else if (horizontal < 0)
+        {
+            transform.localScale = new Vector3(-2, 2, 1);
+        }
+
     }
 
     void FixedUpdate()
