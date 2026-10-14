@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -5,6 +7,9 @@ using UnityEngine.Rendering;
 public class PlayerStats : MonoBehaviour
 {
     // Put ur shit here including controls
+
+    //this is for saves
+    public static PlayerStats Instance { get; private set; }
 
     //STATES
     public enum States 
@@ -36,6 +41,9 @@ public class PlayerStats : MonoBehaviour
     public KeyCode moveLeft = KeyCode.A;
     public KeyCode moveDown = KeyCode.S;
 
+    //saving
+    public KeyCode saveButton = KeyCode.O;
+    public KeyCode loadButton = KeyCode.L;
 
     //attacking
     public KeyCode playerAttackKey = KeyCode.Mouse0;
@@ -75,6 +83,14 @@ public class PlayerStats : MonoBehaviour
 
     private float lastJumpTime = 0;
     private bool lastFlatMoveD = true;
+
+    //using this awake for save
+
+    private void Awake()
+    {
+        Instance = this;
+        
+    }
     void Update()
     {
 
@@ -124,4 +140,23 @@ public class PlayerStats : MonoBehaviour
         Debug.Log("after check and change : " + lastMove);
     }
 
+
+
+    [Serializable]
+    public class SaveObject
+    {
+        public Vector2 position;
+    }
+
+    public SaveObject Save()
+    {
+        return new SaveObject
+        {
+            position = transform.position,
+        };
+    }
+    public void Load(SaveObject saveObject)
+    {
+        transform.position = saveObject.position;
+    }
 }

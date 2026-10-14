@@ -28,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
         // Pohyb doleva / doprava
         horizontalInput = 0f;
         if (Input.GetKey(playerStats.moveLeft)) horizontalInput = -1f;
+        
         if (Input.GetKey(playerStats.moveRight)) horizontalInput = 1f;
 
         // jump
