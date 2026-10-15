@@ -14,39 +14,46 @@ public class PlayerAttack : MonoBehaviour
         attackManager = GetComponent<AttackManager>();
     }
 
-    private char lastDir = 'A';
-    private float lastJump = 0;
+    
     void Update()
     {
-        if (Input.GetKeyDown(playerStats.playerAttackKey))
+        if (playerStats.currentState == PlayerStats.States.isFree)
         {
-            if (Time.time - playerStats.playerLastAttackTime < playerStats.attackCooldown) return;
-            Debug.Log("attacked here");
+            if (Input.GetKey(playerStats.playerAttackKey) && Time.time - playerStats.playerLastAttackTime > playerStats.attackCooldown)
+            {
 
-            if (Input.GetKey(KeyCode.S)) { lastDir = 'S'; }
-            else if (Input.GetKeyDown(KeyCode.A)) { lastDir = 'A'; }
-            else if (Input.GetKeyDown(KeyCode.D)) { lastDir = 'D'; }
-            if (Input.GetKeyDown(KeyCode.Space)) { lastJump = Time.time; }
-
-            Vector2 attackOffset = Vector2.zero;
-            if (Time.time - lastJump < 0.6 && lastDir == 'S')
-            {
-                attackOffset = new Vector2(0f, -1f);
+                Vector2 attackOffset = Vector2.zero;
+                Vector2 attackKB = Vector2.zero;
+                switch (playerStats.lastMove)
+                {
+                    case PlayerStats.Movement.left:
+                        attackOffset = new Vector2(-3f, 0f);
+                        attackKB = new Vector2(5f, 0f);
+                        break;
+                    case PlayerStats.Movement.right:
+                        attackOffset = new Vector2(3f, 0f);
+                        attackKB = new Vector2(-5f, 0f);
+                        break;
+                    case PlayerStats.Movement.up:
+                        attackOffset = new Vector2(0f, 3f);
+                        attackKB = new Vector2(0f, -5f);
+                        break;
+                    case PlayerStats.Movement.down:
+                        attackOffset = new Vector2(0f, -3f);
+                        attackKB = new Vector2(0f, 5f);
+                        break;
+                }
+                playerStats.playerLastAttackTime = Time.time;
+                Vector2 attackCenter = (Vector2)transform.position + attackOffset;
+                attackManager.AttackStationary(attackCenter, playerStats.attackSize, 1);
+                playerStats.currentState = PlayerStats.States.isAttacking;
+                rb.linearVelocity = Vector2.zero;
+                rb.linearVelocity = attackKB;
             }
-            else if (Time.time - lastJump < 0.3)
-            {
-                attackOffset = new Vector2(0f, 1f);
-            }
-            else if (lastDir == 'D')
-            {
-                attackOffset = new Vector2(1f, 0f);
-            }
-            else if (lastDir == 'S')
-            {
-                attackOffset = new Vector2(-1f, 0f);
-            }
-            Vector2 attackCenter = (Vector2)transform.position + attackOffset;
-            attackManager.AttackStationary(attackCenter, playerStats.attackSize, 1);
+        }
+        if(Time.time - playerStats.playerLastAttackTime > playerStats.attackDuration && playerStats.currentState == PlayerStats.States.isAttacking)
+        {
+            playerStats.currentState = PlayerStats.States.isFree;
         }
 
     }
