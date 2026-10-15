@@ -8,13 +8,16 @@ public class PlayerMovement : MonoBehaviour
     public float speed = 5f;
     public float jumpForce = 10f;
 
+    // CHYBĚJÍCÍ PROMĚNNÉ PRO GROUND CHECK:
+    public Transform groundCheck;
+    public float groundCheckRadius = 0.2f;
+    public LayerMask groundLayer;
 
     private Rigidbody2D rb;
     private PlayerStats playerStats;
     private bool isGrounded = false;
     private float horizontalInput = 0f;
     private bool jumpRequested = false;
-
 
     void Start()
     {
@@ -29,9 +32,7 @@ public class PlayerMovement : MonoBehaviour
 
         // Pohyb doleva / doprava
         horizontalInput = 0f;
-
         if (Input.GetKey(playerStats.moveLeft)) horizontalInput = -1f;
-        
         if (Input.GetKey(playerStats.moveRight)) horizontalInput = 1f;
 
         // jump
@@ -40,53 +41,44 @@ public class PlayerMovement : MonoBehaviour
             jumpRequested = true;
         }
 
-        // Obnova double jumpu po uplynutí cooldownu (pouze pokud je spotřebován)
+        // Obnova double jumpu
         if (!playerStats.hasDoubleJump && Time.time - playerStats.lastDoubleJumpTime > playerStats.doubleJumpCooldown)
         {
             playerStats.hasDoubleJump = true;
+        }
 
+        // Inputy pomocí nového Input Systému (původní kód z vašeho scriptu)
         if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;
-
         if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) horizontalInput = 1f;
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
         {
-
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-
             GetComponent<Animator>().SetTrigger("Jump");
-
         }
-        else if (PlayerStats.hasDoubleJump && Keyboard.current.spaceKey.wasPressedThisFrame)
+        else if (playerStats.hasDoubleJump && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-
             rb.linearVelocityY = 0f;
-
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-
-            PlayerStats.hasDoubleJump = false;
-
-            PlayerStats.lastDoubleJumpTime = Time.time;
-
+            playerStats.hasDoubleJump = false;
+            playerStats.lastDoubleJumpTime = Time.time;
             Debug.Log("DoubleJumped");
-
         }
 
-        if (Time.time - PlayerStats.lastDoubleJumpTime > PlayerStats.doubleJumpCooldown)
+        if (Time.time - playerStats.lastDoubleJumpTime > playerStats.doubleJumpCooldown)
         {
-
-            PlayerStats.hasDoubleJump = true;
-
-            PlayerStats.lastDoubleJumpTime = Time.time;
-
-
+            playerStats.hasDoubleJump = true;
+            playerStats.lastDoubleJumpTime = Time.time;
         }
 
-        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        // Nyní již proměnné existují
+        if (groundCheck != null)
+        {
+            isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        }
+
         GetComponent<Animator>().SetBool("isGrounded", isGrounded);
-
         float horizontal = Input.GetAxisRaw("Horizontal");
-
         GetComponent<Animator>().SetFloat("speed", Mathf.Abs(horizontal));
 
         if (horizontal > 0)
@@ -97,8 +89,7 @@ public class PlayerMovement : MonoBehaviour
         {
             transform.localScale = new Vector3(-2, 2, 1);
         }
-
-    }
+    } // <-- ZDE KONČÍ UPDATE. Ve vašem kódu tato závorka chyběla a vše pod ní bylo "zaseknuté" uvnitř.
 
     void FixedUpdate()
     {
@@ -115,7 +106,7 @@ public class PlayerMovement : MonoBehaviour
         {
             if (isGrounded)
             {
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f); // Vynulování vertikální rychlosti před skokem
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
             }
             else if (playerStats.hasDoubleJump)
@@ -127,7 +118,7 @@ public class PlayerMovement : MonoBehaviour
                 Debug.Log("DoubleJumped");
             }
 
-            jumpRequested = false; // Resetování požadavku na skok
+            jumpRequested = false;
         }
     }
 
@@ -137,7 +128,7 @@ public class PlayerMovement : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
-            playerStats.hasDoubleJump = true; 
+            playerStats.hasDoubleJump = true;
         }
     }
 
@@ -145,5 +136,4 @@ public class PlayerMovement : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ground")) isGrounded = false;
     }
-
 }
