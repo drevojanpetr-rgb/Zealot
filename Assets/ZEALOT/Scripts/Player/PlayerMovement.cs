@@ -8,11 +8,13 @@ public class PlayerMovement : MonoBehaviour
     public float speed = 5f;
     public float jumpForce = 10f;
 
+
     private Rigidbody2D rb;
     private PlayerStats playerStats;
     private bool isGrounded = false;
     private float horizontalInput = 0f;
     private bool jumpRequested = false;
+
 
     void Start()
     {
@@ -27,6 +29,7 @@ public class PlayerMovement : MonoBehaviour
 
         // Pohyb doleva / doprava
         horizontalInput = 0f;
+
         if (Input.GetKey(playerStats.moveLeft)) horizontalInput = -1f;
         
         if (Input.GetKey(playerStats.moveRight)) horizontalInput = 1f;
@@ -41,7 +44,60 @@ public class PlayerMovement : MonoBehaviour
         if (!playerStats.hasDoubleJump && Time.time - playerStats.lastDoubleJumpTime > playerStats.doubleJumpCooldown)
         {
             playerStats.hasDoubleJump = true;
+
+        if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;
+
+        if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) horizontalInput = 1f;
+
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
+        {
+
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+
+            GetComponent<Animator>().SetTrigger("Jump");
+
         }
+        else if (PlayerStats.hasDoubleJump && Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+
+            rb.linearVelocityY = 0f;
+
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+
+            PlayerStats.hasDoubleJump = false;
+
+            PlayerStats.lastDoubleJumpTime = Time.time;
+
+            Debug.Log("DoubleJumped");
+
+        }
+
+        if (Time.time - PlayerStats.lastDoubleJumpTime > PlayerStats.doubleJumpCooldown)
+        {
+
+            PlayerStats.hasDoubleJump = true;
+
+            PlayerStats.lastDoubleJumpTime = Time.time;
+
+
+        }
+
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        GetComponent<Animator>().SetBool("isGrounded", isGrounded);
+
+        float horizontal = Input.GetAxisRaw("Horizontal");
+
+        GetComponent<Animator>().SetFloat("speed", Mathf.Abs(horizontal));
+
+        if (horizontal > 0)
+        {
+            transform.localScale = new Vector3(2, 2, 1);
+        }
+        else if (horizontal < 0)
+        {
+            transform.localScale = new Vector3(-2, 2, 1);
+        }
+
     }
 
     void FixedUpdate()
@@ -89,4 +145,5 @@ public class PlayerMovement : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ground")) isGrounded = false;
     }
+
 }
