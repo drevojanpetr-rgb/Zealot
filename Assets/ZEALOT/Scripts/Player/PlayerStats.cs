@@ -31,9 +31,9 @@ public class PlayerStats : MonoBehaviour
         down,
 
     }
-
     public Movement lastMove = Movement.right;
     public Movement lastFlatMove = Movement.left;
+
 
     //moving
     public KeyCode jumpButton = KeyCode.Space;

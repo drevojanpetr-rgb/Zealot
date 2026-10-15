@@ -1,8 +1,19 @@
+using System;
 using UnityEngine;
+
+
+
+
 
 public class SkillsManager : MonoBehaviour
 {
-    public void level()
+    
+
+
+
+
+    PlayerStats playerStats;
+    public void Upgrade(Skills data)
     {
 
     }
