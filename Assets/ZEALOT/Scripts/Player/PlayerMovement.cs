@@ -28,6 +28,13 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         if (Keyboard.current == null) return;
+
+        // Nyní již proměnné existují
+        if (groundCheck != null)
+        {
+            isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        }
+
         if (playerStats == null || playerStats.currentState != PlayerStats.States.isFree) return;
 
         // Pohyb doleva / doprava
@@ -71,12 +78,6 @@ public class PlayerMovement : MonoBehaviour
             playerStats.lastDoubleJumpTime = Time.time;
         }
 
-        // Nyní již proměnné existují
-        if (groundCheck != null)
-        {
-            isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
-        }
-
         GetComponent<Animator>().SetBool("isGrounded", isGrounded);
         float horizontal = Input.GetAxisRaw("Horizontal");
         GetComponent<Animator>().SetFloat("speed", Mathf.Abs(horizontal));
@@ -108,6 +109,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+                GetComponent<Animator>().SetTrigger("Jump");
             }
             else if (playerStats.hasDoubleJump)
             {
