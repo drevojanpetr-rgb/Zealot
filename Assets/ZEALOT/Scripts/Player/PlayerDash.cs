@@ -5,10 +5,12 @@ public class Dash : MonoBehaviour
 {
     private PlayerStats playerStats;
     private Rigidbody2D rb;
+    private Animator animator;
     void Start()
     {
         playerStats = GetComponent<PlayerStats>();
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
     }
 
 
@@ -30,6 +32,10 @@ public class Dash : MonoBehaviour
                         playerStats.playerDashCount--;
                         playerStats.currentState = PlayerStats.States.isDashing;
                         playerStats.playerLastDashTime = Time.time;
+                    }
+                    if (animator != null)
+                    {
+                        animator.SetTrigger("Dash");
                     }
                 }
             }
