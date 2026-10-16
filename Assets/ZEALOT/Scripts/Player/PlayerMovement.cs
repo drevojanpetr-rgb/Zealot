@@ -115,6 +115,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+                GetComponent<Animator>().SetTrigger("Jump");
                 playerStats.hasDoubleJump = false;
                 playerStats.lastDoubleJumpTime = Time.time;
                 Debug.Log("DoubleJumped");
