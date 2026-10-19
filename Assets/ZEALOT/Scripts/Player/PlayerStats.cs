@@ -4,6 +4,30 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 
+
+[System.Serializable]
+public class DoubleJumpData{
+    public short doubleJumpCount = 0; // ammount change
+    public float doubleJumpCooldown = 2; // flat change
+    public float doubleJumpHeight = 1; //multiplier change
+    public bool hasDoubleJump = false;
+    public float lastDoubleJumpTime = 0;
+}
+
+[System.Serializable]
+public class DashData{
+    public short DashCount = 4; // ammount change
+    public float dashCooldown = 3; // flat change
+    public short dashSpeed = 20;  // multiplier change
+    public double dashDuration = 0.3; // multiplier change
+    public float LastDashTime = 0;
+    public short MaxdashCount = 4;
+}
+
+
+
+
+
 public class PlayerStats : MonoBehaviour
 {
     // Put ur shit here including controls
@@ -34,19 +58,40 @@ public class PlayerStats : MonoBehaviour
     public Movement lastMove = Movement.right;
     public Movement lastFlatMove = Movement.left;
 
+    //Muns
+    public long Money = 0;
 
-    //moving
+    //levels of skills
+    public short[] skillLevels = new short[] { 0, 0, 0, 0, 0 };
+    public void ApplySkillUpgrade(short id,short ammount,short flatBuff)
+    {
+        switch(id)
+        {
+            case 0:
+                break;
+            case 1:
+                break;
+
+
+
+        }
+    }
+
+
+
+    //binds
     public KeyCode jumpButton = KeyCode.Space;
     public KeyCode moveRight = KeyCode.D;
     public KeyCode moveLeft = KeyCode.A;
     public KeyCode moveDown = KeyCode.S;
-
+    public KeyCode playerAttackKey = KeyCode.Mouse0;
     //saving
     public KeyCode saveButton = KeyCode.O;
     public KeyCode loadButton = KeyCode.L;
+    public KeyCode playerDashKey = KeyCode.LeftShift;
 
     //attacking
-    public KeyCode playerAttackKey = KeyCode.Mouse0;
+
     public float playerLastAttackTime = 0;
 
 
@@ -54,26 +99,6 @@ public class PlayerStats : MonoBehaviour
     public short attackDamage = 1;
     public double attackDuration = 0.3;
     public Vector2 attackSize = new Vector2(5f, 3f);
-
-
-
-    //double jump
-    public bool hasDoubleJump = false;
-    public float lastDoubleJumpTime = 0;
-    public float doubleJumpCooldown = 2;
-
-
-    //dash
-    public KeyCode playerDashKey = KeyCode.LeftShift;
-    public short playerDashCount = 4;
-    public float playerLastDashTime = 0;
-
-    public short dashSpeed = 20;
-    public double dashDuration = 0.3;
-    public short dashCount = 4;
-    public float dashCooldown = 3;
-
-
 
 
 
@@ -159,4 +184,7 @@ public class PlayerStats : MonoBehaviour
     {
         transform.position = saveObject.position;
     }
+
+
+
 }
