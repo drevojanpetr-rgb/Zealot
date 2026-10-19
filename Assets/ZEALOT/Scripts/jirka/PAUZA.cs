@@ -11,7 +11,7 @@ public class PAUZA : MonoBehaviour
     }
     public void Menu()
     {
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene("MainMenu");
         Time.timeScale = 1;
     }
     public void Resume()
