@@ -8,12 +8,15 @@ using UnityEngine.SceneManagement;
 public class SkillInfo 
 {
     public short id;
-    public string skillName;
-    public string skillDesc;
+    public string name;
+    public string desc;
+    public short level;
+    public short requiredSkillID;
 
-    public short[] Prices = new short[] { 10, 20, 30, 40 };
-    public short[] Ammount = new short[] { 1, 1, 2, 2, 3 };
-    public short[] multiplier = new short[] { 1, 1, 1, 1, 1 };
+
+    public short[] prices = new short[] { 10, 20, 30, 40, 50 };
+    public short[] ammount = new short[] { 0, 1, 1, 2, 2, 3 };
+    public short[] value = new short[] {0, 1, 1, 1, 1, 1 }; //6 in these too cuz for before they upgrade it --c
 }
 
 public class Skills : MonoBehaviour

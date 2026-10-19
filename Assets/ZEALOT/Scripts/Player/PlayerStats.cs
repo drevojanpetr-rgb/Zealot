@@ -4,15 +4,58 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 
+[System.Serializable]
+public class Keybinds
+{
+    public KeyCode jumpButton = KeyCode.Space;
+    public KeyCode moveRight = KeyCode.D;
+    public KeyCode moveLeft = KeyCode.A;
+    public KeyCode moveDown = KeyCode.S;
+
+    public KeyCode playerDashKey = KeyCode.LeftShift;
+    public KeyCode playerAttackKey = KeyCode.Mouse0;
+    //----------------------------------------------------
+    public KeyCode saveButton = KeyCode.O;
+    public KeyCode loadButton = KeyCode.L;
+    
+
+}
+
+[System.Serializable]
+public class DashData
+{
+    public short dashSpeed = 20;
+    public double dashDuration = 0.3;
+    public short MaxdashCount = 4;
+    public float dashCooldown = 3;
+    public short dashCount = 4;
+    public float lastDashTime = 0;
+}
+
+[System.Serializable]
+public class DoubleJumpData
+{
+    public bool hasDoubleJump = false;
+    public float lastDoubleJumpTime = 0;
+    public float doubleJumpCooldown = 2;
+}
+
+
+
+
 public class PlayerStats : MonoBehaviour
 {
-    // Put ur shit here including controls
+    public long Money = 0;
+    public long SkillPoints = 0;
+
+
+
 
     //this is for saves
     public static PlayerStats Instance { get; private set; }
 
     //STATES
-    public enum States 
+    public enum States
     {
         isFree,
         isAttacking,
@@ -35,18 +78,6 @@ public class PlayerStats : MonoBehaviour
     public Movement lastFlatMove = Movement.left;
 
 
-    //moving
-    public KeyCode jumpButton = KeyCode.Space;
-    public KeyCode moveRight = KeyCode.D;
-    public KeyCode moveLeft = KeyCode.A;
-    public KeyCode moveDown = KeyCode.S;
-
-    //saving
-    public KeyCode saveButton = KeyCode.O;
-    public KeyCode loadButton = KeyCode.L;
-
-    //attacking
-    public KeyCode playerAttackKey = KeyCode.Mouse0;
     public float playerLastAttackTime = 0;
 
 
@@ -57,21 +88,6 @@ public class PlayerStats : MonoBehaviour
 
 
 
-    //double jump
-    public bool hasDoubleJump = false;
-    public float lastDoubleJumpTime = 0;
-    public float doubleJumpCooldown = 2;
-
-
-    //dash
-    public KeyCode playerDashKey = KeyCode.LeftShift;
-    public short playerDashCount = 4;
-    public float playerLastDashTime = 0;
-
-    public short dashSpeed = 20;
-    public double dashDuration = 0.3;
-    public short dashCount = 4;
-    public float dashCooldown = 3;
 
 
 
@@ -80,12 +96,19 @@ public class PlayerStats : MonoBehaviour
 
 
 
+
+
+
+    public int[] skillLevels = new int[] { 0, 0, 0, 0 };
+    public void ApplyUpgrade(short id,short ammount,short value)
+    {
+
+    }
 
     private float lastJumpTime = 0;
     private bool lastFlatMoveD = true;
 
     //using this awake for save
-
     private void Awake()
     {
         Instance = this;
@@ -96,8 +119,6 @@ public class PlayerStats : MonoBehaviour
 
 
         //last move dir
-
-
         if (Input.GetKey(jumpButton))
         {
             Debug.Log("Changed to jump");
