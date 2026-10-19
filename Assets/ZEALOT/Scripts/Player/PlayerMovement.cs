@@ -39,19 +39,19 @@ public class PlayerMovement : MonoBehaviour
 
         // Pohyb doleva / doprava
         horizontalInput = 0f;
-        if (Input.GetKey(playerStats.moveLeft)) horizontalInput = -1f;
-        if (Input.GetKey(playerStats.moveRight)) horizontalInput = 1f;
+        if (Input.GetKey(playerStats.keybinds.leftKey)) horizontalInput = -1f;
+        if (Input.GetKey(playerStats.keybinds.rightKey)) horizontalInput = 1f;
 
         // jump
-        if (Input.GetKeyDown(playerStats.jumpButton))
+        if (Input.GetKeyDown(playerStats.keybinds.jumpKey))
         {
             jumpRequested = true;
         }
 
         // Obnova double jumpu
-        if (!playerStats.hasDoubleJump && Time.time - playerStats.lastDoubleJumpTime > playerStats.doubleJumpCooldown)
+        if (!playerStats.doubleJumpData.hasDoubleJump && Time.time - playerStats.doubleJumpData.lastDoubleJumpTime > playerStats.doubleJumpData.doubleJumpCooldown)
         {
-            playerStats.hasDoubleJump = true;
+            playerStats.doubleJumpData.hasDoubleJump = true;
         }
 
         // Inputy pomocí nového Input Systému (původní kód z vašeho scriptu)
@@ -63,19 +63,19 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
             GetComponent<Animator>().SetTrigger("Jump");
         }
-        else if (playerStats.hasDoubleJump && Keyboard.current.spaceKey.wasPressedThisFrame)
+        else if (playerStats.doubleJumpData.hasDoubleJump && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             rb.linearVelocityY = 0f;
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-            playerStats.hasDoubleJump = false;
-            playerStats.lastDoubleJumpTime = Time.time;
+            playerStats.doubleJumpData.hasDoubleJump = false;
+            playerStats.doubleJumpData.lastDoubleJumpTime = Time.time;
             Debug.Log("DoubleJumped");
         }
 
-        if (Time.time - playerStats.lastDoubleJumpTime > playerStats.doubleJumpCooldown)
+        if (Time.time - playerStats.doubleJumpData.lastDoubleJumpTime > playerStats.doubleJumpData.doubleJumpCooldown)
         {
-            playerStats.hasDoubleJump = true;
-            playerStats.lastDoubleJumpTime = Time.time;
+            playerStats.doubleJumpData.hasDoubleJump = true;
+            playerStats.doubleJumpData.lastDoubleJumpTime = Time.time;
         }
 
         GetComponent<Animator>().SetBool("isGrounded", isGrounded);
@@ -111,13 +111,13 @@ public class PlayerMovement : MonoBehaviour
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
                 GetComponent<Animator>().SetTrigger("Jump");
             }
-            else if (playerStats.hasDoubleJump)
+            else if (playerStats.doubleJumpData.hasDoubleJump)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
                 GetComponent<Animator>().SetTrigger("Jump");
-                playerStats.hasDoubleJump = false;
-                playerStats.lastDoubleJumpTime = Time.time;
+                playerStats.doubleJumpData.hasDoubleJump = false;
+                playerStats.doubleJumpData.lastDoubleJumpTime = Time.time;
                 Debug.Log("DoubleJumped");
             }
 
@@ -131,7 +131,7 @@ public class PlayerMovement : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
-            playerStats.hasDoubleJump = true;
+            playerStats.doubleJumpData.hasDoubleJump = true;
         }
     }
 

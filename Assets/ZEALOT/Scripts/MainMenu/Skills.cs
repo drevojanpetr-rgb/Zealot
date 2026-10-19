@@ -3,6 +3,7 @@ using System;
 using UnityEditor.Rendering.Universal;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 [System.Serializable]
 public class SkillInfo 
@@ -15,23 +16,54 @@ public class SkillInfo
 
 
     public short[] prices = new short[] { 10, 20, 30, 40, 50 };
-    public short[] ammount = new short[] { 0, 1, 1, 2, 2, 3 };
     public short[] value = new short[] {0, 1, 1, 1, 1, 1 }; //6 in these too cuz for before they upgrade it --c
 }
 
 public class Skills : MonoBehaviour
 {
-    public SkillsManager manager;
-
     public SkillInfo SkillData;
+    private SkillsManager manager;
 
-    void Start()
+
+    public GameObject overlayTemplate;
+    public Transform canvasParent;
+    private static GameObject currentOverlay;
+
+    
+
+    
+    public void SpawnOverlay(Transform buttonTransform)
     {
-        manager = GetComponent<SkillsManager>();
+        if (currentOverlay != null) {Destroy(currentOverlay);}
+        currentOverlay = Instantiate(overlayTemplate, canvasParent);
+        currentOverlay.SetActive(true);
+        currentOverlay.transform.position = buttonTransform.position + new Vector3(150f, 0f, 0f);
+
+        BuyButtonCreate createbuttonScipt = currentOverlay.GetComponentInChildren<BuyButtonCreate>();
+
+        createbuttonScipt.buyButton.onClick.RemoveAllListeners();
+        createbuttonScipt.buyButton.onClick.AddListener(BuySkill);
+
+        createbuttonScipt.SkillName.text = SkillData.name;
+        createbuttonScipt.SkillDesc.text = SkillData.desc;
+        createbuttonScipt.SkillUpgradeData.text = SkillData.value[SkillData.level].ToString() + " -> ";
+        if (SkillData.level < SkillData.prices.Length) 
+        { createbuttonScipt.SkillUpgradeData.text += SkillData.value[SkillData.level + 1]; }
+        else { createbuttonScipt.SkillUpgradeData.text += "MAXED"; }
+
+
+
+    }
+    public void DeleteOverlay()
+    {
+        Destroy(currentOverlay);
     }
 
-    public void Clicked()
+
+    public void BuySkill()
     {
+        Debug.Log("Got to skill validation");
         manager.Upgrade(this);
     }
+
 }

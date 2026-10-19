@@ -7,13 +7,13 @@ using UnityEngine.Rendering;
 [System.Serializable]
 public class Keybinds
 {
-    public KeyCode jumpButton = KeyCode.Space;
-    public KeyCode moveRight = KeyCode.D;
-    public KeyCode moveLeft = KeyCode.A;
-    public KeyCode moveDown = KeyCode.S;
+    public KeyCode jumpKey = KeyCode.Space;
+    public KeyCode rightKey = KeyCode.D;
+    public KeyCode leftKey = KeyCode.A;
+    public KeyCode downKey = KeyCode.S;
 
-    public KeyCode playerDashKey = KeyCode.LeftShift;
-    public KeyCode playerAttackKey = KeyCode.Mouse0;
+    public KeyCode dashKey = KeyCode.LeftShift;
+    public KeyCode attackKey = KeyCode.Mouse0;
     //----------------------------------------------------
     public KeyCode saveButton = KeyCode.O;
     public KeyCode loadButton = KeyCode.L;
@@ -26,7 +26,7 @@ public class DashData
 {
     public short dashSpeed = 20;
     public double dashDuration = 0.3;
-    public short MaxdashCount = 4;
+    public short maxdashCount = 4;
     public float dashCooldown = 3;
     public short dashCount = 4;
     public float lastDashTime = 0;
@@ -45,6 +45,12 @@ public class DoubleJumpData
 
 public class PlayerStats : MonoBehaviour
 {
+    public Keybinds keybinds;
+    public DashData dashData;
+    public DoubleJumpData doubleJumpData;
+    
+
+
     public long Money = 0;
     public long SkillPoints = 0;
 
@@ -100,9 +106,25 @@ public class PlayerStats : MonoBehaviour
 
 
     public int[] skillLevels = new int[] { 0, 0, 0, 0 };
-    public void ApplyUpgrade(short id,short ammount,short value)
+    public void ApplyUpgrade(short id,short value)
     {
-
+        switch(id)
+        {
+            case 0:
+                break;
+            case 1:
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+            case 5:
+                break;
+            case 6:
+                break;
+        }
     }
 
     private float lastJumpTime = 0;
@@ -119,7 +141,7 @@ public class PlayerStats : MonoBehaviour
 
 
         //last move dir
-        if (Input.GetKey(jumpButton))
+        if (Input.GetKey(keybinds.jumpKey))
         {
             Debug.Log("Changed to jump");
             lastMove = Movement.up;
@@ -127,20 +149,20 @@ public class PlayerStats : MonoBehaviour
         }
         else
         {
-            if (Input.GetKey(moveLeft))
+            if (Input.GetKey(keybinds.leftKey))
             {
                 lastMove = Movement.left;
                 lastFlatMove = Movement.left;
                 lastFlatMoveD = false;
             }
-            if (Input.GetKey(moveRight))
+            if (Input.GetKey(keybinds.rightKey))
             {
                 lastMove = Movement.right;
                 lastFlatMove = Movement.right;
                 lastFlatMoveD = true;
             }
 
-            if (Input.GetKey(moveDown))
+            if (Input.GetKey(keybinds.downKey))
             {
                 lastMove = Movement.down;
             }
