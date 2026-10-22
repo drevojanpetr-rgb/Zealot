@@ -63,7 +63,7 @@ AnimatorStateMachine:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Base Layer
+  m_Name: MainPostava
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: 7963239668806431582}
@@ -73,13 +73,13 @@ AnimatorStateMachine:
     m_Position: {x: 280, y: 110, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 521158102099566313}
-    m_Position: {x: 680, y: 110, z: 0}
+    m_Position: {x: 790, y: 70, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1136492841702808432}
-    m_Position: {x: 530, y: -180, z: 0}
+    m_Position: {x: 600, y: -150, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 7932312195309189343}
-    m_Position: {x: 760, y: -50, z: 0}
+    m_Position: {x: 780, y: -40, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2489397315233630077}
     m_Position: {x: 180, y: -170, z: 0}
@@ -365,7 +365,7 @@ AnimatorController:
     m_Controller: {fileID: 9100000}
   m_AnimatorLayers:
   - serializedVersion: 5
-    m_Name: Base Layer
+    m_Name: MainPostava
     m_StateMachine: {fileID: -8639539479731821290}
     m_Mask: {fileID: 0}
     m_Motions: []
