@@ -8,11 +8,11 @@ using UnityEngine.UI;
 [System.Serializable]
 public class SkillInfo 
 {
-    public string id;
+    public short id;
     public string name;
     public string desc;
     public short level;
-    public string requiredSkillID;
+    public short requiredSkillID;
 
 
     public short[] prices = new short[] { 10, 20, 30, 40, 50 };
