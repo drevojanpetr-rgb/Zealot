@@ -440,6 +440,7 @@ GameObject:
   - component: {fileID: 690898780}
   - component: {fileID: 690898779}
   - component: {fileID: 690898778}
+  - component: {fileID: 690898782}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -532,6 +533,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &690898782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 690898777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96799cdec0a86c54db9a75042aa4f2fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkillsManager
+  playerStats: {fileID: 0}
 --- !u!1 &1915410265
 GameObject:
   m_ObjectHideFlags: 0

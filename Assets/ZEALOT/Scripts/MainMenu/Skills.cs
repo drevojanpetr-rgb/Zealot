@@ -1,6 +1,6 @@
 using JetBrains.Annotations;
 using System;
-using UnityEditor.Rendering.Universal;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -8,22 +8,25 @@ using UnityEngine.UI;
 [System.Serializable]
 public class SkillInfo 
 {
-    public short id;
+    public string id;
     public string name;
     public string desc;
     public short level;
-    public short requiredSkillID;
+    public string requiredSkillID;
 
 
     public short[] prices = new short[] { 10, 20, 30, 40, 50 };
-    public short[] value = new short[] {0, 1, 1, 1, 1, 1 }; //6 in these too cuz for before they upgrade it --c
+    public short[] value = new short[] { 1, 1, 1, 1, 1 }; //6 in these too cuz for before they upgrade it --c
 }
 
 public class Skills : MonoBehaviour
 {
     public SkillInfo SkillData;
     private SkillsManager manager;
-
+    void Start()
+    {
+        manager = FindObjectOfType<SkillsManager>();
+    }
 
     public GameObject overlayTemplate;
     public Transform canvasParent;
@@ -63,6 +66,7 @@ public class Skills : MonoBehaviour
     public void BuySkill()
     {
         Debug.Log("Got to skill validation");
+        if (manager == null) { Debug.Log("No manager"); }
         manager.Upgrade(this);
     }
 
