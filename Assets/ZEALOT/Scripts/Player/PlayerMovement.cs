@@ -32,20 +32,14 @@ public class PlayerMovement : MonoBehaviour
             isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
         }
 
-        // 2. Obnova Double Jumpu při pobytu na zemi
-        if (isGrounded)
-        {
-            playerStats.hasDoubleJump = true;
-        }
-
         if (playerStats == null || playerStats.currentState != PlayerStats.States.isFree) return;
 
-        // 3. Pohyb do stran (Nový Input System)
+        // 2. Pohyb do stran (Nový Input System)
         horizontalInput = 0f;
         if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;
         if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) horizontalInput = 1f;
 
-        // 4. Jednotná logika pro Skok i Double Jump
+        // 3. Jednotná logika pro Skok i Double Jump
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             // První skok ze země
@@ -54,6 +48,9 @@ public class PlayerMovement : MonoBehaviour
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
                 GetComponent<Animator>().SetTrigger("Jump");
+
+                // Okamžitě zrušíme stav na zemi, aby si hra nemyslela, že stále stojíš na podlaze
+                isGrounded = false;
             }
             // Druhý skok ve vzduchu (Double Jump)
             else if (playerStats.hasDoubleJump)
@@ -63,13 +60,14 @@ public class PlayerMovement : MonoBehaviour
 
                 GetComponent<Animator>().SetTrigger("DoubleJump"); // Spuštění animace plamene
 
+                // Spotřebujeme double jump a vypneme ho, dokud postava nedopadne na zem
                 playerStats.hasDoubleJump = false;
                 playerStats.lastDoubleJumpTime = Time.time;
                 Debug.Log("DoubleJumped");
             }
         }
 
-        // 5. Aktualizace parametrů v Animatoru
+        // 4. Aktualizace parametrů v Animatoru
         GetComponent<Animator>().SetBool("isGrounded", isGrounded);
         GetComponent<Animator>().SetFloat("speed", Mathf.Abs(horizontalInput));
 
@@ -80,12 +78,13 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-
+        // Pohyb probíhá ve FixedUpdate pro plynulou fyziku
         if (playerStats != null && playerStats.currentState == PlayerStats.States.isDashing) return;
 
         rb.linearVelocity = new Vector2(horizontalInput * speed, rb.linearVelocity.y);
     }
 
+    // --- OBNOVENÍ DOUBLE JUMPU AŽ PŘI SKUTEČNÉM DOPADU NA ZEM ---
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground"))
@@ -93,7 +92,16 @@ public class PlayerMovement : MonoBehaviour
             isGrounded = true;
             if (playerStats != null)
             {
-                playerStats.hasDoubleJump = true;
+                playerStats.hasDoubleJump = true; // Obnoví se až při reálném dopadu na zem
             }
         }
     }
+
+    void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            isGrounded = false;
+        }
+    }
+}
