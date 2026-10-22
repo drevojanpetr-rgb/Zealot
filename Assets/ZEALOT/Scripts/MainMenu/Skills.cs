@@ -11,21 +11,24 @@ public class SkillInfo
     public short id;
     public string name;
     public string desc;
-    public short level;
+    public short maxLevel;
+    public short requirementID;
     public short requiredSkillID;
 
 
     public short[] prices = new short[] { 10, 20, 30, 40, 50 };
-    public short[] value = new short[] { 1, 1, 1, 1, 1 }; //6 in these too cuz for before they upgrade it --c
+    public short[] value = new short[] { 1, 1, 1, 1, 1 }; 
 }
 
 public class Skills : MonoBehaviour
 {
     public SkillInfo SkillData;
+    public PlayerStats playerStats;
     private SkillsManager manager;
     void Start()
     {
         manager = FindObjectOfType<SkillsManager>();
+        playerStats = FindObjectOfType<PlayerStats>();
     }
 
     public GameObject overlayTemplate;
@@ -40,7 +43,7 @@ public class Skills : MonoBehaviour
         if (currentOverlay != null) {Destroy(currentOverlay);}
         currentOverlay = Instantiate(overlayTemplate, canvasParent);
         currentOverlay.SetActive(true);
-        currentOverlay.transform.position = buttonTransform.position + new Vector3(150f, 0f, 0f);
+        currentOverlay.transform.position = buttonTransform.position;
 
         BuyButtonCreate createbuttonScipt = currentOverlay.GetComponentInChildren<BuyButtonCreate>();
 
@@ -49,9 +52,9 @@ public class Skills : MonoBehaviour
 
         createbuttonScipt.SkillName.text = SkillData.name;
         createbuttonScipt.SkillDesc.text = SkillData.desc;
-        createbuttonScipt.SkillUpgradeData.text = SkillData.value[SkillData.level].ToString() + " -> ";
-        if (SkillData.level < SkillData.prices.Length) 
-        { createbuttonScipt.SkillUpgradeData.text += SkillData.value[SkillData.level + 1]; }
+        createbuttonScipt.SkillUpgradeData.text = SkillData.value[playerStats.skillLevels[SkillData.id]].ToString() + " -> ";
+        if (playerStats.skillLevels[SkillData.id] < SkillData.prices.Length) 
+        { createbuttonScipt.SkillUpgradeData.text += SkillData.value[playerStats.skillLevels[SkillData.id]]; }
         else { createbuttonScipt.SkillUpgradeData.text += "MAXED"; }
 
 

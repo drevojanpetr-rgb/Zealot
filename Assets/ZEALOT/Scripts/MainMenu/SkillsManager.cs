@@ -24,7 +24,7 @@ public class SkillsManager : MonoBehaviour
         {
             Debug.Log("dont own required skill");
         }
-        else if (currentLevel >= data.SkillData.level) // already maxxed -c
+        else if (currentLevel >= playerStats.skillLevels[data.SkillData.id]) // already maxxed -c
         {
             Debug.Log("skill already maxxed");
         }
