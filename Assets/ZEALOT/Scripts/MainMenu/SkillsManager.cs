@@ -1,46 +1,65 @@
 using System;
 using UnityEngine;
 
-
-
-
-
 public class SkillsManager : MonoBehaviour
 {
-    
     public PlayerStats playerStats;
 
-    void Start()
+    void Awake()
     {
-        playerStats = FindObjectOfType<PlayerStats>();
+        // Try to find it on awake just in case
+        if (playerStats == null)
+        {
+            playerStats = FindObjectOfType<PlayerStats>();
+        }
     }
 
     public void Upgrade(Skills data)
     {
         Debug.Log("SkillManager.Upgrade");
+
+        // Safety check to prevent NullReferenceException
+        if (playerStats == null)
+        {
+            playerStats = FindObjectOfType<PlayerStats>();
+            if (playerStats == null)
+            {
+                Debug.LogError("PlayerStats reference is missing in SkillsManager!");
+                return;
+            }
+        }
+
         short skillID = data.SkillData.id;
         int currentLevel = playerStats.skillLevels[skillID];
-        if (playerStats.skillLevels[data.SkillData.requiredSkillID] == 0) // doesnt have required skill -c
+
+        // 1. Check requirement ID first (make sure it's valid before checking the array)
+        if (data.SkillData.requirementID != -1 && playerStats.requiredSkills[data.SkillData.requirementID] == false)
         {
-            Debug.Log("dont own required skill");
+            Debug.Log("Does not have required skill (requirementID check failed)");
         }
-        else if (currentLevel >= playerStats.skillLevels[data.SkillData.id]) // already maxxed -c
+        // 2. Check required skill level
+        else if (data.SkillData.requiredSkillID != -1 && playerStats.skillLevels[data.SkillData.requiredSkillID] == 0)
         {
-            Debug.Log("skill already maxxed");
+            Debug.Log("Don't own required upgrade");
         }
-        else if (playerStats.SkillPoints < data.SkillData.prices[currentLevel+1]) // no skill points -c
+        // 3. Check if maxxed out (Assuming max level is defined in your SkillData, e.g., maxLevel. 
+        // If you don't have maxLevel yet, compare against data.SkillData.prices.Length - 1)
+        else if (currentLevel >= data.SkillData.prices.Length - 1)
+        {
+            Debug.Log("Skill already maxed");
+        }
+        // 4. Check if player has enough skill points
+        else if (playerStats.SkillPoints < data.SkillData.prices[currentLevel + 1])
         {
             Debug.Log("No skill points");
         }
+        // 5. Apply the upgrade
         else
         {
             playerStats.SkillPoints -= data.SkillData.prices[currentLevel + 1];
             playerStats.ApplyUpgrade(data.SkillData.id, data.SkillData.value[currentLevel + 1]);
             playerStats.skillLevels[skillID] += 1;
+            Debug.Log($"Successfully upgraded skill {skillID} to level {playerStats.skillLevels[skillID]}");
         }
-       
-
-
-
     }
 }

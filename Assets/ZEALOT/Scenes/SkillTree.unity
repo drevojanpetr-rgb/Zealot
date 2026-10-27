@@ -287,7 +287,7 @@ GameObject:
   - component: {fileID: 114704230}
   - component: {fileID: 114704229}
   m_Layer: 5
-  m_Name: DJCooldownSkill
+  m_Name: DJCooldownSkill9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -325,12 +325,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 9
+    name: Double Jump Cooldown
+    desc: you can use double jump more often
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: 1
+    requiredSkillID: 8
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -539,7 +539,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -180.427}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -54, y: -332}
+  m_AnchoredPosition: {x: 182.99995, y: -319}
   m_SizeDelta: {x: 100, y: 36.9635}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &156661998
@@ -689,8 +689,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90.016}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 56, y: -223}
-  m_SizeDelta: {x: 100, y: 36.9635}
+  m_AnchoredPosition: {x: 293.004, y: -195.289}
+  m_SizeDelta: {x: 129.422, y: 36.964}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &217947410
 MonoBehaviour:
@@ -744,7 +744,7 @@ GameObject:
   - component: {fileID: 273365602}
   - component: {fileID: 273365601}
   m_Layer: 5
-  m_Name: Speed
+  m_Name: SpeedSkill0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -785,11 +785,11 @@ MonoBehaviour:
     id: 0
     name: Speed
     desc: Makes you go faster
-    maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    maxLevel: 5
+    requirementID: -1
+    requiredSkillID: -1
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 01000200030004000500
   playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
@@ -1071,7 +1071,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90.016}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 456, y: -201}
+  m_AnchoredPosition: {x: 683, y: -199}
   m_SizeDelta: {x: 125.4402, y: 36.9635}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &339645402
@@ -1126,7 +1126,7 @@ GameObject:
   - component: {fileID: 363855452}
   - component: {fileID: 363855451}
   m_Layer: 5
-  m_Name: DJResetOnGroundSkill
+  m_Name: DJResetOnGroundSkill11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1164,12 +1164,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 11
+    name: Double Jump Reset
+    desc: resets you double jump while not airborn
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: 1
+    requiredSkillID: 9
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -1358,7 +1358,7 @@ GameObject:
   - component: {fileID: 385719768}
   - component: {fileID: 385719767}
   m_Layer: 5
-  m_Name: MaxMoneySkill
+  m_Name: MaxMoneySkill24
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1380,7 +1380,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.38353428}
   m_AnchorMax: {x: 1, y: 0.38353428}
-  m_AnchoredPosition: {x: 635.374, y: -312.89517}
+  m_AnchoredPosition: {x: 862.3741, y: -310.8952}
   m_SizeDelta: {x: 123.226, y: 123.226}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &385719767
@@ -1396,12 +1396,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 24
+    name: Max Creds
+    desc: You can carry more money
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: -1
+    requiredSkillID: 23
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -1515,7 +1515,7 @@ GameObject:
   - component: {fileID: 410705515}
   - component: {fileID: 410705514}
   m_Layer: 5
-  m_Name: WeightSkill
+  m_Name: WeightSkill7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1553,14 +1553,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
-    maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    id: 7
+    name: Weight
+    desc: Makes you lighter
+    maxLevel: 5
+    requirementID: -1
+    requiredSkillID: -1
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 00000100010001000100
   playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
@@ -1897,7 +1897,7 @@ GameObject:
   - component: {fileID: 450524853}
   - component: {fileID: 450524852}
   m_Layer: 5
-  m_Name: LightFootedSkill
+  m_Name: LightFootedSkill14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1935,12 +1935,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 14
+    name: Light Footed
+    desc: Lets you glide
     maxLevel: 0
     requirementID: 0
-    requiredSkillID: 0
+    requiredSkillID: 7
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -2054,7 +2054,7 @@ GameObject:
   - component: {fileID: 472598814}
   - component: {fileID: 472598813}
   m_Layer: 5
-  m_Name: DashDurationSkill
+  m_Name: DashDurationSkill1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2092,14 +2092,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
-    maxLevel: 0
+    id: 1
+    name: Dash Duration
+    desc: Makes your dash last longer
+    maxLevel: 5
     requirementID: 0
     requiredSkillID: 0
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 00000100010001000100
   playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
@@ -2286,7 +2286,7 @@ GameObject:
   - component: {fileID: 499519484}
   - component: {fileID: 499519483}
   m_Layer: 5
-  m_Name: ArachnidStrengthSkill
+  m_Name: ArachnidStrengthSkill12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2324,12 +2324,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 12
+    name: Arachnid Grip
+    desc: lets you stick to walls more effectivly
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: 2
+    requiredSkillID: 7
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -2443,7 +2443,7 @@ GameObject:
   - component: {fileID: 553608795}
   - component: {fileID: 553608794}
   m_Layer: 5
-  m_Name: HealthSkill
+  m_Name: HealthSkill20
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2481,12 +2481,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
+    id: 20
     name: 
     desc: 
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: -1
+    requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -2600,7 +2600,7 @@ GameObject:
   - component: {fileID: 573961899}
   - component: {fileID: 573961898}
   m_Layer: 5
-  m_Name: DJCountSkill
+  m_Name: DJCountSkill10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2638,12 +2638,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 10
+    name: Double Jump Count
+    desc: Lets you have multiple jumps
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: 1
+    requiredSkillID: 9
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -2757,7 +2757,7 @@ GameObject:
   - component: {fileID: 644869708}
   - component: {fileID: 644869707}
   m_Layer: 5
-  m_Name: InventorySize
+  m_Name: InventorySize25
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2795,14 +2795,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 25
+    name: Inventory size
+    desc: You can carry more items
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: -1
+    requiredSkillID: -1
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 00000100010001000100
   playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
@@ -2942,6 +2942,7 @@ RectTransform:
   - {fileID: 139435541}
   - {fileID: 331190789}
   - {fileID: 1994775050}
+  - {fileID: 1684706795}
   - {fileID: 378585303}
   - {fileID: 339645401}
   - {fileID: 2031892003}
@@ -3061,8 +3062,8 @@ RectTransform:
   m_Children:
   - {fileID: 157962227}
   - {fileID: 1300581589}
-  - {fileID: 648986417}
   - {fileID: 858230231}
+  - {fileID: 648986417}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3097,7 +3098,7 @@ GameObject:
   - component: {fileID: 755505809}
   - component: {fileID: 755505808}
   m_Layer: 5
-  m_Name: SecondWindSkill
+  m_Name: SecondWindSkill22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3135,12 +3136,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
+    id: 22
     name: 
     desc: 
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: -1
+    requiredSkillID: 21
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -3254,7 +3255,7 @@ GameObject:
   - component: {fileID: 834610339}
   - component: {fileID: 834610338}
   m_Layer: 5
-  m_Name: DashSpeedSkill
+  m_Name: DashSpeedSkill2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3292,14 +3293,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
-    maxLevel: 0
+    id: 2
+    name: Dash Speed
+    desc: makes you dash faster
+    maxLevel: 5
     requirementID: 0
-    requiredSkillID: 0
+    requiredSkillID: 1
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 00000100010001000100
   playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
@@ -3425,33 +3426,34 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 644869706}
-  - {fileID: 1368289115}
-  - {fileID: 385719766}
-  - {fileID: 1699869715}
-  - {fileID: 755505807}
-  - {fileID: 1909319804}
-  - {fileID: 553608793}
-  - {fileID: 1384333896}
-  - {fileID: 2113154474}
-  - {fileID: 997016022}
-  - {fileID: 952715520}
-  - {fileID: 1880877177}
-  - {fileID: 918428710}
-  - {fileID: 2020567307}
-  - {fileID: 834610337}
-  - {fileID: 472598812}
-  - {fileID: 1618333016}
   - {fileID: 273365600}
-  - {fileID: 499519482}
-  - {fileID: 2012310121}
-  - {fileID: 1796434875}
+  - {fileID: 472598812}
+  - {fileID: 834610337}
+  - {fileID: 2020567307}
+  - {fileID: 918428710}
+  - {fileID: 1880877177}
+  - {fileID: 952715520}
+  - {fileID: 410705513}
+  - {fileID: 1541993171}
+  - {fileID: 114704228}
   - {fileID: 573961897}
   - {fileID: 363855450}
-  - {fileID: 1541993171}
+  - {fileID: 499519482}
+  - {fileID: 1618333016}
   - {fileID: 450524851}
-  - {fileID: 114704228}
-  - {fileID: 410705513}
+  - {fileID: 1796434875}
+  - {fileID: 2012310121}
+  - {fileID: 997016022}
+  - {fileID: 2113154474}
+  - {fileID: 1384333896}
+  - {fileID: 553608793}
+  - {fileID: 1909319804}
+  - {fileID: 755505807}
+  - {fileID: 1699869715}
+  - {fileID: 385719766}
+  - {fileID: 644869706}
+  - {fileID: 1368289115}
+  - {fileID: 2008150656}
   m_Father: {fileID: 690898781}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -3473,7 +3475,7 @@ GameObject:
   - component: {fileID: 918428712}
   - component: {fileID: 918428711}
   m_Layer: 5
-  m_Name: DashResetOnGroundSkill
+  m_Name: DashResetOnGroundSkill4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3511,14 +3513,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
-    maxLevel: 0
+    id: 4
+    name: Dash Reset
+    desc: Resets your dash while not airborn
+    maxLevel: 1
     requirementID: 0
-    requiredSkillID: 0
-    prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    requiredSkillID: 3
+    prices: 0a00
+    value: 0100
   playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
@@ -3725,7 +3727,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -180.427}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 169, y: -337}
+  m_AnchoredPosition: {x: 405.99994, y: -324}
   m_SizeDelta: {x: 100, y: 36.9635}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &942827718
@@ -3780,7 +3782,7 @@ GameObject:
   - component: {fileID: 952715522}
   - component: {fileID: 952715521}
   m_Layer: 5
-  m_Name: JustDataSkill
+  m_Name: JustDataSkill6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3818,14 +3820,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
-    maxLevel: 0
+    id: 6
+    name: Just Data
+    desc: Lets you dash trough some walls
+    maxLevel: 5
     requirementID: 0
-    requiredSkillID: 0
+    requiredSkillID: 5
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 00000100010001000100
   playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
@@ -3937,7 +3939,7 @@ GameObject:
   - component: {fileID: 997016024}
   - component: {fileID: 997016023}
   m_Layer: 5
-  m_Name: DamageSkill
+  m_Name: DamageSkill17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3959,7 +3961,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.38353428}
   m_AnchorMax: {x: 1, y: 0.38353428}
-  m_AnchoredPosition: {x: 5.974121, y: -325.89517}
+  m_AnchoredPosition: {x: 242.97406, y: -312.89517}
   m_SizeDelta: {x: 123.226, y: 123.226}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &997016023
@@ -3975,12 +3977,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 17
+    name: Damage
+    desc: You deal more damage
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: -1
+    requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -4541,7 +4543,7 @@ GameObject:
   - component: {fileID: 1368289117}
   - component: {fileID: 1368289116}
   m_Layer: 5
-  m_Name: UniqueItemsSkill
+  m_Name: UniqueItemsSkill26
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4579,14 +4581,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 26
+    name: Item Slots
+    desc: You can have multiple different items
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: -1
+    requiredSkillID: 25
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 00000100010001000100
   playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
@@ -4698,7 +4700,7 @@ GameObject:
   - component: {fileID: 1384333898}
   - component: {fileID: 1384333897}
   m_Layer: 5
-  m_Name: AttackSize
+  m_Name: AttackSize19
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4720,7 +4722,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.38353428}
   m_AnchorMax: {x: 1, y: 0.38353428}
-  m_AnchoredPosition: {x: 232.37402, y: -327.89517}
+  m_AnchoredPosition: {x: 469.37396, y: -314.89517}
   m_SizeDelta: {x: 123.226, y: 123.226}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1384333897
@@ -4736,12 +4738,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 19
+    name: Attack Size
+    desc: Your attacks are larger
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: -1
+    requiredSkillID: 17
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -4930,7 +4932,7 @@ GameObject:
   - component: {fileID: 1541993173}
   - component: {fileID: 1541993172}
   m_Layer: 5
-  m_Name: DJHeightSkill
+  m_Name: DJHeightSkill8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4968,14 +4970,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
-    maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    id: 8
+    name: Jump Height
+    desc: You jump higher
+    maxLevel: 5
+    requirementID: 1
+    requiredSkillID: 7
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 00000100010001000100
   playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
@@ -5087,7 +5089,7 @@ GameObject:
   - component: {fileID: 1618333018}
   - component: {fileID: 1618333017}
   m_Layer: 5
-  m_Name: ArachnidWallJumpSkill
+  m_Name: ArachnidWallJumpSkill13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5125,12 +5127,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 13
+    name: Arachnid Wall Jump
+    desc: Lets you use walls to your advantage
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: 2
+    requiredSkillID: 12
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -5230,6 +5232,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1618333015}
   m_CullTransparentMesh: 1
+--- !u!1 &1684706794
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1684706795}
+  - component: {fileID: 1684706797}
+  - component: {fileID: 1684706796}
+  m_Layer: 5
+  m_Name: Conector (21)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1684706795
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684706794}
+  m_LocalRotation: {x: -0, y: -0, z: 0.9999999, w: -0.0005167322}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 648986417}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -179.941}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -232, y: -361}
+  m_SizeDelta: {x: 125.4402, y: 36.9635}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1684706796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684706794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1684706797
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684706794}
+  m_CullTransparentMesh: 1
 --- !u!1 &1699869714
 GameObject:
   m_ObjectHideFlags: 0
@@ -5244,7 +5321,7 @@ GameObject:
   - component: {fileID: 1699869717}
   - component: {fileID: 1699869716}
   m_Layer: 5
-  m_Name: MoneySkill
+  m_Name: MoneySkill23
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5266,7 +5343,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.38353428}
   m_AnchorMax: {x: 1, y: 0.38353428}
-  m_AnchoredPosition: {x: 408.37402, y: -312.89517}
+  m_AnchoredPosition: {x: 635.3741, y: -310.8952}
   m_SizeDelta: {x: 123.226, y: 123.226}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1699869716
@@ -5282,12 +5359,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 23
+    name: Recycle
+    desc: You earn more money
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: -1
+    requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -5476,7 +5553,7 @@ GameObject:
   - component: {fileID: 1796434877}
   - component: {fileID: 1796434876}
   m_Layer: 5
-  m_Name: ShadowStepDurationSkill
+  m_Name: ShadowStepDurationSkill15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5514,12 +5591,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 15
+    name: Shadow Step Duration
+    desc: Your shadow lasts longer
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: 3
+    requiredSkillID: 14
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -5653,8 +5730,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 535.88, y: -120.539986}
-  m_SizeDelta: {x: 868.22, y: 36.9635}
+  m_AnchoredPosition: {x: 465.33008, y: -120.539986}
+  m_SizeDelta: {x: 1009.32, y: 36.964}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1860061652
 MonoBehaviour:
@@ -5708,7 +5785,7 @@ GameObject:
   - component: {fileID: 1880877179}
   - component: {fileID: 1880877178}
   m_Layer: 5
-  m_Name: DashCountSkill
+  m_Name: DashCountSkill5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5746,14 +5823,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
-    maxLevel: 0
+    id: 5
+    name: Dash Count
+    desc: Lets you have more dashes
+    maxLevel: 5
     requirementID: 0
-    requiredSkillID: 0
+    requiredSkillID: 3
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 00000100010001000100
   playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
@@ -5865,7 +5942,7 @@ GameObject:
   - component: {fileID: 1909319806}
   - component: {fileID: 1909319805}
   m_Layer: 5
-  m_Name: SecondChanceSkill
+  m_Name: SecondChanceSkill21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5903,12 +5980,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
+    id: 21
     name: 
     desc: 
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: -1
+    requiredSkillID: 20
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -6338,6 +6415,163 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1999109843}
   m_CullTransparentMesh: 1
+--- !u!1 &2008150655
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2008150656}
+  - component: {fileID: 2008150660}
+  - component: {fileID: 2008150659}
+  - component: {fileID: 2008150658}
+  - component: {fileID: 2008150657}
+  m_Layer: 5
+  m_Name: LightFootedDuration27
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2008150656
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008150655}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 858230231}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 0.38353428}
+  m_AnchorMax: {x: 1, y: 0.38353428}
+  m_AnchoredPosition: {x: -156, y: -341.8951}
+  m_SizeDelta: {x: 123.226, y: 123.226}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2008150657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008150655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9b8389e99f645348aa9dcd59e576cba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skills
+  SkillData:
+    id: 27
+    name: Light Footed Duration
+    desc: Lets you glide longer
+    maxLevel: 0
+    requirementID: 0
+    requiredSkillID: 14
+    prices: 0a0014001e0028003200
+    value: 000001000100010001000100
+  playerStats: {fileID: 0}
+  overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
+  canvasParent: {fileID: 690898781}
+--- !u!114 &2008150658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008150655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 2008150659}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2008150657}
+        m_TargetAssemblyTypeName: Skills, Assembly-CSharp
+        m_MethodName: SpawnOverlay
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 2008150656}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &2008150659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008150655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 8366327780480739318, guid: fb6413384ca92a64eb11a70abc8e6957, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2008150660
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008150655}
+  m_CullTransparentMesh: 1
 --- !u!1 &2012310120
 GameObject:
   m_ObjectHideFlags: 0
@@ -6352,7 +6586,7 @@ GameObject:
   - component: {fileID: 2012310123}
   - component: {fileID: 2012310122}
   m_Layer: 5
-  m_Name: ShadowStepCooldownSkill
+  m_Name: ShadowStepCooldownSkill16
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6390,12 +6624,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 16
+    name: Shadow Step Cooldown
+    desc: Lets you summon shadows more often
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: 3
+    requiredSkillID: 15
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
@@ -6509,7 +6743,7 @@ GameObject:
   - component: {fileID: 2020567309}
   - component: {fileID: 2020567308}
   m_Layer: 5
-  m_Name: DashCooldownSkill
+  m_Name: DashCooldownSkill3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6547,14 +6781,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
-    maxLevel: 0
+    id: 3
+    name: Dash Cooldown
+    desc: Lets you dash more often
+    maxLevel: 5
     requirementID: 0
-    requiredSkillID: 0
+    requiredSkillID: 1
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 00000100010001000100
   playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
@@ -6761,7 +6995,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -180.427}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 573, y: -329}
+  m_AnchoredPosition: {x: 800.00006, y: -327.00003}
   m_SizeDelta: {x: 100, y: 36.9635}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2104485337
@@ -6816,7 +7050,7 @@ GameObject:
   - component: {fileID: 2113154476}
   - component: {fileID: 2113154475}
   m_Layer: 5
-  m_Name: AttackCooldown
+  m_Name: AttackCooldown18
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6838,7 +7072,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.38353428}
   m_AnchorMax: {x: 1, y: 0.38353428}
-  m_AnchoredPosition: {x: -215.62585, y: -325.89517}
+  m_AnchoredPosition: {x: 21.3741, y: -312.89517}
   m_SizeDelta: {x: 123.226, y: 123.226}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2113154475
@@ -6854,12 +7088,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 0
-    name: 
-    desc: 
+    id: 18
+    name: Attack Cooldown
+    desc: You can attack more often
     maxLevel: 0
-    requirementID: 0
-    requiredSkillID: 0
+    requirementID: -1
+    requiredSkillID: 17
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   playerStats: {fileID: 0}
