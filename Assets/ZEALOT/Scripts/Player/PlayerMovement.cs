@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private PlayerStats playerStats;
+    private PlayerData playerData;
     private bool isGrounded = false;
     private float horizontalInput = 0f;
 
@@ -20,6 +21,7 @@ public class PlayerMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         playerStats = GetComponent<PlayerStats>();
+        playerData = PlayerData.Instance;
     }
 
     void Update()
@@ -53,7 +55,7 @@ public class PlayerMovement : MonoBehaviour
                 isGrounded = false;
             }
             // Druhý skok ve vzduchu (Double Jump)
-            else if (playerStats.hasDoubleJump)
+            else if (playerData.doubleJumpData.hasDoubleJump)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f); // Reset padací rychlosti pro okamžitý výskok
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
@@ -61,8 +63,8 @@ public class PlayerMovement : MonoBehaviour
                 GetComponent<Animator>().SetTrigger("DoubleJump"); // Spuštění animace plamene
 
                 // Spotřebujeme double jump a vypneme ho, dokud postava nedopadne na zem
-                playerStats.hasDoubleJump = false;
-                playerStats.lastDoubleJumpTime = Time.time;
+                playerData.doubleJumpData.hasDoubleJump = false;
+                playerData.doubleJumpData.lastDoubleJumpTime = Time.time;
                 Debug.Log("DoubleJumped");
             }
         }
@@ -92,7 +94,7 @@ public class PlayerMovement : MonoBehaviour
             isGrounded = true;
             if (playerStats != null)
             {
-                playerStats.hasDoubleJump = true; // Obnoví se až při reálném dopadu na zem
+                playerData.doubleJumpData.hasDoubleJump = true; // Obnoví se až při reálném dopadu na zem
             }
         }
     }

@@ -4,21 +4,13 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-
-
-
-
-
 public class PlayerStats : MonoBehaviour
 {
-
-    
-
-
-
-
-
-
+    PlayerData playerData;
+    void Start()
+    {
+        playerData = PlayerData.Instance;
+    }
 
     //this is for saves
     public static PlayerStats Instance { get; private set; }
@@ -47,22 +39,6 @@ public class PlayerStats : MonoBehaviour
     public Movement lastFlatMove = Movement.left;
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     private float lastJumpTime = 0;
     private bool lastFlatMoveD = true;
 
@@ -77,7 +53,7 @@ public class PlayerStats : MonoBehaviour
 
 
         //last move dir
-        if (Input.GetKey(keybinds.jumpKey))
+        if (Input.GetKey(playerData.keybinds.jumpKey))
         {
             Debug.Log("Changed to jump");
             lastMove = Movement.up;
@@ -85,20 +61,20 @@ public class PlayerStats : MonoBehaviour
         }
         else
         {
-            if (Input.GetKey(keybinds.leftKey))
+            if (Input.GetKey(playerData.keybinds.leftKey))
             {
                 lastMove = Movement.left;
                 lastFlatMove = Movement.left;
                 lastFlatMoveD = false;
             }
-            if (Input.GetKey(keybinds.rightKey))
+            if (Input.GetKey(playerData.keybinds.rightKey))
             {
                 lastMove = Movement.right;
                 lastFlatMove = Movement.right;
                 lastFlatMoveD = true;
             }
 
-            if (Input.GetKey(keybinds.downKey))
+            if (Input.GetKey(playerData.keybinds.downKey))
             {
                 lastMove = Movement.down;
             }

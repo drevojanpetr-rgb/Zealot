@@ -23,12 +23,11 @@ public class SkillInfo
 public class Skills : MonoBehaviour
 {
     public SkillInfo SkillData;
-    public PlayerStats playerStats;
+    public PlayerData playerData => PlayerData.Instance;
     private SkillsManager manager;
     void Start()
     {
         manager = FindObjectOfType<SkillsManager>();
-        playerStats = FindObjectOfType<PlayerStats>();
     }
 
     public GameObject overlayTemplate;
@@ -52,9 +51,9 @@ public class Skills : MonoBehaviour
 
         createbuttonScipt.SkillName.text = SkillData.name;
         createbuttonScipt.SkillDesc.text = SkillData.desc;
-        createbuttonScipt.SkillUpgradeData.text = SkillData.value[playerStats.skillLevels[SkillData.id]].ToString() + " -> ";
-        if (playerStats.skillLevels[SkillData.id] < SkillData.prices.Length) 
-        { createbuttonScipt.SkillUpgradeData.text += SkillData.value[playerStats.skillLevels[SkillData.id]]; }
+        createbuttonScipt.SkillUpgradeData.text = SkillData.value[playerData.skillLevels[SkillData.id]].ToString() + " -> ";
+        if (playerData.skillLevels[SkillData.id] < SkillData.prices.Length) 
+        { createbuttonScipt.SkillUpgradeData.text += SkillData.value[playerData.skillLevels[SkillData.id]]; }
         else { createbuttonScipt.SkillUpgradeData.text += "MAXED"; }
 
 
