@@ -14,24 +14,23 @@ public class Dash : MonoBehaviour
     }
 
 
-
     void Update()
     {   //dash
-       if(Input.GetKeyDown(playerStats.playerDashKey)) 
+       if(Input.GetKeyDown(playerStats.keybinds.dashKey)) 
        {
             if (playerStats.currentState == PlayerStats.States.isFree)
             {
-                if (playerStats.playerDashCount > 0 && Time.time - playerStats.playerLastDashTime > playerStats.dashDuration+0.15)
+                if (playerStats.dashData.dashCount > 0 && Time.time - playerStats.dashData.lastDashTime > playerStats.dashData.dashDuration+0.15)
                 {
                     float dashDir = 0f;  
                         if (playerStats.lastFlatMove == PlayerStats.Movement.right){ dashDir = 1f; }
                         else if(playerStats.lastFlatMove == PlayerStats.Movement.left){ dashDir = -1f; }
                     if (dashDir != 0f)
                     {
-                        rb.linearVelocity = new Vector2(dashDir * playerStats.dashSpeed, 0f);
-                        playerStats.playerDashCount--;
+                        rb.linearVelocity = new Vector2(dashDir * playerStats.dashData.dashSpeed, 0f);
+                        playerStats.dashData.dashCount--;
                         playerStats.currentState = PlayerStats.States.isDashing;
-                        playerStats.playerLastDashTime = Time.time;
+                        playerStats.dashData.lastDashTime = Time.time;
                     }
                     if (animator != null)
                     {
@@ -41,7 +40,7 @@ public class Dash : MonoBehaviour
             }
        } 
        //ending dash
-       if(Time.time - playerStats.playerLastDashTime > playerStats.dashDuration && playerStats.currentState == PlayerStats.States.isDashing)
+       if(Time.time - playerStats.dashData.lastDashTime > playerStats.dashData.dashDuration && playerStats.currentState == PlayerStats.States.isDashing)
        {
             playerStats.currentState = PlayerStats.States.isFree;
             rb.linearVelocity = Vector2.zero;
@@ -52,10 +51,10 @@ public class Dash : MonoBehaviour
             rb.linearVelocityY = 0f;
        }
        //dash recharge
-       if(Time.time - playerStats.playerLastDashTime > playerStats.dashCooldown&&playerStats.playerDashCount < playerStats.dashCount)
+       if(Time.time - playerStats.dashData.lastDashTime > playerStats.dashData.dashCooldown&&playerStats.dashData.dashCount < playerStats.dashData.maxdashCount)
        {
-            playerStats.playerDashCount++;
-            playerStats.playerLastDashTime += playerStats.dashCooldown;
+            playerStats.dashData.dashCount++;
+            playerStats.dashData.lastDashTime += playerStats.dashData.dashCooldown;
        }
 
 

@@ -14,12 +14,12 @@ public class PlayerAttack : MonoBehaviour
         attackManager = GetComponent<AttackManager>();
     }
 
-    
-    void Update()
+
+     /*   void Update()
     {
         if (playerStats.currentState == PlayerStats.States.isFree)
         {
-            if (Input.GetKey(playerStats.playerAttackKey) && Time.time - playerStats.playerLastAttackTime > playerStats.attackCooldown)
+        if (Input.GetKey(playerStats.playerAttackKey) && Time.time - playerStats.playerLastAttackTime > playerStats.attackCooldown)
             {
 
                 Vector2 attackOffset = Vector2.zero;
@@ -56,5 +56,5 @@ public class PlayerAttack : MonoBehaviour
             playerStats.currentState = PlayerStats.States.isFree;
         }
 
-    }
+    } */
 }

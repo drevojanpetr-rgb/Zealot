@@ -1,34 +1,76 @@
 using JetBrains.Annotations;
 using System;
-using UnityEditor.Rendering.Universal;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 [System.Serializable]
 public class SkillInfo 
 {
     public short id;
-    public string skillName;
-    public string skillDesc;
+    public string name;
+    public string desc;
+    public short maxLevel;
+    public short requirementID;
+    public short requiredSkillID;
 
-    public short[] Prices = new short[] { 10, 20, 30, 40 };
-    public short[] Ammount = new short[] { 1, 1, 2, 2, 3 };
-    public short[] multiplier = new short[] { 1, 1, 1, 1, 1 };
+
+    public short[] prices = new short[] { 10, 20, 30, 40, 50 };
+    public short[] value = new short[] { 1, 1, 1, 1, 1 }; 
 }
 
 public class Skills : MonoBehaviour
 {
-    public SkillsManager manager;
-
     public SkillInfo SkillData;
-
+    public PlayerStats playerStats;
+    private SkillsManager manager;
     void Start()
     {
-        manager = GetComponent<SkillsManager>();
+        manager = FindObjectOfType<SkillsManager>();
+        playerStats = FindObjectOfType<PlayerStats>();
     }
 
-    public void Clicked()
+    public GameObject overlayTemplate;
+    public Transform canvasParent;
+    private static GameObject currentOverlay;
+
+    
+
+    
+    public void SpawnOverlay(Transform buttonTransform)
     {
+        if (currentOverlay != null) {Destroy(currentOverlay);}
+        currentOverlay = Instantiate(overlayTemplate, canvasParent);
+        currentOverlay.SetActive(true);
+        currentOverlay.transform.position = buttonTransform.position;
+
+        BuyButtonCreate createbuttonScipt = currentOverlay.GetComponentInChildren<BuyButtonCreate>();
+
+        createbuttonScipt.buyButton.onClick.RemoveAllListeners();
+        createbuttonScipt.buyButton.onClick.AddListener(BuySkill);
+
+        createbuttonScipt.SkillName.text = SkillData.name;
+        createbuttonScipt.SkillDesc.text = SkillData.desc;
+        createbuttonScipt.SkillUpgradeData.text = SkillData.value[playerStats.skillLevels[SkillData.id]].ToString() + " -> ";
+        if (playerStats.skillLevels[SkillData.id] < SkillData.prices.Length) 
+        { createbuttonScipt.SkillUpgradeData.text += SkillData.value[playerStats.skillLevels[SkillData.id]]; }
+        else { createbuttonScipt.SkillUpgradeData.text += "MAXED"; }
+
+
+
+    }
+    public void DeleteOverlay()
+    {
+        Destroy(currentOverlay);
+    }
+
+
+    public void BuySkill()
+    {
+        Debug.Log("Got to skill validation");
+        if (manager == null) { Debug.Log("No manager"); }
         manager.Upgrade(this);
     }
+
 }
