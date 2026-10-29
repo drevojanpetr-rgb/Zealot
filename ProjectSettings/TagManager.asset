@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Ground
+  - Jump_pad
   layers:
   - Default
   - TransparentFX
