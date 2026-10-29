@@ -194,6 +194,138 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 30236973}
   m_CullTransparentMesh: 1
+--- !u!1 &35615503
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 35615504}
+  - component: {fileID: 35615507}
+  - component: {fileID: 35615506}
+  - component: {fileID: 35615505}
+  m_Layer: 5
+  m_Name: EXIT
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &35615504
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 35615503}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 690898781}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -811.04, y: 504.16}
+  m_SizeDelta: {x: 220.0184, y: 117.3432}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &35615505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 35615503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 35615506}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1915410270}
+        m_TargetAssemblyTypeName: NewMonoBehaviourScript, Assembly-CSharp
+        m_MethodName: MainMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &35615506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 35615503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 7381445634496638021, guid: 4f770af6aa244de428e1312227dd2dc2, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &35615507
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 35615503}
+  m_CullTransparentMesh: 1
 --- !u!1 &103676584
 GameObject:
   m_ObjectHideFlags: 0
@@ -333,7 +465,6 @@ MonoBehaviour:
     requiredSkillID: 8
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &114704230
@@ -790,7 +921,6 @@ MonoBehaviour:
     requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 01000200030004000500
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &273365602
@@ -1172,7 +1302,6 @@ MonoBehaviour:
     requiredSkillID: 9
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &363855452
@@ -1404,7 +1533,6 @@ MonoBehaviour:
     requiredSkillID: 23
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &385719768
@@ -1561,7 +1689,6 @@ MonoBehaviour:
     requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 00000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &410705515
@@ -1943,7 +2070,6 @@ MonoBehaviour:
     requiredSkillID: 7
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &450524853
@@ -2100,7 +2226,6 @@ MonoBehaviour:
     requiredSkillID: 0
     prices: 0a0014001e0028003200
     value: 00000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &472598814
@@ -2332,7 +2457,6 @@ MonoBehaviour:
     requiredSkillID: 7
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &499519484
@@ -2489,7 +2613,6 @@ MonoBehaviour:
     requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &553608795
@@ -2646,7 +2769,6 @@ MonoBehaviour:
     requiredSkillID: 9
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &573961899
@@ -2803,7 +2925,6 @@ MonoBehaviour:
     requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 00000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &644869708
@@ -3064,6 +3185,7 @@ RectTransform:
   - {fileID: 1300581589}
   - {fileID: 858230231}
   - {fileID: 648986417}
+  - {fileID: 35615504}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3083,7 +3205,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96799cdec0a86c54db9a75042aa4f2fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillsManager
-  playerStats: {fileID: 0}
 --- !u!1 &755505806
 GameObject:
   m_ObjectHideFlags: 0
@@ -3144,7 +3265,6 @@ MonoBehaviour:
     requiredSkillID: 21
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &755505809
@@ -3301,7 +3421,6 @@ MonoBehaviour:
     requiredSkillID: 1
     prices: 0a0014001e0028003200
     value: 00000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &834610339
@@ -3521,7 +3640,6 @@ MonoBehaviour:
     requiredSkillID: 3
     prices: 0a00
     value: 0100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &918428712
@@ -3828,7 +3946,6 @@ MonoBehaviour:
     requiredSkillID: 5
     prices: 0a0014001e0028003200
     value: 00000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &952715522
@@ -3985,7 +4102,6 @@ MonoBehaviour:
     requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &997016024
@@ -4589,7 +4705,6 @@ MonoBehaviour:
     requiredSkillID: 25
     prices: 0a0014001e0028003200
     value: 00000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1368289117
@@ -4746,7 +4861,6 @@ MonoBehaviour:
     requiredSkillID: 17
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1384333898
@@ -4978,7 +5092,6 @@ MonoBehaviour:
     requiredSkillID: 7
     prices: 0a0014001e0028003200
     value: 00000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1541993173
@@ -5135,7 +5248,6 @@ MonoBehaviour:
     requiredSkillID: 12
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1618333018
@@ -5367,7 +5479,6 @@ MonoBehaviour:
     requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1699869717
@@ -5599,7 +5710,6 @@ MonoBehaviour:
     requiredSkillID: 14
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1796434877
@@ -5831,7 +5941,6 @@ MonoBehaviour:
     requiredSkillID: 3
     prices: 0a0014001e0028003200
     value: 00000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1880877179
@@ -5988,7 +6097,6 @@ MonoBehaviour:
     requiredSkillID: 20
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1909319806
@@ -6097,6 +6205,7 @@ GameObject:
   - component: {fileID: 1915410268}
   - component: {fileID: 1915410267}
   - component: {fileID: 1915410266}
+  - component: {fileID: 1915410270}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -6190,6 +6299,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1915410270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915410265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 235e36b2e39402347a15212e71859f1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
 --- !u!1 &1945011266
 GameObject:
   m_ObjectHideFlags: 0
@@ -6475,7 +6596,6 @@ MonoBehaviour:
     requiredSkillID: 14
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &2008150658
@@ -6632,7 +6752,6 @@ MonoBehaviour:
     requiredSkillID: 15
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &2012310123
@@ -6789,7 +6908,6 @@ MonoBehaviour:
     requiredSkillID: 1
     prices: 0a0014001e0028003200
     value: 00000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &2020567309
@@ -7096,7 +7214,6 @@ MonoBehaviour:
     requiredSkillID: 17
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
-  playerStats: {fileID: 0}
   overlayTemplate: {fileID: 3415696906067756144, guid: 50f602d0705b8be4680c961a1d7015df, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &2113154476
