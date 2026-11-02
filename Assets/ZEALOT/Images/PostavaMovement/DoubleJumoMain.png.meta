@@ -154,10 +154,10 @@ TextureImporter:
       name: DoubleJumoMain_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 9
-        width: 64
-        height: 119
+        x: 14
+        y: 3
+        width: 36
+        height: 52
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -176,10 +176,10 @@ TextureImporter:
       name: DoubleJumoMain_1
       rect:
         serializedVersion: 2
-        x: 64
-        y: 10
-        width: 64
-        height: 118
+        x: 78
+        y: 4
+        width: 36
+        height: 49
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -198,10 +198,10 @@ TextureImporter:
       name: DoubleJumoMain_2
       rect:
         serializedVersion: 2
-        x: 128
-        y: 1
-        width: 64
-        height: 127
+        x: 142
+        y: 0
+        width: 36
+        height: 58
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -220,10 +220,10 @@ TextureImporter:
       name: DoubleJumoMain_3
       rect:
         serializedVersion: 2
-        x: 192
-        y: 7
-        width: 64
-        height: 121
+        x: 205
+        y: 2
+        width: 38
+        height: 65
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -242,10 +242,10 @@ TextureImporter:
       name: DoubleJumoMain_4
       rect:
         serializedVersion: 2
-        x: 256
-        y: 6
-        width: 64
-        height: 122
+        x: 270
+        y: 2
+        width: 37
+        height: 76
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -264,10 +264,10 @@ TextureImporter:
       name: DoubleJumoMain_5
       rect:
         serializedVersion: 2
-        x: 320
-        y: 22
-        width: 64
-        height: 106
+        x: 334
+        y: 18
+        width: 36
+        height: 67
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -283,35 +283,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DoubleJumoMain_6
-      rect:
-        serializedVersion: 2
-        x: 384
-        y: 23
-        width: 64
-        height: 105
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a73f703c48d1d764da0863a80dd680c0
-      internalID: 1189917245306189984
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: DoubleJumoMain_7
       rect:
         serializedVersion: 2
-        x: 448
-        y: 19
-        width: 64
-        height: 109
+        x: 461
+        y: 13
+        width: 38
+        height: 54
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -330,10 +308,10 @@ TextureImporter:
       name: DoubleJumoMain_8
       rect:
         serializedVersion: 2
-        x: 512
-        y: 10
-        width: 64
-        height: 118
+        x: 526
+        y: 4
+        width: 36
+        height: 54
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -352,10 +330,10 @@ TextureImporter:
       name: DoubleJumoMain_9
       rect:
         serializedVersion: 2
-        x: 576
-        y: 10
-        width: 64
-        height: 118
+        x: 590
+        y: 4
+        width: 36
+        height: 49
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -374,10 +352,10 @@ TextureImporter:
       name: DoubleJumoMain_10
       rect:
         serializedVersion: 2
-        x: 640
-        y: 8
-        width: 64
-        height: 120
+        x: 654
+        y: 3
+        width: 36
+        height: 52
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -388,6 +366,28 @@ TextureImporter:
       bones: []
       spriteID: b1e72ae3de099e645b4a98b8b0bf2da7
       internalID: -331068144892186944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoubleJumoMain_6
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 17
+        width: 38
+        height: 61
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f555b00018028347a2082b7205a0a9b
+      internalID: 1189917245306189984
       vertices: []
       indices: 
       edges: []
@@ -406,11 +406,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       DoubleJumoMain_0: 7980868141111983892
       DoubleJumoMain_1: -440619363086367277
       DoubleJumoMain_10: -331068144892186944
+      DoubleJumoMain_11: -1211565714
+      DoubleJumoMain_12: 2109272481
+      DoubleJumoMain_13: 1152263995
+      DoubleJumoMain_14: 1256693280
+      DoubleJumoMain_16: -256309142
       DoubleJumoMain_2: -2109955548873778259
       DoubleJumoMain_3: 6425044773774668427
       DoubleJumoMain_4: 8122533294589361772

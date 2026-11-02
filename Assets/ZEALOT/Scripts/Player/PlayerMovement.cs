@@ -57,14 +57,22 @@ public class PlayerMovement : MonoBehaviour
             // Druhý skok ve vzduchu (Double Jump)
             else if (playerData.doubleJumpData.hasDoubleJump)
             {
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f); // Reset padací rychlosti pro okamžitý výskok
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+
+                // 2. Teprve teď přidáme sílu výskoku
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
 
-                GetComponent<Animator>().SetTrigger("DoubleJump"); // Spuštění animace plamene
+                // 3. Okamžitě odpalujeme animaci
+                GetComponent<Animator>().SetTrigger("DoubleJump");
 
+<<<<<<< Updated upstream
                 // Spotřebujeme double jump a vypneme ho, dokud postava nedopadne na zem
                 playerData.doubleJumpData.hasDoubleJump = false;
                 playerData.doubleJumpData.lastDoubleJumpTime = Time.time;
+=======
+                playerStats.hasDoubleJump = false;
+                playerStats.lastDoubleJumpTime = Time.time;
+>>>>>>> Stashed changes
                 Debug.Log("DoubleJumped");
             }
         }
