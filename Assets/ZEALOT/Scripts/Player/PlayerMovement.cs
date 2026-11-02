@@ -65,14 +65,14 @@ public class PlayerMovement : MonoBehaviour
                 // 3. Okamžitě odpalujeme animaci
                 GetComponent<Animator>().SetTrigger("DoubleJump");
 
-<<<<<<< Updated upstream
+
                 // Spotřebujeme double jump a vypneme ho, dokud postava nedopadne na zem
                 playerData.doubleJumpData.hasDoubleJump = false;
                 playerData.doubleJumpData.lastDoubleJumpTime = Time.time;
-=======
-                playerStats.hasDoubleJump = false;
-                playerStats.lastDoubleJumpTime = Time.time;
->>>>>>> Stashed changes
+
+                //playerStats.hasDoubleJump = false;
+                //playerStats.lastDoubleJumpTime = Time.time;
+
                 Debug.Log("DoubleJumped");
             }
         }
