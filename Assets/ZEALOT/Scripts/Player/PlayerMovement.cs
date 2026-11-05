@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private Animator anim;
     private PlayerStats playerStats;
-    private PlayerData playerData;
+    private PlayerData playerData => PlayerData.Instance;
     private bool isGrounded = false;
     private float horizontalInput = 0f;
 
@@ -23,7 +23,6 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         playerStats = GetComponent<PlayerStats>();
-        playerData = PlayerData.Instance;
     }
 
     void Update()
