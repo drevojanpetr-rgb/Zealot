@@ -62,7 +62,7 @@ public class PlayerData : MonoBehaviour
     public DoubleJumpData doubleJumpData;
 
     public long Money = 0;
-    public long SkillPoints = 0;
+    public long SkillPoints = 999;
 
     public int jetpack = 0;
     public int checkpoint = 0;
@@ -84,17 +84,13 @@ public class PlayerData : MonoBehaviour
     {
         switch (id)
         {
-            case 0:
-                playerMoveData.speed = value;
+            case 0: playerMoveData.speed = value;
                 break;
-            case 1:
-                dashData.dashDuration = value;
+            case 1: dashData.dashDuration = value;
                 break;
-            case 2:
-                dashData.dashSpeed = value;
+            case 2: dashData.dashSpeed = value;
                 break;
-            case 3:
-                dashData.dashDuration = value;
+            case 3: dashData.dashDuration = value;
                 break;
             default:
                 break;
