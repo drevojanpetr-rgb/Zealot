@@ -1253,6 +1253,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 893295628}
+  - component: {fileID: 893295629}
   m_Layer: 0
   m_Name: PlayerData
   m_TagString: Untagged
@@ -1275,6 +1276,57 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &893295629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 893295627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44414fa7da039aa4aa1821a95f3ab57a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerData
+  keybinds:
+    jumpKey: 32
+    rightKey: 100
+    leftKey: 97
+    downKey: 115
+    dashKey: 304
+    attackKey: 323
+    saveButton: 111
+    loadButton: 108
+  playerMoveData:
+    speed: 1
+  dashData:
+    dashSpeed: 20
+    dashDuration: 0.3
+    dashCooldown: 3
+    dashCount: 4
+    maxdashCount: 4
+    lastDashTime: 0
+    dashGroundReset: 1
+  doubleJumpData:
+    hasDoubleJump: 0
+    lastDoubleJumpTime: 0
+    doubleJumpCooldown: 2
+  Money: 0
+  SkillPoints: 0
+  jetpack: 0
+  checkpoint: 0
+  graphook: 0
+  adrenalin: 0
+  recharge: 0
+  jumppad: 0
+  rope: 0
+  cloud: 0
+  regen: 0
+  healthboost: 0
+  shield: 0
+  glider: 0
+  skillLevels: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  requiredSkills: 00000000
 --- !u!1 &970975086
 GameObject:
   m_ObjectHideFlags: 0
