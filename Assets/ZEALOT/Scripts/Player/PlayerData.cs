@@ -12,6 +12,7 @@ public class Keybinds
     public KeyCode attackKey = KeyCode.Mouse0;
     public KeyCode saveButton = KeyCode.O;
     public KeyCode loadButton = KeyCode.L;
+    public KeyCode escape = KeyCode.Escape;
 }
 
 [System.Serializable]

@@ -27,6 +27,9 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        //escape, jo tohle je celkem nahovno sory ze se sem tak vseru IJ
+        //if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) ;
+
         if (Keyboard.current == null) return;
 
         // 1. Detekce země přes OverlapCircle (pokud je přiřazen groundCheck)
