@@ -3,34 +3,15 @@ using UnityEngine;
 
 public class SkillsManager : MonoBehaviour
 {
-    private PlayerStats playerStats;
     private PlayerData playerData => PlayerData.Instance;
-    void Awake()
-    {
-        if (playerStats == null)
-        {
-            playerStats = FindObjectOfType<PlayerStats>();
-        }
-    }
+
    
     public void Upgrade(Skills data)
     {
         Debug.Log("SkillManager.Upgrade");
 
-        // Safety check to prevent NullReferenceException
-        if (playerStats == null)
-        {
-            playerStats = FindObjectOfType<PlayerStats>();
-            if (playerStats == null)
-            {
-                Debug.LogError("PlayerStats reference is missing in SkillsManager!");
-                return;
-            }
-        }
-
         short skillID = data.SkillData.id;
         int currentLevel = playerData.skillLevels[skillID];
-
         // 1. Check requirement ID first (make sure it's valid before checking the array)
         if (data.SkillData.requirementID != -1 && playerData.requiredSkills[data.SkillData.requirementID] == false)
         {
