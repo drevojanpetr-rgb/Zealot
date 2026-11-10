@@ -43,7 +43,7 @@ public class Skills : MonoBehaviour
         if (currentOverlay != null) {Destroy(currentOverlay);}
         currentOverlay = Instantiate(overlayTemplate, canvasParent);
         currentOverlay.SetActive(true);
-        currentOverlay.transform.position = buttonTransform.position;
+        //currentOverlay.transform.position = new Vector3(760.02f, 0.040268f,0);
 
         BuyButtonCreate createbuttonScipt = currentOverlay.GetComponentInChildren<BuyButtonCreate>();
 
