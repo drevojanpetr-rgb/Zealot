@@ -845,7 +845,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -5362030927090730411, guid: f29dc18ef665afc49a8886170d758a49, type: 3}
+  m_Sprite: {fileID: 8952563274842200865, guid: 1f88bd3b0a1cf47459a9ecbb68dda66b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -977,7 +977,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -5362030927090730411, guid: f29dc18ef665afc49a8886170d758a49, type: 3}
+  m_Sprite: {fileID: 8952563274842200865, guid: 1f88bd3b0a1cf47459a9ecbb68dda66b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1297,6 +1297,7 @@ MonoBehaviour:
     attackKey: 323
     saveButton: 111
     loadButton: 108
+    escape: 27
   playerMoveData:
     speed: 1
   dashData:
