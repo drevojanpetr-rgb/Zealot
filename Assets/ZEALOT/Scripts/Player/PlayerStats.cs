@@ -6,10 +6,10 @@ using UnityEngine.Rendering;
 
 public class PlayerStats : MonoBehaviour
 {
-    PlayerData playerData;
+    private PlayerData playerData => PlayerData.Instance;
     void Start()
     {
-        playerData = PlayerData.Instance;
+
     }
 
     //this is for saves
@@ -37,7 +37,6 @@ public class PlayerStats : MonoBehaviour
     }
     public Movement lastMove = Movement.right;
     public Movement lastFlatMove = Movement.left;
-
 
     private float lastJumpTime = 0;
     private bool lastFlatMoveD = true;

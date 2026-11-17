@@ -90,6 +90,8 @@ public class PlayerMovement : MonoBehaviour
         else if (horizontalInput < 0) transform.localScale = new Vector3(-2, 2, 1);
     }
 
+    
+
     void FixedUpdate()
     {
         // Pohyb probíhá ve FixedUpdate pro plynulou fyziku

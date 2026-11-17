@@ -307,8 +307,8 @@ MonoBehaviour:
     name: Arachnid Stick
     desc: Makes your grip better and you slide down less
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: 2
+    requiredSkillID: 8
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -557,81 +557,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 114858924}
   m_CullTransparentMesh: 1
---- !u!1 &144129600
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 144129601}
-  - component: {fileID: 144129603}
-  - component: {fileID: 144129602}
-  m_Layer: 5
-  m_Name: connector (5)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &144129601
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 144129600}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1639082776}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -389, y: 178}
-  m_SizeDelta: {x: 35.2577, y: 60.172}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &144129602
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 144129600}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &144129603
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 144129600}
-  m_CullTransparentMesh: 1
 --- !u!1 &157691670
 GameObject:
   m_ObjectHideFlags: 0
@@ -687,11 +612,11 @@ MonoBehaviour:
     id: 6
     name: Dash Count
     desc: Gives you more dashes
-    maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    maxLevel: 5
+    requirementID: 0
+    requiredSkillID: 4
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 01000100020003000400
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &157691673
@@ -938,81 +863,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 168403085}
   m_CullTransparentMesh: 1
---- !u!1 &205493113
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 205493114}
-  - component: {fileID: 205493116}
-  - component: {fileID: 205493115}
-  m_Layer: 5
-  m_Name: connector (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &205493114
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 205493113}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1639082776}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -66.900085, y: -142}
-  m_SizeDelta: {x: 35.2577, y: 60.172}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &205493115
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 205493113}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &205493116
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 205493113}
-  m_CullTransparentMesh: 1
 --- !u!1 &210085405
 GameObject:
   m_ObjectHideFlags: 0
@@ -1237,7 +1087,7 @@ MonoBehaviour:
     desc: You have multiple double jumps
     maxLevel: 0
     requirementID: 1
-    requiredSkillID: 9
+    requiredSkillID: 10
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -1616,11 +1466,11 @@ MonoBehaviour:
     id: 5
     name: Dash Reset
     desc: Resets your dash on ground
-    maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
-    prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    maxLevel: 1
+    requirementID: 0
+    requiredSkillID: 4
+    prices: 1900
+    value: 0100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &396291530
@@ -1717,162 +1567,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 396291527}
   m_CullTransparentMesh: 1
---- !u!1 &484539140
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 484539141}
-  - component: {fileID: 484539145}
-  - component: {fileID: 484539144}
-  - component: {fileID: 484539143}
-  - component: {fileID: 484539142}
-  m_Layer: 5
-  m_Name: Speed (10)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &484539141
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 484539140}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1293240087}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0.38353428}
-  m_AnchorMax: {x: 1, y: 0.38353428}
-  m_AnchoredPosition: {x: -239, y: 204}
-  m_SizeDelta: {x: 99.6834, y: 99.6834}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &484539142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 484539140}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9b8389e99f645348aa9dcd59e576cba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Skills
-  SkillData:
-    id: 10
-    name: Double Jump Count
-    desc: Lets you have multiple jumps
-    maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
-    prices: 0a0014001e0028003200
-    value: 000001000100010001000100
-  overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
-  canvasParent: {fileID: 690898781}
---- !u!114 &484539143
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 484539140}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 484539144}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 484539142}
-        m_TargetAssemblyTypeName: Skills, Assembly-CSharp
-        m_MethodName: SpawnOverlay
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 484539141}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &484539144
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 484539140}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 8366327780480739318, guid: fb6413384ca92a64eb11a70abc8e6957, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &484539145
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 484539140}
-  m_CullTransparentMesh: 1
 --- !u!1 &517284706
 GameObject:
   m_ObjectHideFlags: 0
@@ -1929,8 +1623,8 @@ MonoBehaviour:
     name: Weight
     desc: Makes you lighter
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: -1
+    requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -2043,7 +1737,7 @@ GameObject:
   - component: {fileID: 577931607}
   - component: {fileID: 577931606}
   m_Layer: 5
-  m_Name: Damage21
+  m_Name: Damage22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2081,12 +1775,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 21
+    id: 22
     name: Damage
     desc: You deal more damage
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: -1
+    requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -2242,7 +1936,7 @@ MonoBehaviour:
     desc: Makes you jump higher
     maxLevel: 0
     requirementID: 1
-    requiredSkillID: 9
+    requiredSkillID: 8
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -2549,7 +2243,7 @@ GameObject:
   - component: {fileID: 716242768}
   - component: {fileID: 716242767}
   m_Layer: 5
-  m_Name: InventorySize19
+  m_Name: InventorySize20
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2587,12 +2281,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 19
+    id: 20
     name: Inventory Size
     desc: You can have more items
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: -1
+    requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -2747,8 +2441,8 @@ MonoBehaviour:
     name: Light Footed
     desc: You can float and you take less fall damage
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: -1
+    requiredSkillID: 8
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -2903,8 +2597,8 @@ MonoBehaviour:
     name: Arachnid Duration
     desc: You can hold on longer
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: 2
+    requiredSkillID: 13
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -3092,7 +2786,7 @@ GameObject:
   - component: {fileID: 773633381}
   - component: {fileID: 773633380}
   m_Layer: 5
-  m_Name: AttackCooldown23
+  m_Name: AttackCooldown24
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3130,12 +2824,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 23
+    id: 24
     name: Double Jump Count
     desc: Lets you have multiple jumps
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: -1
+    requiredSkillID: 21
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -3248,7 +2942,7 @@ GameObject:
   - component: {fileID: 774111193}
   - component: {fileID: 774111192}
   m_Layer: 5
-  m_Name: Health24
+  m_Name: Health25
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3286,12 +2980,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 24
+    id: 25
     name: Health
     desc: You have more hp
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: -1
+    requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -3449,7 +3143,7 @@ MonoBehaviour:
     requirementID: -1
     requiredSkillID: -1
     prices: 0a0014001e0028003200
-    value: 00000100010001000100
+    value: 01000200030004000500
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &797270178
@@ -3635,7 +3329,7 @@ GameObject:
   - component: {fileID: 925969774}
   - component: {fileID: 925969773}
   m_Layer: 5
-  m_Name: SecondChance25
+  m_Name: SecondChance26
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3673,12 +3367,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 25
+    id: 26
     name: Second Chance
     desc: Heals you
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: -1
+    requiredSkillID: 24
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -4142,11 +3836,11 @@ MonoBehaviour:
     id: 4
     name: Dash Cooldown
     desc: Lets you dash more often
-    maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    maxLevel: 5
+    requirementID: 0
+    requiredSkillID: 2
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 05000400030002000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1055652427
@@ -4407,7 +4101,7 @@ GameObject:
   - component: {fileID: 1277378778}
   - component: {fileID: 1277378777}
   m_Layer: 5
-  m_Name: AttackSize22
+  m_Name: AttackSize23
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4445,12 +4139,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 22
+    id: 23
     name: Attack SIze
     desc: Your attack are bigger
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: -1
+    requiredSkillID: 21
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -4593,19 +4287,17 @@ RectTransform:
   - {fileID: 760671545}
   - {fileID: 731281521}
   - {fileID: 1836630969}
-  - {fileID: 484539141}
   - {fileID: 1843104692}
   - {fileID: 1338257257}
+  - {fileID: 2002952206}
   - {fileID: 716242766}
   - {fileID: 2098792388}
   - {fileID: 577931605}
   - {fileID: 1277378776}
   - {fileID: 773633379}
-  - {fileID: 1762566110}
   - {fileID: 774111191}
   - {fileID: 925969772}
   - {fileID: 1481355836}
-  - {fileID: 2002952206}
   m_Father: {fileID: 690898781}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -4743,11 +4435,11 @@ MonoBehaviour:
     id: 7
     name: Just Data
     desc: You can dash trough walls
-    maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
-    prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    maxLevel: 1
+    requirementID: 0
+    requiredSkillID: 6
+    prices: 1e00
+    value: 0100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1319953289
@@ -4900,8 +4592,8 @@ MonoBehaviour:
     name: Money
     desc: You get more money
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: -1
+    requiredSkillID: -1
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -5164,7 +4856,7 @@ GameObject:
   - component: {fileID: 1481355838}
   - component: {fileID: 1481355837}
   m_Layer: 5
-  m_Name: SecondWind26
+  m_Name: SecondWind27
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5202,12 +4894,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 26
+    id: 27
     name: Second Wind
     desc: Resets your cooldowns
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: -1
+    requiredSkillID: 25
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -5363,7 +5055,7 @@ MonoBehaviour:
     desc: Resets double jump on ground
     maxLevel: 0
     requirementID: 1
-    requiredSkillID: 9
+    requiredSkillID: 10
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -5592,11 +5284,11 @@ MonoBehaviour:
     id: 2
     name: Dash Duration
     desc: Makes your dash longer
-    maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    maxLevel: 5
+    requirementID: 0
+    requiredSkillID: 1
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 00000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1593559178
@@ -5950,7 +5642,6 @@ RectTransform:
   - {fileID: 251746734}
   - {fileID: 168403086}
   - {fileID: 1997918166}
-  - {fileID: 205493114}
   - {fileID: 1843399106}
   - {fileID: 1600405675}
   - {fileID: 2121311288}
@@ -5961,7 +5652,6 @@ RectTransform:
   - {fileID: 210085406}
   - {fileID: 673261797}
   - {fileID: 1911713499}
-  - {fileID: 144129601}
   - {fileID: 2111519607}
   - {fileID: 1058853571}
   - {fileID: 1781687750}
@@ -6040,11 +5730,11 @@ MonoBehaviour:
     id: 3
     name: Dash Speed
     desc: Makes your dash faster
-    maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    maxLevel: 5
+    requirementID: 0
+    requiredSkillID: 2
     prices: 0a0014001e0028003200
-    value: 000001000100010001000100
+    value: 00000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1732910607
@@ -6140,162 +5830,6 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1732910604}
-  m_CullTransparentMesh: 1
---- !u!1 &1762566109
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1762566110}
-  - component: {fileID: 1762566114}
-  - component: {fileID: 1762566113}
-  - component: {fileID: 1762566112}
-  - component: {fileID: 1762566111}
-  m_Layer: 5
-  m_Name: Recycle
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1762566110
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1762566109}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1293240087}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0.38353428}
-  m_AnchorMax: {x: 1, y: 0.38353428}
-  m_AnchoredPosition: {x: 83, y: -279}
-  m_SizeDelta: {x: 99.6834, y: 99.6834}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1762566111
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1762566109}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9b8389e99f645348aa9dcd59e576cba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Skills
-  SkillData:
-    id: 10
-    name: Double Jump Count
-    desc: Lets you have multiple jumps
-    maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
-    prices: 0a0014001e0028003200
-    value: 000001000100010001000100
-  overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
-  canvasParent: {fileID: 690898781}
---- !u!114 &1762566112
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1762566109}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 1762566113}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1762566111}
-        m_TargetAssemblyTypeName: Skills, Assembly-CSharp
-        m_MethodName: SpawnOverlay
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 1762566110}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &1762566113
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1762566109}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 8366327780480739318, guid: fb6413384ca92a64eb11a70abc8e6957, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &1762566114
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1762566109}
   m_CullTransparentMesh: 1
 --- !u!1 &1781687749
 GameObject:
@@ -6428,8 +5962,8 @@ MonoBehaviour:
     name: Shadow Step duration
     desc: Makes your clone last longer
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: 3
+    requiredSkillID: 15
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -6584,8 +6118,8 @@ MonoBehaviour:
     name: Shadow Step Cooldown
     desc: Makes Shadow step cooldown shorter
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: 3
+    requiredSkillID: 16
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -7148,7 +6682,7 @@ GameObject:
   - component: {fileID: 2002952208}
   - component: {fileID: 2002952207}
   m_Layer: 5
-  m_Name: MoreMaxMoney
+  m_Name: MoreMaxMoney19
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7190,8 +6724,8 @@ MonoBehaviour:
     name: Max Money
     desc: Your pockets are bigger
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: -1
+    requiredSkillID: 18
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
@@ -7379,7 +6913,7 @@ GameObject:
   - component: {fileID: 2098792390}
   - component: {fileID: 2098792389}
   m_Layer: 5
-  m_Name: MoreUniqueItems20
+  m_Name: MoreUniqueItems21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7417,12 +6951,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 20
+    id: 21
     name: More Unique items
     desc: You can have more different items
     maxLevel: 0
-    requirementID: 1
-    requiredSkillID: 9
+    requirementID: -1
+    requiredSkillID: 19
     prices: 0a0014001e0028003200
     value: 000001000100010001000100
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}

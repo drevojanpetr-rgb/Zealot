@@ -1327,7 +1327,7 @@ MonoBehaviour:
   shield: 0
   glider: 0
   skillLevels: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-  requiredSkills: 00000000
+  requiredSkills: 01010101
 --- !u!1 &970975086
 GameObject:
   m_ObjectHideFlags: 0
@@ -3040,7 +3040,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1936376640
 Transform:

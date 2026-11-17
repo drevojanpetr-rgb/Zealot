@@ -78,8 +78,8 @@ public class PlayerData : MonoBehaviour
     public int shield = 0;
     public int glider = 0;
 
-    public int[] skillLevels = new int[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-    public bool[] requiredSkills = new bool[] { false, false, false, false };
+    public int[] skillLevels = new int[] {67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+    public bool[] requiredSkills = new bool[] { true, true, true, true }; //dash,doublejump,arachnid,shadowStep
 
     public void ApplyUpgrade(short id, short value)
     {
