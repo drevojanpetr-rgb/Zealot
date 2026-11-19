@@ -1,88 +1,137 @@
-using JetBrains.Annotations;
-using System;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 [System.Serializable]
-public class SkillInfo 
+public class SkillInfo
 {
     public short id;
     public string name;
-    public string desc;
-    public short maxLevel;
-    public short requirementID;
-    public short requiredSkillID;
+    [TextArea] public string desc;
 
+    [Tooltip("-1 = nevyžaduje žádný speciální skill (dash, double jump...)")]
+    public short requirementID = -1;
 
-    public short[] prices = new short[] { 10, 20, 30, 40, 50 };
-    public short[] value = new short[] { 1, 1, 1, 1, 1 }; 
+    [Tooltip("-1 = nevyžaduje žádný předchozí upgrade")]
+    public short requiredSkillID = -1;
+
+    [Tooltip("Ceny za jednotlivé upgrady (počet prvků = Max Level)")]
+    public int[] prices = new int[] { 10, 20, 30, 40, 50 };
+
+    [Tooltip("Hodnoty skillu: Element 0 = základní hodnota (Lvl 0), Element 1 = Lvl 1 atd. (musí mít o 1 prvek více než Prices)")]
+    public float[] values = new float[] { 0f, 1f, 2f, 3f, 4f, 5f };
+
+    public int MaxLevel => prices != null ? prices.Length : 0;
 }
 
 public class Skills : MonoBehaviour
 {
     public SkillInfo SkillData;
-    public PlayerData playerData => PlayerData.Instance;
-    private SkillsManager manager;
-    void Start()
-    {
-        manager = FindObjectOfType<SkillsManager>();
-    }
-
     public GameObject overlayTemplate;
     public Transform canvasParent;
+
     private static GameObject currentOverlay;
+    private PlayerData playerData => PlayerData.Instance;
 
-    
-
-    
     public void SpawnOverlay(Transform buttonTransform)
     {
-        Debug.Log("Calledscript");
-        if (currentOverlay != null) {Destroy(currentOverlay);}
+        if (currentOverlay != null)
+        {
+            Destroy(currentOverlay);
+        }
+
         currentOverlay = Instantiate(overlayTemplate, canvasParent);
         currentOverlay.SetActive(true);
-        //currentOverlay.transform.position = new Vector3(760.02f, 0.040268f,0);
 
-        BuyButtonCreate createbuttonScipt = currentOverlay.GetComponentInChildren<BuyButtonCreate>();
-
-        createbuttonScipt.buyButton.onClick.RemoveAllListeners();
-        createbuttonScipt.buyButton.onClick.AddListener(BuySkill);
-
-        createbuttonScipt.SkillName.text = SkillData.name;
-        createbuttonScipt.SkillDesc.text = SkillData.desc;
-        createbuttonScipt.SkillUpgradeData.text = SkillData.value[playerData.skillLevels[SkillData.id]].ToString() + " -> ";
-        if (playerData.skillLevels[SkillData.id] < SkillData.prices.Length) 
-        { createbuttonScipt.SkillUpgradeData.text += SkillData.value[playerData.skillLevels[SkillData.id]]; }
-        else { createbuttonScipt.SkillUpgradeData.text += "MAXED"; }
-        createbuttonScipt.SkillLevel.text = playerData.skillLevels[SkillData.id].ToString();
-        createbuttonScipt.buyText.text = SkillData.prices[playerData.skillLevels[SkillData.id]].ToString() + " Skill Points";
-
-
-
+        RefreshOverlayUI();
     }
+
     public void DeleteOverlay()
     {
-        Destroy(currentOverlay);
+        if (currentOverlay != null)
+        {
+            Destroy(currentOverlay);
+        }
     }
-
 
     public void BuySkill()
     {
-        Debug.Log("Got to skill validation");
-        if (manager == null) { Debug.Log("No manager"); }
-        manager.Upgrade(this);
+        if (SkillsManager.Instance == null)
+        {
+            Debug.LogError("Chybí SkillsManager ve scéně!");
+            return;
+        }
 
-        BuyButtonCreate createbuttonScipt = currentOverlay.GetComponentInChildren<BuyButtonCreate>();
-        createbuttonScipt.SkillName.text = SkillData.name;
-        createbuttonScipt.SkillDesc.text = SkillData.desc;
-        createbuttonScipt.SkillUpgradeData.text = SkillData.value[playerData.skillLevels[SkillData.id]].ToString() + " -> ";
-        if (playerData.skillLevels[SkillData.id] < SkillData.prices.Length)
-        { createbuttonScipt.SkillUpgradeData.text += SkillData.value[playerData.skillLevels[SkillData.id]]; }
-        else { createbuttonScipt.SkillUpgradeData.text += "MAXED"; }
-        createbuttonScipt.SkillLevel.text = playerData.skillLevels[SkillData.id].ToString();
-        createbuttonScipt.buyText.text = SkillData.prices[playerData.skillLevels[SkillData.id]].ToString() + " Skill Points";
+        if (SkillsManager.Instance.Upgrade(this))
+        {
+            RefreshOverlayUI();
+        }
     }
 
+    private void RefreshOverlayUI()
+    {
+        if (currentOverlay == null || playerData == null) return;
+
+        BuyButtonCreate ui = currentOverlay.GetComponentInChildren<BuyButtonCreate>();
+        if (ui == null)
+        {
+            Debug.LogError("Na overlayTemplate chybí komponenta BuyButtonCreate!");
+            return;
+        }
+
+        if (SkillData.id < 0 || SkillData.id >= playerData.skillLevels.Length)
+        {
+            Debug.LogError($"Neplatné Skill ID: {SkillData.id}");
+            return;
+        }
+
+        int currentLevel = playerData.skillLevels[SkillData.id];
+        bool isMaxed = currentLevel >= SkillData.MaxLevel;
+
+        // Základní info
+        ui.SkillName.text = SkillData.name;
+        ui.SkillDesc.text = SkillData.desc;
+        ui.SkillLevel.text = $"Lvl <b>{currentLevel}</b> / {SkillData.MaxLevel}";
+
+        if (ui.skillPoints != null)
+        {
+            ui.skillPoints.text = $"<b>{playerData.SkillPoints}</b> SP";
+        }
+
+        // Výpis hodnot (aktuální → další)
+        float currentVal = (currentLevel < SkillData.values.Length) ? SkillData.values[currentLevel] : 0f;
+
+        if (!isMaxed && (currentLevel + 1) < SkillData.values.Length)
+        {
+            float nextVal = SkillData.values[currentLevel + 1];
+            ui.SkillUpgradeData.text = $"{currentVal:0.##}  →  <color=#007A33><b>{nextVal:0.##}</b></color>";
+        }
+        else
+        {
+            ui.SkillUpgradeData.text = $"<color=#007A33><b>{currentVal:0.##} → MAXXED </b></color>";
+        }
+
+        // Tlačítko nákupu
+        string failReason = string.Empty;
+        bool canBuy = SkillsManager.Instance != null && SkillsManager.Instance.CanUpgrade(this, out failReason);
+
+        if (isMaxed)
+        {
+            ui.buyText.text = "<b>MAXED</b>";
+        }
+        else if (!canBuy && failReason == "LOCKED")
+        {
+            ui.buyText.text = "<color=#AA0000><b>LOCKED</b></color>";
+        }
+        else if (!canBuy && failReason == "NO_POINTS")
+        {
+            ui.buyText.text = $"<color=#AA0000><b>{SkillData.prices[currentLevel]} SP</b></color>";
+        }
+        else
+        {
+            ui.buyText.text = $"<b>{SkillData.prices[currentLevel]} SP</b>";
+        }
+
+        ui.buyButton.interactable = canBuy;
+        ui.buyButton.onClick.RemoveAllListeners();
+        ui.buyButton.onClick.AddListener(BuySkill);
+    }
 }

@@ -26,10 +26,10 @@ public class DashData
 {
     public short dashSpeed = 20;
     public double dashDuration = 0.3;
-    public float dashCooldown = 3;
+    public float dashCooldown = 3f;
     public short dashCount = 4;
     public short maxdashCount = 4;
-    public float lastDashTime = 0;
+    public float lastDashTime = 0f;
     public bool dashGroundReset = true;
 }
 
@@ -37,8 +37,8 @@ public class DashData
 public class DoubleJumpData
 {
     public bool hasDoubleJump = false;
-    public float lastDoubleJumpTime = 0;
-    public float doubleJumpCooldown = 2;
+    public float lastDoubleJumpTime = 0f;
+    public float doubleJumpCooldown = 2f;
 }
 
 public class PlayerData : MonoBehaviour
@@ -78,22 +78,29 @@ public class PlayerData : MonoBehaviour
     public int shield = 0;
     public int glider = 0;
 
-    public int[] skillLevels = new int[] {67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-    public bool[] requiredSkills = new bool[] { true, true, true, true }; //dash,doublejump,arachnid,shadowStep
+    // Opraveno: všechny skilly začínají na 0 (měl jsi tam 67 na indexu 0)
+    public int[] skillLevels = new int[28];
+    public bool[] requiredSkills = new bool[] { true, true, true, true }; // dash, doublejump, arachnid, shadowStep
 
-    public void ApplyUpgrade(short id, short value)
+    public void ApplyUpgrade(short id, float value)
     {
         switch (id)
         {
-            case 0: playerMoveData.speed = value;
+            case 0:
+                playerMoveData.speed = (short)value;
                 break;
-            case 1: dashData.dashDuration = value;
+            case 1:
+                dashData.dashDuration = value;
                 break;
-            case 2: dashData.dashSpeed = value;
+            case 2:
+                dashData.dashSpeed = (short)value;
                 break;
-            case 3: dashData.dashDuration = value;
+            case 3:
+                // Poznámka: měl jsi tu podruhé dashDuration, možná jsi chtěl dashCooldown?
+                dashData.dashCooldown = value;
                 break;
             default:
+                Debug.LogWarning($"ApplyUpgrade nemá definovaný case pro skill ID: {id}");
                 break;
         }
     }

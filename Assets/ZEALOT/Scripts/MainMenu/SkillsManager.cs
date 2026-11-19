@@ -1,60 +1,100 @@
-using System;
 using UnityEngine;
 
 public class SkillsManager : MonoBehaviour
 {
+    public static SkillsManager Instance { get; private set; }
     private PlayerData playerData => PlayerData.Instance;
 
-    public void Upgrade(Skills data)
+    private void Awake()
     {
-        Debug.Log("SkillManager.Upgrade");
-
-        short skillID = data.SkillData.id;
-        int reqID = data.SkillData.requirementID;
-        int reqUpgradeID = data.SkillData.requiredSkillID;
-        int currentLevel = playerData.skillLevels[skillID];
-        // 1. Check required skill bool (Dash, double jump, etc)
-        if (reqID != -1)
+        if (Instance != null && Instance != this)
         {
-            // SAFETY CHECK: Make sure the ID isn't larger than the array!
-            if (reqID >= playerData.requiredSkills.Length)
-            {
-                Debug.LogError($"CRITICAL ERROR: requirementID is {reqID}, but array size is only {playerData.requiredSkills.Length}!");
-                return; 
-            }
-
-            if (playerData.requiredSkills[reqID] == false)
-            {
-                Debug.Log("Does not have required skill (requirementID check failed)");
-                return;
-            }
-        }
-        // 2. Check required upgrade dependency
-        if (reqUpgradeID != -1)
-        {
-            if (playerData.skillLevels[reqUpgradeID] == 0)
-            {
-                Debug.Log("Don't own required upgrade");
-                return;
-            }
-        }
-        // 3. Check if maxed
-        if (currentLevel >= data.SkillData.prices.Length - 1)
-        {
-            Debug.Log("Skill already maxed");
+            Destroy(gameObject);
             return;
         }
-        // 4. Check Skill Points
-        if (playerData.SkillPoints < data.SkillData.prices[currentLevel + 1])
-        {
-            Debug.Log("No skill points");
-            return;
-        }
-        // 5. If it made it past all the "returns" above, it is safe to upgrade!
-        playerData.SkillPoints -= data.SkillData.prices[currentLevel + 1];
-        playerData.ApplyUpgrade(skillID, data.SkillData.value[currentLevel + 1]);
-        playerData.skillLevels[skillID] += 1;
+        Instance = this;
+    }
 
-        Debug.Log($"Successfully upgraded skill {skillID} to level {playerData.skillLevels[skillID]}");
+    public bool CanUpgrade(Skills skill, out string failReason)
+    {
+        failReason = string.Empty;
+        SkillInfo data = skill.SkillData;
+        int currentLevel = playerData.skillLevels[data.id];
+
+        // 1. Kontrola max levelu
+        if (currentLevel >= data.MaxLevel)
+        {
+            failReason = "MAXED";
+            return false;
+        }
+
+        // 2. Kontrola požadované schopnosti (Dash, Double Jump...)
+        if (data.requirementID != -1)
+        {
+            if (data.requirementID < 0 || data.requirementID >= playerData.requiredSkills.Length)
+            {
+                Debug.LogError($"CRITICAL ERROR: requirementID je {data.requirementID}, ale pole má velikost jen {playerData.requiredSkills.Length}!");
+                failReason = "ERROR";
+                return false;
+            }
+
+            if (!playerData.requiredSkills[data.requirementID])
+            {
+                failReason = "LOCKED";
+                return false;
+            }
+        }
+
+        // 3. Kontrola požadovaného předchozího upgradu
+        if (data.requiredSkillID != -1)
+        {
+            if (data.requiredSkillID < 0 || data.requiredSkillID >= playerData.skillLevels.Length)
+            {
+                Debug.LogError($"CRITICAL ERROR: requiredSkillID je {data.requiredSkillID}, mimo rozsah pole!");
+                failReason = "ERROR";
+                return false;
+            }
+
+            if (playerData.skillLevels[data.requiredSkillID] == 0)
+            {
+                failReason = "LOCKED";
+                return false;
+            }
+        }
+
+        // 4. Kontrola Skill Pointů (cena pro další level je na indexu currentLevel)
+        if (playerData.SkillPoints < data.prices[currentLevel])
+        {
+            failReason = "NO_POINTS";
+            return false;
+        }
+
+        return true;
+    }
+
+    public bool Upgrade(Skills skill)
+    {
+        if (!CanUpgrade(skill, out string failReason))
+        {
+            Debug.Log($"Nelze upgradovat {skill.SkillData.name}: {failReason}");
+            return false;
+        }
+
+        SkillInfo data = skill.SkillData;
+        int currentLevel = playerData.skillLevels[data.id];
+
+        // Odečtení ceny a aplikace nové hodnoty
+        playerData.SkillPoints -= data.prices[currentLevel];
+
+        int nextLevel = currentLevel + 1;
+        playerData.skillLevels[data.id] = nextLevel;
+
+        if (nextLevel < data.values.Length)
+        {
+            playerData.ApplyUpgrade(data.id, data.values[nextLevel]);
+        }
+
+        Debug.Log($"Úspěšně upgradován skill {data.name} (ID {data.id}) na level {nextLevel}");
+        return true;
     }
 }
