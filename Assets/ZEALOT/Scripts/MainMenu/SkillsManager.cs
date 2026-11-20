@@ -21,19 +21,17 @@ public class SkillsManager : MonoBehaviour
         SkillInfo data = skill.SkillData;
         int currentLevel = playerData.skillLevels[data.id];
 
-        // 1. Kontrola max levelu
         if (currentLevel >= data.MaxLevel)
         {
             failReason = "MAXED";
             return false;
         }
 
-        // 2. Kontrola požadované schopnosti (Dash, Double Jump...)
         if (data.requirementID != -1)
         {
             if (data.requirementID < 0 || data.requirementID >= playerData.requiredSkills.Length)
             {
-                Debug.LogError($"CRITICAL ERROR: requirementID je {data.requirementID}, ale pole má velikost jen {playerData.requiredSkills.Length}!");
+                Debug.LogError($"Invalid requirementID: {data.requirementID}");
                 failReason = "ERROR";
                 return false;
             }
@@ -45,12 +43,11 @@ public class SkillsManager : MonoBehaviour
             }
         }
 
-        // 3. Kontrola požadovaného předchozího upgradu
         if (data.requiredSkillID != -1)
         {
             if (data.requiredSkillID < 0 || data.requiredSkillID >= playerData.skillLevels.Length)
             {
-                Debug.LogError($"CRITICAL ERROR: requiredSkillID je {data.requiredSkillID}, mimo rozsah pole!");
+                Debug.LogError($"Invalid requiredSkillID: {data.requiredSkillID}");
                 failReason = "ERROR";
                 return false;
             }
@@ -62,7 +59,6 @@ public class SkillsManager : MonoBehaviour
             }
         }
 
-        // 4. Kontrola Skill Pointů (cena pro další level je na indexu currentLevel)
         if (playerData.SkillPoints < data.prices[currentLevel])
         {
             failReason = "NO_POINTS";
@@ -74,27 +70,23 @@ public class SkillsManager : MonoBehaviour
 
     public bool Upgrade(Skills skill)
     {
-        if (!CanUpgrade(skill, out string failReason))
-        {
-            Debug.Log($"Nelze upgradovat {skill.SkillData.name}: {failReason}");
-            return false;
-        }
+        if (!CanUpgrade(skill, out _)) return false;
 
         SkillInfo data = skill.SkillData;
         int currentLevel = playerData.skillLevels[data.id];
 
-        // Odečtení ceny a aplikace nové hodnoty
         playerData.SkillPoints -= data.prices[currentLevel];
+        playerData.skillLevels[data.id] = currentLevel + 1;
 
-        int nextLevel = currentLevel + 1;
-        playerData.skillLevels[data.id] = nextLevel;
-
-        if (nextLevel < data.values.Length)
+        if (currentLevel < data.values.Length)
         {
-            playerData.ApplyUpgrade(data.id, data.values[nextLevel]);
+            playerData.ApplyUpgrade(data.id, data.values[currentLevel]);
+        }
+        else
+        {
+            Debug.LogWarning($"Values array too short on {data.name} (ID {data.id}).");
         }
 
-        Debug.Log($"Úspěšně upgradován skill {data.name} (ID {data.id}) na level {nextLevel}");
         return true;
     }
 }

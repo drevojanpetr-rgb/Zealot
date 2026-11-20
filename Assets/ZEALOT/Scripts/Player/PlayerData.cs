@@ -78,7 +78,6 @@ public class PlayerData : MonoBehaviour
     public int shield = 0;
     public int glider = 0;
 
-    // Opraveno: všechny skilly začínají na 0 (měl jsi tam 67 na indexu 0)
     public int[] skillLevels = new int[28];
     public bool[] requiredSkills = new bool[] { true, true, true, true }; // dash, doublejump, arachnid, shadowStep
 
@@ -86,22 +85,23 @@ public class PlayerData : MonoBehaviour
     {
         switch (id)
         {
-            case 0:
-                playerMoveData.speed = (short)value;
-                break;
             case 1:
-                dashData.dashDuration = value;
+                playerMoveData.speed = (short)value;
+                Debug.Log("speed is now : " + playerMoveData.speed);
                 break;
             case 2:
-                dashData.dashSpeed = (short)value;
+                dashData.dashDuration = value;
+                Debug.Log("Dash duration is now : " + dashData.dashDuration);
                 break;
             case 3:
-                // Poznámka: měl jsi tu podruhé dashDuration, možná jsi chtěl dashCooldown?
+                dashData.dashSpeed = (short)value;
+                break;
+            case 4:
                 dashData.dashCooldown = value;
                 break;
             default:
-                Debug.LogWarning($"ApplyUpgrade nemá definovaný case pro skill ID: {id}");
+                Debug.LogWarning($"Unhandled skill ID: {id}");
                 break;
         }
     }
-}   
+}
