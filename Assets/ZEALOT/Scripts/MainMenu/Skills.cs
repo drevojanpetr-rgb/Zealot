@@ -93,20 +93,22 @@ public class Skills : MonoBehaviour
 
         if (ui.skillPoints != null)
         {
-            ui.skillPoints.text = $"<b>{playerData.SkillPoints}</b> SP";
+            ui.skillPoints.text = $"Skill Points : <b>{playerData.SkillPoints}</b>";
         }
 
         // Výpis hodnot (aktuální → další)
-        float currentVal = (currentLevel < SkillData.values.Length) ? SkillData.values[currentLevel] : 0f;
+        float currentVal = (currentLevel > 0 && currentLevel <= SkillData.values.Length)
+                    ? SkillData.values[currentLevel - 1]
+                    : 0f;
 
-        if (!isMaxed && (currentLevel + 1) < SkillData.values.Length)
+        if (!isMaxed && currentLevel < SkillData.values.Length)
         {
-            float nextVal = SkillData.values[currentLevel + 1];
+            float nextVal = SkillData.values[currentLevel];
             ui.SkillUpgradeData.text = $"{currentVal:0.##}  →  <color=#007A33><b>{nextVal:0.##}</b></color>";
         }
         else
         {
-            ui.SkillUpgradeData.text = $"<color=#007A33><b>{currentVal:0.##} → MAXXED </b></color>";
+            ui.SkillUpgradeData.text = $"<color=#007A33><b>{currentVal:0.##}</b></color>";
         }
 
         // Tlačítko nákupu
