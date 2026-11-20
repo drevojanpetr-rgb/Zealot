@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-public class NewMonoBehaviourScript : MonoBehaviour
+public class Scene_Manager : MonoBehaviour
 {
     public void PlayGame()
     {
