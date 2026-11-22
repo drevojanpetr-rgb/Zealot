@@ -17,7 +17,14 @@ public class PlayerMovement : MonoBehaviour
     private PlayerData playerData => PlayerData.Instance;
     private bool isGrounded = false;
     private float horizontalInput = 0f;
+    private float wallJumpLockTimer = 0f;
 
+  
+    public void TriggerWallJumpLock(float duration)
+    {
+        wallJumpLockTimer = duration;
+        horizontalInput = 0f; 
+    }
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -27,75 +34,73 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        //escape, jo tohle je celkem nahovno sory ze se sem tak vseru IJ
-        //if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) ;
-
         if (Keyboard.current == null) return;
 
-        // 1. Detekce země přes OverlapCircle (pokud je přiřazen groundCheck)
+        // Odpočet času, kdy po odrazu ze zdi nezasahujeme do pohybu do stran
+        if (wallJumpLockTimer > 0)
+        {
+            wallJumpLockTimer -= Time.deltaTime;
+        }
+
+        // 1. Detekce země
         if (groundCheck != null)
         {
             isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
         }
 
+        // Pokud hráč dashuje, útočí nebo VISÍ NA ZDI, tento skript dál nepokračuje (neprovede skok ani double jump)
         if (playerStats == null || playerStats.currentState != PlayerStats.States.isFree) return;
 
-        // 2. Pohyb do stran (Nový Input System)
+        // 2. Pohyb do stran
         horizontalInput = 0f;
         if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;
         if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) horizontalInput = 1f;
 
-        // 3. Jednotná logika pro Skok i Double Jump
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        // 3. Skok a Double Jump (spustí se jen pokud wallJumpLockTimer už doběhl)
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && wallJumpLockTimer <= 0f)
         {
-            // První skok ze země
             if (isGrounded)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-
                 if (anim != null) anim.SetTrigger("Jump");
-
-                // Okamžitě zrušíme stav na zemi, aby si hra nemyslela, že stále stojíš na podlaze
                 isGrounded = false;
             }
-            // Druhý skok ve vzduchu (Double Jump)
             else if (playerData != null && playerData.doubleJumpData != null && playerData.doubleJumpData.hasDoubleJump)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
-
-                // 2. Teprve teď přidáme sílu výskoku
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-
-                // 3. Okamžitě odpalujeme animaci
                 if (anim != null) anim.SetTrigger("DoubleJump");
 
-                // Spotřebujeme double jump a vypneme ho, dokud postava nedopadne na zem
                 playerData.doubleJumpData.hasDoubleJump = false;
                 playerData.doubleJumpData.lastDoubleJumpTime = Time.time;
-
-                Debug.Log("DoubleJumped");
             }
         }
 
-        // 4. Aktualizace parametrů v Animatoru
+        // 4. Animator
         if (anim != null)
         {
             anim.SetBool("isGrounded", isGrounded);
             anim.SetFloat("speed", Mathf.Abs(horizontalInput));
         }
 
-        // Otočení postavičky
-        if (horizontalInput > 0) transform.localScale = new Vector3(2, 2, 1);
-        else if (horizontalInput < 0) transform.localScale = new Vector3(-2, 2, 1);
+        // Otočení postavičky (pouze pokud zrovna neodlétáme ze zdi)
+        if (wallJumpLockTimer <= 0f)
+        {
+            if (horizontalInput > 0) transform.localScale = new Vector3(2, 2, 1);
+            else if (horizontalInput < 0) transform.localScale = new Vector3(-2, 2, 1);
+        }
     }
-
-    
 
     void FixedUpdate()
     {
-        // Pohyb probíhá ve FixedUpdate pro plynulou fyziku
-        if (playerStats != null && playerStats.currentState == PlayerStats.States.isDashing) return;
+        // Nepřepisujeme rychlost, pokud hráč dashuje, visí na zdi, NEBO se právě odrazil ze zdi!
+        if (playerStats != null && (playerStats.currentState == PlayerStats.States.isDashing || playerStats.currentState == PlayerStats.States.isSticking))
+        {
+            return;
+        }
+
+        if (wallJumpLockTimer > 0f) return;
 
         if (rb != null)
         {

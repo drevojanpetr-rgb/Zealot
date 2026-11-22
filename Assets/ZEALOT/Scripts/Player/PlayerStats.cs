@@ -21,6 +21,7 @@ public class PlayerStats : MonoBehaviour
         isFree,
         isAttacking,
         isDashing,
+        isSticking,
 
 
 
