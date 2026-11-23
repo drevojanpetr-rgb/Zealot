@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 [System.Serializable]
@@ -10,6 +11,7 @@ public class Keybinds
 
     public KeyCode dashKey = KeyCode.LeftShift;
     public KeyCode attackKey = KeyCode.Mouse0;
+    public KeyCode shadowStepKey = KeyCode.G;
     public KeyCode saveButton = KeyCode.O;
     public KeyCode loadButton = KeyCode.L;
     public KeyCode escape = KeyCode.Escape;
@@ -41,6 +43,16 @@ public class DoubleJumpData
     public float doubleJumpCooldown = 2f;
 }
 
+[System.Serializable]
+public class ShadowStepData
+{
+    public bool hasSS = false;
+    public float lastSS = 0f;
+    public float SScd = 10f;
+    public float SSduration = 5f;
+}
+
+
 public class PlayerData : MonoBehaviour
 {
     public static PlayerData Instance { get; private set; }
@@ -61,6 +73,7 @@ public class PlayerData : MonoBehaviour
     public PlayerMoveData playerMoveData;
     public DashData dashData;
     public DoubleJumpData doubleJumpData;
+    public ShadowStepData shadowStepData;
 
     public long Money = 0;
     public long SkillPoints = 999;
