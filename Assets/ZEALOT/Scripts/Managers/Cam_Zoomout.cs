@@ -1,64 +1,35 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class CameraZoom : MonoBehaviour
 {
     Camera cam;
-    Rigidbody2D playerRb;
+    float defaultSize;
 
-    bool zoomIn;
+    [Range(2, 20)]
+    public float zoomSize = 4f;
 
-    [Range(2, 10)]
-    public float zoomSize;
-
-    [Range(0.01f, 0.1f)]
-    public float zoomSpeed;
-
-    [Range(1, 3)]
-    public float waitTime;
-
-    float waitCounter;
+    [Range(0.01f, 0.2f)]
+    public float zoomSpeed = 0.05f;
 
     private void Awake()
     {
         cam = Camera.main;
-        playerRb = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
-    }
-
-    void ZoomIn()
-    {
-        cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, zoomSize, zoomSpeed);
-    }
-
-    void ZoomOut()
-    {
-        cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, 10, zoomSpeed);
+        if (cam == null) cam = GetComponent<Camera>();
+        defaultSize = cam.orthographicSize;
     }
 
     private void LateUpdate()
     {
-        if (Mathf.Abs(playerRb.linearVelocity.magnitude) < 8)
+        if (cam == null) return;
+
+        float target = defaultSize;
+
+        if (Keyboard.current != null && Keyboard.current.cKey.isPressed)
         {
-            waitCounter += Time.deltaTime;
-            if (waitCounter > waitTime)
-            {
-                zoomIn = true;
-            }
-        }
-        else
-        {
-            zoomIn = false;
-            waitCounter = 0;
+            target = zoomSize;
         }
 
-        if (zoomIn)
-        {
-            ZoomIn();
-        }
-        else
-        {
-            ZoomOut();
-        }
+        cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, target, zoomSpeed);
     }
 }

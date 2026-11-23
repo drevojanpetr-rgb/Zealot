@@ -2399,9 +2399,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd26fc8b57001d940842344264dcfa63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  zoomSize: 2
-  zoomSpeed: 0.1
-  waitTime: 1
+  zoomSize: 20
+  zoomSpeed: 0.05
 --- !u!1 &730597011
 GameObject:
   m_ObjectHideFlags: 0
