@@ -14,7 +14,10 @@ public class PlayerStats : MonoBehaviour
 
     //this is for saves
     public static PlayerStats Instance { get; private set; }
-
+    public Transform groundCheck;
+    public float groundCheckRadius = 0.2f;
+    public LayerMask groundLayer;
+    public bool isGrounded = false;
     //STATES
     public enum States
     {
@@ -50,7 +53,10 @@ public class PlayerStats : MonoBehaviour
     }
     void Update()
     {
-
+        if (groundCheck != null)
+        {
+            isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        }
 
         //last move dir
         if (Input.GetKey(playerData.keybinds.jumpKey))

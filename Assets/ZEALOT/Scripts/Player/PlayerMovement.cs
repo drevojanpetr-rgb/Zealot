@@ -15,7 +15,7 @@ public class PlayerMovement : MonoBehaviour
     private Animator anim;
     private PlayerStats playerStats;
     private PlayerData playerData => PlayerData.Instance;
-    private bool isGrounded = false;
+
     private float horizontalInput = 0f;
     private float wallJumpLockTimer = 0f;
 
@@ -43,9 +43,9 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // 1. Detekce země
-        if (groundCheck != null)
+        if (playerStats.groundCheck != null)
         {
-            isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+            playerStats.isGrounded = Physics2D.OverlapCircle(playerStats.groundCheck.position, playerStats.groundCheckRadius, playerStats.groundLayer);
         }
 
         // Pokud hráč dashuje, útočí nebo VISÍ NA ZDI, tento skript dál nepokračuje (neprovede skok ani double jump)
@@ -59,12 +59,12 @@ public class PlayerMovement : MonoBehaviour
         // 3. Skok a Double Jump (spustí se jen pokud wallJumpLockTimer už doběhl)
         if (Keyboard.current.spaceKey.wasPressedThisFrame && wallJumpLockTimer <= 0f)
         {
-            if (isGrounded)
+            if (playerStats.isGrounded)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
                 if (anim != null) anim.SetTrigger("Jump");
-                isGrounded = false;
+                playerStats.isGrounded = false;
             }
             else if (playerData != null && playerData.doubleJumpData != null && playerData.doubleJumpData.hasDoubleJump)
             {
@@ -80,7 +80,7 @@ public class PlayerMovement : MonoBehaviour
         // 4. Animator
         if (anim != null)
         {
-            anim.SetBool("isGrounded", isGrounded);
+            anim.SetBool("isGrounded", playerStats.isGrounded);
             anim.SetFloat("speed", Mathf.Abs(horizontalInput));
         }
 
@@ -113,7 +113,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ground"))
         {
-            isGrounded = true;
+            playerStats.isGrounded = true;
             if (playerData != null && playerData.doubleJumpData != null)
             {
                 playerData.doubleJumpData.hasDoubleJump = true; // Obnoví se až při reálném dopadu na zem
@@ -125,7 +125,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ground"))
         {
-            isGrounded = false;
+            playerStats.isGrounded = false;
         }
     }
 }

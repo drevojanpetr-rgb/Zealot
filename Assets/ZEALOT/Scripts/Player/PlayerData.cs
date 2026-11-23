@@ -11,7 +11,7 @@ public class Keybinds
 
     public KeyCode dashKey = KeyCode.LeftShift;
     public KeyCode attackKey = KeyCode.Mouse0;
-    public KeyCode shadowStepKey = KeyCode.G;
+    public KeyCode shadowStepKey = KeyCode.LeftControl;
     public KeyCode saveButton = KeyCode.O;
     public KeyCode loadButton = KeyCode.L;
     public KeyCode escape = KeyCode.Escape;
