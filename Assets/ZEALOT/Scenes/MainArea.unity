@@ -1860,6 +1860,7 @@ GameObject:
   - component: {fileID: 503613038}
   - component: {fileID: 503613039}
   - component: {fileID: 503613040}
+  - component: {fileID: 503613041}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -2124,6 +2125,18 @@ MonoBehaviour:
   wallJumpForceY: 12
   wallJumpControlLock: 0.2
   reStickCooldown: 0.25
+--- !u!114 &503613041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503613028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f772d57b1d11aa4d81da6a6e11efd49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShadowStep
 --- !u!1 &518125373
 GameObject:
   m_ObjectHideFlags: 0

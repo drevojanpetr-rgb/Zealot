@@ -55,7 +55,6 @@ public class PlayerStats : MonoBehaviour
         //last move dir
         if (Input.GetKey(playerData.keybinds.jumpKey))
         {
-            Debug.Log("Changed to jump");
             lastMove = Movement.up;
             lastJumpTime = Time.time;
         }
@@ -92,7 +91,7 @@ public class PlayerStats : MonoBehaviour
                 lastMove = Movement.left;
             }
         }
-        Debug.Log("after check and change : " + lastMove);
+
     }
 
 
