@@ -112,6 +112,56 @@ public class PlayerData : MonoBehaviour
             case 4:
                 dashData.dashCooldown = value;
                 break;
+            case 5:
+                break;
+            case 6:
+                break;
+            case 7:
+                break;
+            case 8:
+                break;
+            case 9:
+                break;
+            case 10:
+                break;
+            case 11:
+                break;
+            case 12:
+                break;
+            case 13:
+                break;
+            case 14:
+                break;
+            case 15:
+                break;
+            case 16:
+                shadowStepData.SSduration = value;
+                Debug.Log("Shadow step duration : " + shadowStepData.SSduration);
+                break;
+            case 17:
+                shadowStepData.SScd = value;
+                Debug.Log("Shadow step cooldown : " + shadowStepData.SScd);
+                break;
+            case 18:
+                break;
+            case 19:
+                break;
+            case 20:
+                break;
+            case 21:
+                break;
+            case 22:
+                break;
+            case 23:
+                break;
+            case 24:
+                break;
+            case 25:
+                break;
+            case 26:
+                break;
+            case 27:
+                break;
             default:
                 Debug.LogWarning($"Unhandled skill ID: {id}");
                 break;

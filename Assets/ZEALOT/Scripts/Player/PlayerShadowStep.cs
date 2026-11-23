@@ -52,11 +52,14 @@ public class PlayerShadowStep : MonoBehaviour
                     {
                         if (playerData.shadowStepData.hasSS)
                         {
-                            clonePosition = transform.position;
-                            hasClone = true; // <--- THE MISSING LINE!
-                            playerData.shadowStepData.hasSS = false;
-                            playerData.shadowStepData.lastSS = Time.time;
-                            Debug.Log("Pos saved");
+                            if (playerStats.isGrounded)
+                            {
+                                clonePosition = transform.position;
+                                hasClone = true; // <--- THE MISSING LINE!
+                                playerData.shadowStepData.hasSS = false;
+                                playerData.shadowStepData.lastSS = Time.time;
+                                Debug.Log("Pos saved");
+                            }
                         }
                     }
                     else

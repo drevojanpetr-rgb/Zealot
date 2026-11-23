@@ -1364,7 +1364,7 @@ MonoBehaviour:
     downKey: 115
     dashKey: 304
     attackKey: 323
-    shadowStepKey: 103
+    shadowStepKey: 306
     saveButton: 111
     loadButton: 108
     escape: 27

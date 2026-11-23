@@ -21,7 +21,7 @@ public class Dash : MonoBehaviour
        {
             if (playerStats.currentState == PlayerStats.States.isFree)
             {
-                if (playerData.dashData.dashCount > 0 && Time.time - playerData.dashData.lastDashTime > playerData.dashData.dashDuration+0.15)
+                if (playerData.dashData.dashCount > 0 && Time.time - playerData.dashData.lastDashTime > playerData.dashData.dashDuration+0.1)
                 {
                     float dashDir = 0f;  
                         if (playerStats.lastFlatMove == PlayerStats.Movement.right){ dashDir = 1f; }
@@ -56,6 +56,13 @@ public class Dash : MonoBehaviour
        {
             playerData.dashData.dashCount++;
             playerData.dashData.lastDashTime += playerData.dashData.dashCooldown;
+       }
+       if(playerData.dashData.dashGroundReset == true)
+       {
+            if(playerStats.isGrounded)
+            {
+                playerData.dashData.dashCount = playerData.dashData.maxdashCount;
+            }
        }
 
 

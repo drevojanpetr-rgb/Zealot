@@ -1695,14 +1695,13 @@ MonoBehaviour:
     desc: Makes you lighter
     requirementID: -1
     requiredSkillID: -1
-    prices: 0a0014001e002800
+    prices: 0100000002000000030000000400000005000000
     values:
-    - 0
-    - 1
-    - 2
-    - 3
-    - 4
-    - 5
+    - 67
+    - 60
+    - 30
+    - 20
+    - 10
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &517284709
@@ -2671,14 +2670,13 @@ MonoBehaviour:
     desc: You can float and you take less fall damage
     requirementID: -1
     requiredSkillID: 8
-    prices: 0a0014001e002800
+    prices: 0a00000014000000190000001e00000023000000
     values:
-    - 0
     - 1
-    - 2
     - 3
-    - 4
     - 5
+    - 7
+    - 10
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &731281523
@@ -6255,14 +6253,10 @@ MonoBehaviour:
     desc: Makes your clone last longer
     requirementID: 3
     requiredSkillID: 15
-    prices: 0a0014001e002800
+    prices: 0a0000000a000000
     values:
-    - 0
-    - 1
-    - 2
     - 3
     - 4
-    - 5
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1836630971
@@ -6416,13 +6410,9 @@ MonoBehaviour:
     desc: Makes Shadow step cooldown shorter
     requirementID: 3
     requiredSkillID: 16
-    prices: 0a0014001e002800
+    prices: 0a00000014000000
     values:
-    - 0
-    - 1
-    - 2
-    - 3
-    - 4
+    - 7
     - 5
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
