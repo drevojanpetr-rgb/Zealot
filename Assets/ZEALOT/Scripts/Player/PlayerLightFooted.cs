@@ -1,0 +1,59 @@
+using UnityEngine;
+
+public class PlayerLightFooted : MonoBehaviour
+{
+    private PlayerStats playerStats;
+    private PlayerData playerData => PlayerData.Instance;
+    private Rigidbody2D rb;
+    private Animator animator;
+
+    void Start()
+    {
+        playerStats = GetComponent<PlayerStats>();
+        rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+    }
+    public Vector2 offset = new Vector2(0f, 1.5f);
+    public GameObject Exlamation;
+    GameObject danger;
+    bool Hasexlamation = false;
+    float lastDanger = 0f;
+    private float lightFootedLastTimeCheck = 0;
+    void Update()
+    {
+        if (Input.GetKey(playerData.keybinds.jumpKey) && Time.time - playerData.doubleJumpData.lastDoubleJumpTime > 0.5f && playerData.lightFootedData.lightFootedLeft > 0 && playerData.doubleJumpData.hasDoubleJump == false)
+        {
+            rb.linearVelocityY = -0.1f;
+            playerData.lightFootedData.lightFootedLeft -= Time.deltaTime;
+
+            if(playerData.lightFootedData.lightFootedLeft < 10 && Time.time - lastDanger > playerData.lightFootedData.lightFootedLeft / 8)
+            {
+                if(Hasexlamation)
+                {
+                    Destroy(danger);
+                    Hasexlamation = false;
+                }
+                else
+                {
+                    Vector2 spawnPos = (Vector2)transform.position + offset;
+                    danger = Instantiate(Exlamation, spawnPos, Quaternion.identity);
+                    danger.transform.SetParent(transform, true);
+                    Hasexlamation = true;
+                }
+                lastDanger = Time.time;
+            }
+
+        }
+        else
+        {
+            if(Hasexlamation)
+            {
+                Destroy(danger);
+            }
+            if (playerData.lightFootedData.lightFootedLeft < playerData.lightFootedData.maxLightFooted && playerStats.isGrounded)
+            {
+                playerData.lightFootedData.lightFootedLeft += Time.deltaTime;
+            }
+        }
+    }
+}

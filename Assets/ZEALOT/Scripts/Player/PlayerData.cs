@@ -51,7 +51,14 @@ public class ShadowStepData
     public float SScd = 10f;
     public float SSduration = 5f;
 }
-
+[System.Serializable]
+public class LightFootedData
+{
+    public float lightFootedCooldown = 5f;
+    public float maxLightFooted = 25f;
+    public double lightFootedLeft = 10f;
+    public float fallDamageMult = 1;
+}
 
 public class PlayerData : MonoBehaviour
 {
@@ -74,7 +81,7 @@ public class PlayerData : MonoBehaviour
     public DashData dashData;
     public DoubleJumpData doubleJumpData;
     public ShadowStepData shadowStepData;
-
+    public LightFootedData lightFootedData;
     public long Money = 0;
     public long SkillPoints = 999;
 
@@ -133,6 +140,8 @@ public class PlayerData : MonoBehaviour
             case 14:
                 break;
             case 15:
+                lightFootedData.maxLightFooted = value;
+                lightFootedData.lightFootedCooldown = value + 5;
                 break;
             case 16:
                 shadowStepData.SSduration = value;

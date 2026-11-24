@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 
 public class PlayerShadowStep : MonoBehaviour
@@ -6,7 +7,8 @@ public class PlayerShadowStep : MonoBehaviour
     private PlayerData playerData => PlayerData.Instance;
     private Rigidbody2D rb;
     private Animator animator;
-
+    public GameObject ShadowStepClone;
+    GameObject spawnedClone;
     private bool hasClone = false;
     private Vector2 clonePosition;
 
@@ -55,19 +57,22 @@ public class PlayerShadowStep : MonoBehaviour
                             if (playerStats.isGrounded)
                             {
                                 clonePosition = transform.position;
-                                hasClone = true; // <--- THE MISSING LINE!
+                                hasClone = true; 
                                 playerData.shadowStepData.hasSS = false;
                                 playerData.shadowStepData.lastSS = Time.time;
-                                Debug.Log("Pos saved");
+                                spawnedClone = Instantiate(ShadowStepClone, transform.position, transform.rotation);
+
+                                Destroy(spawnedClone, playerData.shadowStepData.SSduration);
                             }
                         }
                     }
                     else
                     {
                         transform.position = clonePosition;
-                        rb.linearVelocity = Vector2.zero; // Stops mid-air falling momentum (use rb.velocity on older Unity)
+                        rb.linearVelocity = Vector2.zero; 
                         hasClone = false;
-                        Debug.Log("Pos Loaded");
+                        Destroy(spawnedClone);
+                        
                     }
                 }
             }

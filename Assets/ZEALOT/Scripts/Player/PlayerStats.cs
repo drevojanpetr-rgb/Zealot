@@ -18,6 +18,7 @@ public class PlayerStats : MonoBehaviour
     public float groundCheckRadius = 0.2f;
     public LayerMask groundLayer;
     public bool isGrounded = false;
+    public float lastGroundTouch = 0;
     //STATES
     public enum States
     {
@@ -56,6 +57,7 @@ public class PlayerStats : MonoBehaviour
         if (groundCheck != null)
         {
             isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+            if (!isGrounded) { lastGroundTouch = Time.time; }
         }
 
         //last move dir
