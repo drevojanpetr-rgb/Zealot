@@ -1393,12 +1393,15 @@ MonoBehaviour:
     fallDamageMult: 1
   lockInData:
     secondChance: 10
-    secondWind: 0
+    secondWind: 1
     LockInCooldown: 10
-  Money: 0
-  SkillPoints: 999
+  money: 999
+  moneyMultiplier: 1
+  flatMoneyAdd: 0
+  skillPoints: 999
   itemCount: 0
   maxItems: 10
+  maxUniqueItems: 2
   maxHealth: 100
   health: 100
   shield: 0
@@ -1406,7 +1409,7 @@ MonoBehaviour:
   speedBoost: 1
   jumpPower: 10
   jumpPowerBoost: 1
-  weight: 1
+  weight: 100
   items: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
   skillLevels: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   requiredSkills: 01010101

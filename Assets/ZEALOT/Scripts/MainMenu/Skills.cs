@@ -70,7 +70,7 @@ public class Skills : MonoBehaviour
 
         if (ui.skillPoints != null)
         {
-            ui.skillPoints.text = $"Skill Points : <b>{playerData.SkillPoints}</b>";
+            ui.skillPoints.text = $"Skill Points : <b>{playerData.skillPoints}</b>";
         }
 
         // Level 0 = 0, Level 1 = values[0], etc.

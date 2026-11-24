@@ -59,7 +59,7 @@ public class SkillsManager : MonoBehaviour
             }
         }
 
-        if (playerData.SkillPoints < data.prices[currentLevel])
+        if (playerData.skillPoints < data.prices[currentLevel])
         {
             failReason = "NO_POINTS";
             return false;
@@ -75,7 +75,7 @@ public class SkillsManager : MonoBehaviour
         SkillInfo data = skill.SkillData;
         int currentLevel = playerData.skillLevels[data.id];
 
-        playerData.SkillPoints -= data.prices[currentLevel];
+        playerData.skillPoints -= data.prices[currentLevel];
         playerData.skillLevels[data.id] = currentLevel + 1;
 
         if (currentLevel < data.values.Length)

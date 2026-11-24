@@ -2372,14 +2372,13 @@ MonoBehaviour:
     desc: You can have more items
     requirementID: -1
     requiredSkillID: -1
-    prices: 0a0014001e002800
+    prices: 0100000002000000030000000400000005000000
     values:
     - 0
     - 1
     - 2
     - 3
     - 4
-    - 5
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &716242768
@@ -3092,11 +3091,11 @@ MonoBehaviour:
     requiredSkillID: -1
     prices: 0a0000000b000000140000001900000023000000
     values:
-    - 20
-    - 30
-    - 40
-    - 50
-    - 60
+    - 100
+    - 150
+    - 200
+    - 300
+    - 500
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &774111193
@@ -3484,11 +3483,11 @@ MonoBehaviour:
     requiredSkillID: 25
     prices: 3c0000003c0000003c0000003c0000003c000000
     values:
-    - 10
-    - 20
     - 30
-    - 40
-    - 50
+    - 60
+    - 100
+    - 150
+    - 200
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &925969774
@@ -4684,7 +4683,7 @@ GameObject:
   - component: {fileID: 1338257259}
   - component: {fileID: 1338257258}
   m_Layer: 5
-  m_Name: Money18
+  m_Name: FlatMoney18
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4724,17 +4723,16 @@ MonoBehaviour:
   SkillData:
     id: 18
     name: Money
-    desc: You get more money
+    desc: You get more flat money
     requirementID: -1
     requiredSkillID: -1
-    prices: 0a0014001e002800
+    prices: 0100000002000000020000000200000002000000
     values:
-    - 0
-    - 1
     - 2
     - 3
     - 4
     - 5
+    - 10
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1338257259
@@ -6987,7 +6985,7 @@ GameObject:
   - component: {fileID: 2002952208}
   - component: {fileID: 2002952207}
   m_Layer: 5
-  m_Name: MoreMaxMoney19
+  m_Name: MoneyMultiplier19
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7026,17 +7024,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
     id: 19
-    name: Max Money
-    desc: Your pockets are bigger
+    name: Money Mult
+    desc: 'your muns get multiplied '
     requirementID: -1
     requiredSkillID: 18
-    prices: 0a0014001e002800
+    prices: 190000002d0000002d0000002d0000002d000000
     values:
-    - 0
-    - 1
+    - 1.5
     - 2
+    - 2.5
     - 3
-    - 4
     - 5
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
