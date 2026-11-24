@@ -16,13 +16,6 @@ public class Keybinds
     public KeyCode saveButton = KeyCode.O;
     public KeyCode loadButton = KeyCode.L;
     public KeyCode escape = KeyCode.Escape;
-
-}
-
-[System.Serializable]
-public class PlayerMoveData
-{
-    public short speed = 1;
 }
 
 [System.Serializable]
@@ -54,6 +47,7 @@ public class ShadowStepData
     public float SScd = 10f;
     public float SSduration = 5f;
 }
+
 [System.Serializable]
 public class LightFootedData
 {
@@ -61,6 +55,7 @@ public class LightFootedData
     public double lightFootedLeft = 25f;
     public float fallDamageMult = 1;
 }
+
 [System.Serializable]
 public class LockInData
 {
@@ -68,6 +63,7 @@ public class LockInData
     public bool secondWind = false;
     public float LockInCooldown = 10;
 }
+
 public class PlayerData : MonoBehaviour
 {
     public static PlayerData Instance { get; private set; }
@@ -85,31 +81,33 @@ public class PlayerData : MonoBehaviour
     }
 
     public Keybinds keybinds;
-    public PlayerMoveData playerMoveData;
     public DashData dashData;
     public DoubleJumpData doubleJumpData;
     public ShadowStepData shadowStepData;
     public LightFootedData lightFootedData;
     public LockInData lockInData;
+
+    //----------------------------|PLAYER |----------------------------
     public long Money = 0;
     public long SkillPoints = 999;
-    public int MaxHealth = 100;
-    public int Health = 100;
+    public short itemCount = 0;
+    public short maxItems = 10;
 
-    public int jetpack = 0;
-    public int checkpoint = 0;
-    public int graphook = 0;
-    public int adrenalin = 0;
-    public int recharge = 0;
-    public int jumppad = 0;
-    public int rope = 0;
-    public int cloud = 0;
-    public int regen = 0;
-    public int healthboost = 0;
-    public int shield = 0;
-    public int glider = 0;
+    public int maxHealth = 100;
+    public int health = 100;
+    public bool shield = false;
 
-    public int[] skillLevels = new int[28];
+    // Base stats & multipliers
+    public float speed = 5f;
+    public float speedBoost = 1f;        // 1 = normal, 1.2 = +20%
+    public float jumpPower = 10f;
+    public float jumpPowerBoost = 1f;    // 1 = normal, 1.2 = +20%
+    public float weight = 10f;
+    public float FinalSpeed => speed * speedBoost * weight;
+    public float FinalJumpPower => jumpPower * jumpPowerBoost * weight;
+
+    public int[] items = new int[10]; //id from 1 : defencePot,shield,monster,cloud ; grapler,checkpoint,healthPot,jumpPad ; WhiteMonster  
+    public int[] skillLevels = new int[28]; //id from 1 same as in skill tree
     public bool[] requiredSkills = new bool[] { true, true, true, true }; // dash, doublejump, arachnid, shadowStep
 
     public void ApplyUpgrade(short id, float value)
@@ -117,8 +115,8 @@ public class PlayerData : MonoBehaviour
         switch (id)
         {
             case 1:
-                playerMoveData.speed = (short)value;
-                Debug.Log("speed is now : " + playerMoveData.speed);
+                speed = value;
+                Debug.Log("speed is now : " + speed);
                 break;
             case 2:
                 dashData.dashDuration = value;

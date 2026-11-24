@@ -1369,8 +1369,6 @@ MonoBehaviour:
     saveButton: 111
     loadButton: 108
     escape: 27
-  playerMoveData:
-    speed: 1
   dashData:
     dashSpeed: 20
     dashDuration: 0.3
@@ -1378,7 +1376,7 @@ MonoBehaviour:
     dashCount: 4
     maxdashCount: 4
     lastDashTime: 0
-    dashGroundReset: 1
+    dashGroundReset: 0
     justData: 0
   doubleJumpData:
     hasDoubleJump: 0
@@ -1390,9 +1388,8 @@ MonoBehaviour:
     SScd: 10
     SSduration: 5
   lightFootedData:
-    lightFootedCooldown: 5
     maxLightFooted: 25
-    lightFootedLeft: 10
+    lightFootedLeft: 25
     fallDamageMult: 1
   lockInData:
     secondChance: 10
@@ -1400,20 +1397,17 @@ MonoBehaviour:
     LockInCooldown: 10
   Money: 0
   SkillPoints: 999
-  MaxHealth: 100
-  Health: 100
-  jetpack: 0
-  checkpoint: 0
-  graphook: 0
-  adrenalin: 0
-  recharge: 0
-  jumppad: 0
-  rope: 0
-  cloud: 0
-  regen: 0
-  healthboost: 0
+  itemCount: 0
+  maxItems: 10
+  maxHealth: 100
+  health: 100
   shield: 0
-  glider: 0
+  speed: 5
+  speedBoost: 1
+  jumpPower: 10
+  jumpPowerBoost: 1
+  weight: 1
+  items: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
   skillLevels: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   requiredSkills: 01010101
 --- !u!1 &970975086

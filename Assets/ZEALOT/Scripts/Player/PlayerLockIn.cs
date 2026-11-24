@@ -42,13 +42,13 @@ public class PlayerLockIn : MonoBehaviour
         playerStats.currentState = PlayerStats.States.isLockedIn;
 
 
-        if (playerData.Health + playerData.lockInData.secondChance <= playerData.MaxHealth)
+        if (playerData.health + playerData.lockInData.secondChance <= playerData.maxHealth)
         {
-            playerData.Health += (int)playerData.lockInData.secondChance;
+            playerData.health += (int)playerData.lockInData.secondChance;
         }
         else
         {
-            playerData.Health = playerData.MaxHealth;
+            playerData.health = playerData.maxHealth;
         }
 
         if (playerData.lockInData.secondWind)

@@ -3,8 +3,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public float speed = 5f;
-    public float jumpForce = 10f;
+    // Fallback values if PlayerData isn't in the scene
+    public float fallbackSpeed = 5f;
+    public float fallbackJumpForce = 10f;
 
     // Ground check proměnné
     public Transform groundCheck;
@@ -19,12 +20,15 @@ public class PlayerMovement : MonoBehaviour
     private float horizontalInput = 0f;
     private float wallJumpLockTimer = 0f;
 
-  
+    private float CurrentSpeed => playerData != null ? playerData.FinalSpeed : fallbackSpeed;
+    private float CurrentJumpForce => playerData != null ? playerData.FinalJumpPower : fallbackJumpForce;
+
     public void TriggerWallJumpLock(float duration)
     {
         wallJumpLockTimer = duration;
-        horizontalInput = 0f; 
+        horizontalInput = 0f;
     }
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -62,14 +66,14 @@ public class PlayerMovement : MonoBehaviour
             if (playerStats.isGrounded)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
-                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+                rb.AddForce(Vector2.up * CurrentJumpForce, ForceMode2D.Impulse);
                 if (anim != null) anim.SetTrigger("Jump");
                 playerStats.isGrounded = false;
             }
             else if (playerData != null && playerData.doubleJumpData != null && playerData.doubleJumpData.hasDoubleJump)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
-                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+                rb.AddForce(Vector2.up * CurrentJumpForce, ForceMode2D.Impulse);
                 if (anim != null) anim.SetTrigger("DoubleJump");
 
                 playerData.doubleJumpData.hasDoubleJump = false;
@@ -104,7 +108,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (rb != null)
         {
-            rb.linearVelocity = new Vector2(horizontalInput * speed, rb.linearVelocity.y);
+            rb.linearVelocity = new Vector2(horizontalInput * CurrentSpeed, rb.linearVelocity.y);
         }
     }
 
