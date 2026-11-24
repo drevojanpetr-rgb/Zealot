@@ -12,9 +12,11 @@ public class Keybinds
     public KeyCode dashKey = KeyCode.LeftShift;
     public KeyCode attackKey = KeyCode.Mouse0;
     public KeyCode shadowStepKey = KeyCode.LeftControl;
+    public KeyCode lockInKey = KeyCode.F;
     public KeyCode saveButton = KeyCode.O;
     public KeyCode loadButton = KeyCode.L;
     public KeyCode escape = KeyCode.Escape;
+
 }
 
 [System.Serializable]
@@ -32,7 +34,8 @@ public class DashData
     public short dashCount = 4;
     public short maxdashCount = 4;
     public float lastDashTime = 0f;
-    public bool dashGroundReset = true;
+    public bool dashGroundReset = false;
+    public bool justData = false;
 }
 
 [System.Serializable]
@@ -59,7 +62,13 @@ public class LightFootedData
     public double lightFootedLeft = 10f;
     public float fallDamageMult = 1;
 }
-
+[System.Serializable]
+public class LockInData
+{
+    public float secondChance = 10;
+    public bool secondWind = false;
+    public float LockInCooldown = 10;
+}
 public class PlayerData : MonoBehaviour
 {
     public static PlayerData Instance { get; private set; }
@@ -82,8 +91,11 @@ public class PlayerData : MonoBehaviour
     public DoubleJumpData doubleJumpData;
     public ShadowStepData shadowStepData;
     public LightFootedData lightFootedData;
+    public LockInData lockInData;
     public long Money = 0;
     public long SkillPoints = 999;
+    public int MaxHealth = 100;
+    public int Health = 100;
 
     public int jetpack = 0;
     public int checkpoint = 0;
@@ -168,8 +180,10 @@ public class PlayerData : MonoBehaviour
             case 25:
                 break;
             case 26:
+                lockInData.secondChance = value;
                 break;
             case 27:
+                lockInData.secondWind = true;
                 break;
             default:
                 Debug.LogWarning($"Unhandled skill ID: {id}");

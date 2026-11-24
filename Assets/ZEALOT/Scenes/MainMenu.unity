@@ -1365,6 +1365,7 @@ MonoBehaviour:
     dashKey: 304
     attackKey: 323
     shadowStepKey: 306
+    lockInKey: 102
     saveButton: 111
     loadButton: 108
     escape: 27
@@ -1378,6 +1379,7 @@ MonoBehaviour:
     maxdashCount: 4
     lastDashTime: 0
     dashGroundReset: 1
+    justData: 0
   doubleJumpData:
     hasDoubleJump: 0
     lastDoubleJumpTime: 0
@@ -1387,8 +1389,19 @@ MonoBehaviour:
     lastSS: 0
     SScd: 10
     SSduration: 5
+  lightFootedData:
+    lightFootedCooldown: 5
+    maxLightFooted: 25
+    lightFootedLeft: 10
+    fallDamageMult: 1
+  lockInData:
+    secondChance: 10
+    secondWind: 0
+    LockInCooldown: 10
   Money: 0
   SkillPoints: 999
+  MaxHealth: 100
+  Health: 100
   jetpack: 0
   checkpoint: 0
   graphook: 0

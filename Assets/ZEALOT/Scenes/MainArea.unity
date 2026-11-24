@@ -910,6 +910,7 @@ GameObject:
   - component: {fileID: 503613040}
   - component: {fileID: 503613041}
   - component: {fileID: 503613042}
+  - component: {fileID: 503613043}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1206,7 +1207,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 047d56b136b096343bf74db4bc5bb884, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLightFooted
+  offset: {x: 0, y: 1.5}
   Exlamation: {fileID: 1081327419432733471, guid: 15ee179d6e21d7f4786ca52d1883ade8, type: 3}
+--- !u!114 &503613043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503613028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05621edfcf5d88a4c847c73e78092e21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLockIn
 --- !u!1 &518125373
 GameObject:
   m_ObjectHideFlags: 0

@@ -2928,7 +2928,7 @@ MonoBehaviour:
     name: Double Jump Count
     desc: Lets you have multiple jumps
     requirementID: -1
-    requiredSkillID: 21
+    requiredSkillID: 22
     prices: 0a0014001e002800
     values:
     - 0
@@ -3090,14 +3090,13 @@ MonoBehaviour:
     desc: You have more hp
     requirementID: -1
     requiredSkillID: -1
-    prices: 0a0014001e002800
+    prices: 0a0000000b000000140000001900000023000000
     values:
-    - 0
-    - 1
-    - 2
-    - 3
-    - 4
-    - 5
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &774111193
@@ -3480,17 +3479,16 @@ MonoBehaviour:
   SkillData:
     id: 26
     name: Second Chance
-    desc: Heals you
+    desc: Heals you for the value
     requirementID: -1
-    requiredSkillID: 24
-    prices: 0a0014001e002800
+    requiredSkillID: 25
+    prices: 3c0000003c0000003c0000003c0000003c000000
     values:
-    - 0
-    - 1
-    - 2
-    - 3
-    - 4
-    - 5
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &925969774
@@ -4269,7 +4267,7 @@ MonoBehaviour:
     name: Attack SIze
     desc: Your attack are bigger
     requirementID: -1
-    requiredSkillID: 21
+    requiredSkillID: 22
     prices: 0a0014001e002800
     values:
     - 0
@@ -5039,15 +5037,10 @@ MonoBehaviour:
     name: Second Wind
     desc: Resets your cooldowns
     requirementID: -1
-    requiredSkillID: 25
-    prices: 0a0014001e002800
+    requiredSkillID: 26
+    prices: 64000000
     values:
-    - 0
     - 1
-    - 2
-    - 3
-    - 4
-    - 5
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
 --- !u!114 &1481355838
@@ -7266,7 +7259,7 @@ MonoBehaviour:
     name: More Unique items
     desc: You can have more different items
     requirementID: -1
-    requiredSkillID: 19
+    requiredSkillID: 20
     prices: 0a0014001e002800
     values:
     - 0
