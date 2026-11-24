@@ -19,30 +19,35 @@ public class PlayerLightFooted : MonoBehaviour
     bool Hasexlamation = false;
     float lastDanger = 0f;
     private float lightFootedLastTimeCheck = 0;
+    private float lastUsageTime = 0f;
     void Update()
     {
-        if (Input.GetKey(playerData.keybinds.jumpKey) && Time.time - playerData.doubleJumpData.lastDoubleJumpTime > 0.5f && playerData.lightFootedData.lightFootedLeft > 0 && playerData.doubleJumpData.hasDoubleJump == false)
+        if (Input.GetKey(playerData.keybinds.jumpKey) && Time.time - playerData.doubleJumpData.lastDoubleJumpTime > 0.5f && playerData.lightFootedData.lightFootedLeft > 0 && playerData.doubleJumpData.hasDoubleJump == false )
         {
-            rb.linearVelocityY = -0.1f;
-            playerData.lightFootedData.lightFootedLeft -= Time.deltaTime;
 
-            if(playerData.lightFootedData.lightFootedLeft < 10 && Time.time - lastDanger > playerData.lightFootedData.lightFootedLeft / 8)
+            if (Time.time - lastUsageTime < 1 || playerData.lightFootedData.lightFootedLeft > 1)
             {
-                if(Hasexlamation)
+                rb.linearVelocityY = -0.1f;
+                playerData.lightFootedData.lightFootedLeft -= Time.deltaTime;
+                Debug.Log("should be light");
+                if (playerData.lightFootedData.lightFootedLeft < 10 && Time.time - lastDanger > playerData.lightFootedData.lightFootedLeft / 8)
                 {
-                    Destroy(danger);
-                    Hasexlamation = false;
+                    if (Hasexlamation)
+                    {
+                        Destroy(danger);
+                        Hasexlamation = false;
+                    }
+                    else
+                    {
+                        Vector2 spawnPos = (Vector2)transform.position + offset;
+                        danger = Instantiate(Exlamation, spawnPos, Quaternion.identity);
+                        danger.transform.SetParent(transform, true);
+                        Hasexlamation = true;
+                    }
+                    lastDanger = Time.time;
                 }
-                else
-                {
-                    Vector2 spawnPos = (Vector2)transform.position + offset;
-                    danger = Instantiate(Exlamation, spawnPos, Quaternion.identity);
-                    danger.transform.SetParent(transform, true);
-                    Hasexlamation = true;
-                }
-                lastDanger = Time.time;
+                lastUsageTime = Time.time;
             }
-
         }
         else
         {

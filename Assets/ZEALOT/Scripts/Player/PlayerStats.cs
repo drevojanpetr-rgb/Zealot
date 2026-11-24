@@ -62,31 +62,30 @@ public class PlayerStats : MonoBehaviour
         }
 
         //last move dir
+
+         if (Input.GetKey(playerData.keybinds.leftKey))
+         {
+            lastMove = Movement.left;
+            lastFlatMove = Movement.left;
+            lastFlatMoveD = false;
+         }
+         if (Input.GetKey(playerData.keybinds.rightKey))
+         {
+            lastMove = Movement.right;
+            lastFlatMove = Movement.right;
+            lastFlatMoveD = true;
+         }
+
+        if (Input.GetKey(playerData.keybinds.downKey))
+        {
+            lastMove = Movement.down;
+        }
         if (Input.GetKey(playerData.keybinds.jumpKey))
         {
             lastMove = Movement.up;
             lastJumpTime = Time.time;
         }
-        else
-        {
-            if (Input.GetKey(playerData.keybinds.leftKey))
-            {
-                lastMove = Movement.left;
-                lastFlatMove = Movement.left;
-                lastFlatMoveD = false;
-            }
-            if (Input.GetKey(playerData.keybinds.rightKey))
-            {
-                lastMove = Movement.right;
-                lastFlatMove = Movement.right;
-                lastFlatMoveD = true;
-            }
 
-            if (Input.GetKey(playerData.keybinds.downKey))
-            {
-                lastMove = Movement.down;
-            }
-        }
 
         if ((lastMove == Movement.up || lastMove == Movement.down) && Time.time > lastJumpTime + 0.5) //cuz it would be wierd if it stayed up
         {
