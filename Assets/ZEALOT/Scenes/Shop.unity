@@ -426,7 +426,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.0017548, y: -125}
+  m_AnchoredPosition: {x: 0.0055027, y: -110.13}
   m_SizeDelta: {x: 621.48, y: 101.04}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &546663378
@@ -1173,7 +1173,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 120.87, y: 5.2387}
+  m_AnchoredPosition: {x: 94, y: 5.2426}
   m_SizeDelta: {x: 379.74, y: 129.699}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1370827068
@@ -1314,8 +1314,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -649.25, y: -364.65}
-  m_SizeDelta: {x: 621.48, y: 351.04}
+  m_AnchoredPosition: {x: -573.1671, y: -331.5015}
+  m_SizeDelta: {x: 773.0859, y: 416.277}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1417091535
 MonoBehaviour:
@@ -1337,7 +1337,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3439430413068608129, guid: 20425a0b235437145affda330e538b25, type: 3}
+  m_Sprite: {fileID: 7488565036424958361, guid: 2d505ff6e1cc5c641af7a4501a3c5d0f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1589,8 +1589,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -193.17459, y: 57.954617}
-  m_SizeDelta: {x: 235.1308, y: 235.1308}
+  m_AnchoredPosition: {x: -227.39, y: 48.71202}
+  m_SizeDelta: {x: 166.6846, y: 165.705}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1660314384
 MonoBehaviour:
@@ -2565,7 +2565,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 120.86997, y: 119.562164}
+  m_AnchoredPosition: {x: 94, y: 113.53}
   m_SizeDelta: {x: 379.74, y: 86.8757}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2140233970
