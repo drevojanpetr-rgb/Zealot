@@ -53,20 +53,22 @@ public class PlayerLockIn : MonoBehaviour
 
         if (playerData.lockInData.secondWind)
         {
-            // refresh cooldowns
+            playerData.dashData.dashCount = playerData.dashData.maxdashCount;
+            playerData.doubleJumpData.hasDoubleJump = true;
+            playerData.lightFootedData.lightFootedLeft = playerData.lightFootedData.maxLightFooted;
         }
 
 
         Vector2 oldVelocity = rb.linearVelocity;
         float oldGravity = rb.gravityScale;
 
-        // 2. Disable gravity so the player floats/glides along their trajectory
+
         rb.gravityScale = 0f;
 
-        // 3. Maintain the slowed velocity (e.g., 15% speed) for 1 second
+
         float duration = 1f;
         float elapsed = 0f;
-        float slowFactor = 0.15f; // Tweak between 0.1f and 0.25f for feel
+        float slowFactor = 0.15f; 
 
         while (elapsed < duration)
         {
@@ -75,7 +77,7 @@ public class PlayerLockIn : MonoBehaviour
             yield return new WaitForFixedUpdate();
         }
 
-        // 4. Restore gravity and original momentum
+
         rb.gravityScale = oldGravity;
         rb.linearVelocity = oldVelocity;
         playerStats.currentState = PlayerStats.States.isFree;

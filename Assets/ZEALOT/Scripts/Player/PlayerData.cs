@@ -88,10 +88,13 @@ public class PlayerData : MonoBehaviour
     public LockInData lockInData;
 
     //----------------------------|PLAYER |----------------------------
-    public long Money = 0;
-    public long SkillPoints = 999;
+    public long money = 0;  
+    public float moneyMultiplier = 1;
+    public short flatMoneyAdd = 0;
+    public long skillPoints = 999;
     public short itemCount = 0;
     public short maxItems = 10;
+    public short maxUniqueItems = 2;
 
     public int maxHealth = 100;
     public int health = 100;
@@ -102,9 +105,9 @@ public class PlayerData : MonoBehaviour
     public float speedBoost = 1f;        // 1 = normal, 1.2 = +20%
     public float jumpPower = 10f;
     public float jumpPowerBoost = 1f;    // 1 = normal, 1.2 = +20%
-    public float weight = 10f;
-    public float FinalSpeed => speed * speedBoost * weight;
-    public float FinalJumpPower => jumpPower * jumpPowerBoost * weight;
+    public float weight = 1f;
+    public float FinalSpeed => speed * speedBoost / (weight/100);
+    public float FinalJumpPower => jumpPower * jumpPowerBoost / (weight/100);
 
     public int[] items = new int[10]; //id from 1 : defencePot,shield,monster,cloud ; grapler,checkpoint,healthPot,jumpPad ; WhiteMonster  
     public int[] skillLevels = new int[28]; //id from 1 same as in skill tree
@@ -159,13 +162,13 @@ public class PlayerData : MonoBehaviour
                 shadowStepData.SScd = value;
                 Debug.Log("Shadow step cooldown : " + shadowStepData.SScd);
                 break;
-            case 18:
+            case 18: flatMoneyAdd = (short)value;
                 break;
-            case 19:
+            case 19: moneyMultiplier = (short)value;
                 break;
-            case 20:
+            case 20: maxItems = (short)value;
                 break;
-            case 21:
+            case 21: maxUniqueItems = (short)value;
                 break;
             case 22:
                 break;
@@ -173,7 +176,9 @@ public class PlayerData : MonoBehaviour
                 break;
             case 24:
                 break;
-            case 25:
+            case 25:  
+                maxHealth = (int)value;
+                health += (int)value;
                 break;
             case 26:
                 lockInData.secondChance = value;

@@ -18,20 +18,18 @@ public class PlayerShadowStep : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
 
-        // Allow immediate use when the scene starts
+
         playerData.shadowStepData.hasSS = true;
     }
 
     void Update()
     {
-        // 1. Auto-expire the clone in the background if time runs out (even if they don't press the key)
+
         if (hasClone && Time.time - playerData.shadowStepData.lastSS >= playerData.shadowStepData.SSduration)
         {
             hasClone = false;
             Debug.Log("Clone expired");
         }
-
-        // 2. Recharge the skill once cooldown finishes
         if (!hasClone && !playerData.shadowStepData.hasSS)
         {
             if (Time.time - playerData.shadowStepData.lastSS >= playerData.shadowStepData.SScd)
@@ -40,16 +38,12 @@ public class PlayerShadowStep : MonoBehaviour
             }
         }
 
-        // 3. Handle key press
         if (Input.GetKeyDown(playerData.keybinds.shadowStepKey))
         {
-            Debug.Log("0");
             if (playerStats.currentState == PlayerStats.States.isFree)
             {
-                Debug.Log("1");
                 if (playerData.requiredSkills[3] == true)
                 {
-                    Debug.Log("2");
                     if (!hasClone)
                     {
                         if (playerData.shadowStepData.hasSS)

@@ -9,6 +9,6 @@ public class SkillPointsDisplay : MonoBehaviour
     // Call this function whenever your skill points change
     public void Update()
     {
-        skillPointsText.text = "Skill Points : " + playerData.SkillPoints.ToString();
+        skillPointsText.text = "Skill Points : " + playerData.skillPoints.ToString();
     }
 }
