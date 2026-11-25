@@ -109,7 +109,7 @@ public class PlayerData : MonoBehaviour
     public float FinalSpeed => speed * speedBoost / (weight/100);
     public float FinalJumpPower => jumpPower * jumpPowerBoost / (weight/100);
 
-    public int[] items = new int[10]; //id from 1 : defencePot,shield,monster,cloud ; grapler,checkpoint,healthPot,jumpPad ; WhiteMonster  
+    public int[] items = new int[10]; //id 0 is secret //id from 1 : defencePot,shield,monster,cloud ; grapler,checkpoint,healthPot,jumpPad ; WhiteMonster  
     public int[] skillLevels = new int[28]; //id from 1 same as in skill tree
     public bool[] requiredSkills = new bool[] { true, true, true, true }; // dash, doublejump, arachnid, shadowStep
 

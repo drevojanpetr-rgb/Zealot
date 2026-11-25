@@ -46,7 +46,7 @@ public class Items : MonoBehaviour
 
         if (itemData.MoneyText != null)
             itemData.MoneyText.text = playerData.money + " $";
-        itemData.ButtonText.text = "Owned : " + playerData.items[itemData.id].ToString();
+        itemData.ButtonText.text = "Owned : " + playerData.items[itemData.id].ToString() + "  /  Price : " + itemData.price;
     }
 
     public void BuyItem()
@@ -62,7 +62,7 @@ public class Items : MonoBehaviour
         {
             ShowFailed();
         }
-        itemData.ButtonText.text = "Owned : " + playerData.items[itemData.id].ToString();
+        itemData.ButtonText.text = "Owned : " + playerData.items[itemData.id].ToString() + "  /  Price : " + itemData.price;
     }
 
     private void ShowFailed()

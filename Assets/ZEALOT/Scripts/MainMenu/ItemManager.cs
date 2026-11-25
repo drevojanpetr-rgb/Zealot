@@ -29,7 +29,7 @@ public class ItemManager : MonoBehaviour
             return false;
         }
 
-
+        playerData.itemCount = (short)items;
         playerData.items[item.itemData.id]++;
         playerData.money -= item.itemData.price;
         Debug.Log(playerData.money);
