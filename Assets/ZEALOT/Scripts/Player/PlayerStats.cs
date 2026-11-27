@@ -15,7 +15,7 @@ public class PlayerStats : MonoBehaviour
     //this is for saves
     public static PlayerStats Instance { get; private set; }
     public Transform groundCheck;
-    public float groundCheckRadius = 0.2f;
+    public float groundCheckRadius = 0.1f;
     public LayerMask groundLayer;
     public bool isGrounded = false;
     public float lastGroundTouch = 0;
@@ -57,7 +57,8 @@ public class PlayerStats : MonoBehaviour
     {
         if (groundCheck != null)
         {
-            isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+
+            isGrounded = Physics2D.OverlapBox(groundCheck.position, new Vector2(0.45f, 0.05f), 0f, groundLayer);
             if (!isGrounded) { lastGroundTouch = Time.time; }
         }
 

@@ -117,10 +117,18 @@ public class PlayerMovement : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ground"))
         {
-            playerStats.isGrounded = true;
-            if (playerData != null && playerData.doubleJumpData != null)
+            // Zkontrolujeme, jestli jsme na platformu dopadli shora (normála míří nahoru)
+            foreach (ContactPoint2D contact in collision.contacts)
             {
-                playerData.doubleJumpData.hasDoubleJump = true; // Obnoví se až při reálném dopadu na zem
+                if (contact.normal.y > 0.5f)
+                {
+                    playerStats.isGrounded = true;
+                    if (playerData != null && playerData.doubleJumpData != null)
+                    {
+                        playerData.doubleJumpData.hasDoubleJump = true;
+                    }
+                    break;
+                }
             }
         }
     }
