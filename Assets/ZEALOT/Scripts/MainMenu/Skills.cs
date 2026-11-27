@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 [System.Serializable]
 public class SkillInfo
@@ -25,14 +26,36 @@ public class Skills : MonoBehaviour
 
     private static GameObject currentOverlay;
     private PlayerData playerData => PlayerData.Instance;
+    private Image skillImage;
+    private Sprite originalIcon;
+    [SerializeField] public Sprite lockedIcon;
+    void Awake()
+    {
+        skillImage = GetComponent<Image>();
+        originalIcon = skillImage.sprite; 
+
+    }
+    void Update()
+    {
+        if (SkillsManager.Instance == null || playerData == null) return;
+
+        string failReason;
+        bool canBuy = SkillsManager.Instance.CanUpgrade(this, out failReason);
+        bool isLocked = !canBuy && failReason == "LOCKED";
+
+        skillImage.sprite = isLocked ? lockedIcon : originalIcon;
+    }
 
     public void SpawnOverlay(Transform buttonTransform)
     {
+
+
         if (currentOverlay != null) Destroy(currentOverlay);
 
         currentOverlay = Instantiate(overlayTemplate, canvasParent);
         currentOverlay.SetActive(true);
         RefreshOverlayUI();
+
     }
 
     public void DeleteOverlay()
