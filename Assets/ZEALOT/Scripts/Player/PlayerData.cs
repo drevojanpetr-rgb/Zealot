@@ -88,7 +88,8 @@ public class PlayerData : MonoBehaviour
     public LockInData lockInData;
 
     //----------------------------|PLAYER |----------------------------
-    public long money = 0;  
+    public long money = 0;
+    public long maxMoney = 1000;
     public float moneyMultiplier = 1;
     public short flatMoneyAdd = 0;
     public long skillPoints = 999;

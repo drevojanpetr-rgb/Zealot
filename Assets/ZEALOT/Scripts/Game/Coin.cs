@@ -2,16 +2,33 @@ using UnityEngine;
 
 public class Coin : MonoBehaviour
 {
-    // Tato funkce se zavolá automaticky, když něco vstoupí do triggeru
+    private PlayerData playerData => PlayerData.Instance;
+    [SerializeField] public int Value = 1;
+    [SerializeField] public GameObject moneyPlus;
+    [SerializeField] public GameObject moneyFail;
+
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Zkontrolujeme, jestli do mince narazil opravdu hráč
         if (other.CompareTag("Player"))
         {
-            // Tady později přičteš skóre (např. GameManager.score += 1;)
-            Debug.Log("Mince sebrána!");
+            Vector2 spawnPos = (Vector2)transform.position + new Vector2(0f, 0.2f);
 
-            // Smaže minci ze scény
+            if (playerData.money + Value <= playerData.maxMoney)
+            {
+                playerData.money += Value;
+                if (moneyPlus != null)
+                {
+                    Instantiate(moneyPlus, spawnPos, Quaternion.identity);
+                }
+            }
+            else
+            {
+                if (moneyFail != null)
+                {
+                    Instantiate(moneyFail, spawnPos, Quaternion.identity);
+                }
+            }
+
             Destroy(gameObject);
         }
     }
