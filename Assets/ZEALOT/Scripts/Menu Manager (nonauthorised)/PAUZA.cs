@@ -13,6 +13,7 @@ public class PAUZA : MonoBehaviour
         if (pausemenu == null) return;
         if (Keyboard.current == null) return;
         if (!Keyboard.current.escapeKey.wasPressedThisFrame) return;
+        if (InventoryUI.BlocksPause) return;
         if (lastToggleFrame == Time.frameCount) return;
 
         lastToggleFrame = Time.frameCount;
