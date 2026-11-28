@@ -1537,14 +1537,9 @@ MonoBehaviour:
     desc: Resets your dash on ground
     requirementID: 0
     requiredSkillID: 4
-    prices: 
+    prices: 43000000
     values:
-    - 0
     - 1
-    - 2
-    - 3
-    - 4
-    - 5
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -2381,11 +2376,11 @@ MonoBehaviour:
     requiredSkillID: -1
     prices: 0100000002000000030000000400000005000000
     values:
-    - 0
-    - 1
-    - 2
-    - 3
-    - 4
+    - 5
+    - 7
+    - 10
+    - 15
+    - 20
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -4582,14 +4577,9 @@ MonoBehaviour:
     desc: You can dash trough walls
     requirementID: 0
     requiredSkillID: 6
-    prices: 
+    prices: 65000000
     values:
-    - 0
     - 1
-    - 2
-    - 3
-    - 4
-    - 5
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -4744,12 +4734,12 @@ MonoBehaviour:
     desc: You get more flat money
     requirementID: -1
     requiredSkillID: -1
-    prices: 0100000002000000020000000200000002000000
+    prices: 05000000140000001e0000002800000032000000
     values:
+    - 1
     - 2
-    - 3
     - 4
-    - 5
+    - 7
     - 10
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
@@ -7053,7 +7043,7 @@ MonoBehaviour:
     desc: 'your muns get multiplied '
     requirementID: -1
     requiredSkillID: 18
-    prices: 190000002d0000002d0000002d0000002d000000
+    prices: 190000002d000000410000004f00000063000000
     values:
     - 1.5
     - 2
@@ -7289,11 +7279,8 @@ MonoBehaviour:
     desc: You can have more different items
     requirementID: -1
     requiredSkillID: 20
-    prices: 0a0014001e002800
+    prices: 140000003200000064000000
     values:
-    - 0
-    - 1
-    - 2
     - 3
     - 4
     - 5

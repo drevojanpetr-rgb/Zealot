@@ -13,9 +13,9 @@ public class Coin : MonoBehaviour
         {
             Vector2 spawnPos = (Vector2)transform.position + new Vector2(0f, 0.2f);
 
-            if (playerData.money + Value <= playerData.maxMoney)
+            if (playerData.money + (Value + playerData.flatMoneyAdd ) * playerData.moneyMultiplier <= playerData.maxMoney)
             {
-                playerData.money += Value;
+                playerData.money += (long)((Value + playerData.flatMoneyAdd) * playerData.moneyMultiplier);
                 if (moneyPlus != null)
                 {
                     Instantiate(moneyPlus, spawnPos, Quaternion.identity);

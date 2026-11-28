@@ -1,29 +1,39 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerArachnid : MonoBehaviour
 {
     private PlayerStats playerStats;
     private PlayerMovement playerMovement;
+    private PlayerDoubleJump playerDoubleJump;
     private PlayerData playerData => PlayerData.Instance;
     private Rigidbody2D rb;
     private Animator animator;
 
-    [Header("Nastaven� lezen� a odrazu")]
-    [SerializeField] private float wallJumpForceX = 10f;       //jak daleko poleti
-    [SerializeField] private float wallJumpForceY = 12f;       //jak vysoko poleti
-    [SerializeField] private float wallJumpControlLock = 0.2f; // po jak dlohy dobe muze zase ovladat ve vzduchu
-    [SerializeField] private float reStickCooldown = 0.25f;    //po jak dlouhy dobe muze se znovu prilepit
+    [Header("Nastavení lezení a odrazu")]
+    [SerializeField] private float wallJumpForceX = 10f;        // jak daleko poleti
+    [SerializeField] private float wallJumpForceY = 12f;        // jak vysoko poleti
+    [SerializeField] private float wallJumpBlendTime = 0.25f;   // jak dlouho se plynule míchá pohyb do vzduchu
+    [SerializeField] private float reStickCooldown = 0.2f;      // po jak dlouhy dobe se muze znovu prilepit
+
+    [Header("Sjíždění ze zdi")]
+    [SerializeField] private float holdBeforeSlipTime = 0.35f;  // chvilka kdy neklouže vůbec
+    [SerializeField] private float minSlideSpeed = 0.5f;        // pomalý začátek skluzu
+    [SerializeField] private float maxSlideSpeed = 4.5f;        // rychlý skluz ke konci výdrže
 
     private bool isSticking = false;
     private float defaultGravity;
     private Vector2 wallNormal;
     private float lastWallJumpTime = -10f;
 
+    private float totalStickDuration = 3f;
+    private float timeSticking = 0f;
+
     void Start()
     {
         playerStats = GetComponent<PlayerStats>();
         playerMovement = GetComponent<PlayerMovement>();
+        playerDoubleJump = GetComponent<PlayerDoubleJump>();
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
 
@@ -37,19 +47,27 @@ public class PlayerArachnid : MonoBehaviour
 
         if (isSticking)
         {
-            // kdyz das neco jinyho nez jump odletis ze zdi proste
             if (playerStats.currentState != PlayerStats.States.isSticking)
             {
                 DetachFromWall();
                 return;
             }
 
-            // proste odraz mezernikem
+            // Počítání času na zdi proti ArachnidDuration
+            timeSticking += Time.deltaTime;
+            if (timeSticking >= totalStickDuration)
+            {
+                lastWallJumpTime = Time.time;
+                DetachFromWall();
+                return;
+            }
+
+            // Odraz mezerníkem
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 WallJump();
             }
-            // kdyz zmackne dolu proste spadne
+            // Když zmáčkne dolů, spadne
             else if (Keyboard.current.sKey.wasPressedThisFrame || Keyboard.current.downArrowKey.wasPressedThisFrame)
             {
                 lastWallJumpTime = Time.time;
@@ -58,23 +76,55 @@ public class PlayerArachnid : MonoBehaviour
         }
     }
 
+    void FixedUpdate()
+    {
+        if (isSticking && rb != null)
+        {
+            // 1. Krátká chvíle na začátku, kdy drží úplně bez skluzu
+            if (timeSticking < holdBeforeSlipTime)
+            {
+                rb.linearVelocity = Vector2.zero;
+                return;
+            }
+
+            // 2. Postupné zrychlování skluzu (0 na začátku -> 1 na konci výdrže)
+            float slipDuration = Mathf.Max(0.1f, totalStickDuration - holdBeforeSlipTime);
+            float progress = Mathf.Clamp01((timeSticking - holdBeforeSlipTime) / slipDuration);
+
+            // progress * progress udělá pomalý rozjezd a rychlejší konec
+            float currentBaseSlide = Mathf.Lerp(minSlideSpeed, maxSlideSpeed, progress * progress);
+
+            float strength = (playerData != null && playerData.arachnidData != null) ? Mathf.Max(0.1f, playerData.arachnidData.ArachnidStrength) : 1f;
+            float weightFactor = playerData != null ? Mathf.Max(0.1f, playerData.weight / 100f) : 1f;
+
+            float finalSlideSpeed = (currentBaseSlide * weightFactor) / strength;
+            rb.linearVelocity = new Vector2(0f, -finalSlideSpeed);
+        }
+    }
+
     private void WallJump()
     {
         lastWallJumpTime = Time.time;
         DetachFromWall();
 
-        // aby movement nic neprepisoval chvilku 
+        // Zapne plynulé míchání pohybu v PlayerMovement místo tvrdého zamknutí
         if (playerMovement != null)
         {
-            playerMovement.TriggerWallJumpLock(wallJumpControlLock);
+            playerMovement.TriggerWallJumpLock(wallJumpBlendTime);
         }
 
-        // odraz od zdi
-        Vector2 jumpDirection = new Vector2(wallNormal.x * wallJumpForceX, wallJumpForceY);
-        rb.linearVelocity = Vector2.zero;
-        rb.AddForce(jumpDirection, ForceMode2D.Impulse);
+        float weightFactor = playerData != null ? Mathf.Max(0.1f, playerData.weight / 100f) : 1f;
+        float speedBoost = playerData != null ? playerData.speedBoost : 1f;
+        float jumpBoost = playerData != null ? playerData.jumpPowerBoost : 1f;
 
-        // otoceni postavy
+        Vector2 jumpVelocity = new Vector2(
+            (wallNormal.x * wallJumpForceX * speedBoost) / weightFactor,
+            (wallJumpForceY * jumpBoost) / weightFactor
+        );
+
+        rb.linearVelocity = jumpVelocity;
+
+        // Otočení postavy
         if (wallNormal.x > 0)
         {
             transform.localScale = new Vector3(2, 2, 1);
@@ -105,7 +155,6 @@ public class PlayerArachnid : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (playerData == null || !playerData.requiredSkills[2]) return;
-        if (Time.time < lastWallJumpTime + reStickCooldown) return;
         if (playerStats.currentState != PlayerStats.States.isFree) return;
 
         if (collision.gameObject.CompareTag("wall"))
@@ -114,17 +163,22 @@ public class PlayerArachnid : MonoBehaviour
 
             if (Mathf.Abs(normal.x) > 0.5f)
             {
+                // Cooldown platí JEN pro stejnou stranu zdi, od které ses právě odrazil
+                bool isSameWallSide = Mathf.Sign(normal.x) == Mathf.Sign(wallNormal.x);
+                if (isSameWallSide && Time.time < lastWallJumpTime + reStickCooldown) return;
+
                 isSticking = true;
                 wallNormal = normal;
+                timeSticking = 0f;
+                totalStickDuration = playerData.arachnidData != null ? playerData.arachnidData.ArachnidDuration : 3f;
                 playerStats.currentState = PlayerStats.States.isSticking;
 
-                // vynulovani pohybu a prilepeni
                 rb.linearVelocity = Vector2.zero;
                 rb.gravityScale = 0f;
 
-                if (playerData.doubleJumpData != null)
+                if (playerDoubleJump != null)
                 {
-                    playerData.doubleJumpData.hasDoubleJump = true;
+                    playerDoubleJump.ResetDoubleJump();
                 }
             }
         }

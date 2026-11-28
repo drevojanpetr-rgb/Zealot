@@ -37,6 +37,16 @@ public class DoubleJumpData
     public bool hasDoubleJump = false;
     public float lastDoubleJumpTime = 0f;
     public float doubleJumpCooldown = 2f;
+    public bool doubleJumpGroundReset = false;
+    public short doubleJumpCount = 1;
+    public float doubleJumpHeight = 10f;
+}
+
+[System.Serializable]
+public class ArachnidData
+{
+    public float ArachnidStrength = 1f;
+    public float ArachnidDuration = 3f;
 }
 
 [System.Serializable]
@@ -83,6 +93,7 @@ public class PlayerData : MonoBehaviour
     public Keybinds keybinds;
     public DashData dashData;
     public DoubleJumpData doubleJumpData;
+    public ArachnidData arachnidData;
     public ShadowStepData shadowStepData;
     public LightFootedData lightFootedData;
     public LockInData lockInData;
@@ -101,14 +112,16 @@ public class PlayerData : MonoBehaviour
     public int health = 100;
     public bool shield = false;
 
-    // Base stats & multipliers
+    // Base stats & multipliers (weight 100 = normal, higher weight = slower & smaller jump)
     public float speed = 5f;
     public float speedBoost = 1f;        // 1 = normal, 1.2 = +20%
     public float jumpPower = 10f;
     public float jumpPowerBoost = 1f;    // 1 = normal, 1.2 = +20%
-    public float weight = 1f;
-    public float FinalSpeed => speed * speedBoost / (weight/100);
-    public float FinalJumpPower => jumpPower * jumpPowerBoost / (weight/100);
+    public float weight = 100f;
+
+    public float FinalSpeed => speed * speedBoost / Mathf.Max(0.1f, weight / 100f);
+    public float FinalJumpPower => jumpPower * jumpPowerBoost / Mathf.Max(0.1f, weight / 100f);
+    public float FinalDoubleJumpPower => (doubleJumpData != null ? doubleJumpData.doubleJumpHeight : jumpPower) * jumpPowerBoost / Mathf.Max(0.1f, weight / 100f);
 
     public int[] items = new int[10]; //id 0 is secret //id from 1 : defencePot,shield,monster,cloud ; grapler,checkpoint,healthPot,jumpPad ; WhiteMonster  
     public int[] skillLevels = new int[28]; //id from 1 same as in skill tree
@@ -133,24 +146,34 @@ public class PlayerData : MonoBehaviour
                 dashData.dashCooldown = value;
                 break;
             case 5:
+                dashData.dashGroundReset = true;
                 break;
             case 6:
+                dashData.dashCount = (short)value;
                 break;
             case 7:
+                dashData.justData = true;
                 break;
             case 8:
+                weight = value;
                 break;
             case 9:
+                doubleJumpData.doubleJumpHeight = value;
                 break;
             case 10:
+                doubleJumpData.doubleJumpCooldown = value;
                 break;
             case 11:
+                doubleJumpData.doubleJumpGroundReset = true;
                 break;
             case 12:
+                doubleJumpData.doubleJumpCount = (short)value;
                 break;
             case 13:
+                arachnidData.ArachnidStrength = value;
                 break;
             case 14:
+                arachnidData.ArachnidDuration = value;
                 break;
             case 15:
                 lightFootedData.maxLightFooted = value;
@@ -163,13 +186,17 @@ public class PlayerData : MonoBehaviour
                 shadowStepData.SScd = value;
                 Debug.Log("Shadow step cooldown : " + shadowStepData.SScd);
                 break;
-            case 18: flatMoneyAdd = (short)value;
+            case 18:
+                flatMoneyAdd = (short)value;
                 break;
-            case 19: moneyMultiplier = (short)value;
+            case 19:
+                moneyMultiplier = (short)value;
                 break;
-            case 20: maxItems = (short)value;
+            case 20:
+                maxItems = (short)value;
                 break;
-            case 21: maxUniqueItems = (short)value;
+            case 21:
+                maxUniqueItems = (short)value;
                 break;
             case 22:
                 break;
@@ -177,7 +204,7 @@ public class PlayerData : MonoBehaviour
                 break;
             case 24:
                 break;
-            case 25:  
+            case 25:
                 maxHealth = (int)value;
                 health += (int)value;
                 break;

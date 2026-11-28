@@ -20,6 +20,9 @@ public class PlayerMovement : MonoBehaviour
     private float horizontalInput = 0f;
     private float wallJumpLockTimer = 0f;
 
+    public bool IsWallJumpLocked => wallJumpLockTimer > 0f;
+    public float LastJumpTime { get; private set; } = -10f;
+
     private float CurrentSpeed => playerData != null ? playerData.FinalSpeed : fallbackSpeed;
     private float CurrentJumpForce => playerData != null ? playerData.FinalJumpPower : fallbackJumpForce;
 
@@ -47,12 +50,12 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // 1. Detekce země
-        if (playerStats.groundCheck != null)
+        if (playerStats != null && playerStats.groundCheck != null)
         {
             playerStats.isGrounded = Physics2D.OverlapCircle(playerStats.groundCheck.position, playerStats.groundCheckRadius, playerStats.groundLayer);
         }
 
-        // Pokud hráč dashuje, útočí nebo VISÍ NA ZDI, tento skript dál nepokračuje (neprovede skok ani double jump)
+        // Pokud hráč dashuje, útočí nebo VISÍ NA ZDI, tento skript dál nepokračuje
         if (playerStats == null || playerStats.currentState != PlayerStats.States.isFree) return;
 
         // 2. Pohyb do stran
@@ -60,24 +63,16 @@ public class PlayerMovement : MonoBehaviour
         if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;
         if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) horizontalInput = 1f;
 
-        // 3. Skok a Double Jump (spustí se jen pokud wallJumpLockTimer už doběhl)
+        // 3. Normální skok (spustí se jen pokud wallJumpLockTimer už doběhl)
         if (Keyboard.current.spaceKey.wasPressedThisFrame && wallJumpLockTimer <= 0f)
         {
             if (playerStats.isGrounded)
             {
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
-                rb.AddForce(Vector2.up * CurrentJumpForce, ForceMode2D.Impulse);
+                Debug.Log("Jumped");
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, CurrentJumpForce);
                 if (anim != null) anim.SetTrigger("Jump");
                 playerStats.isGrounded = false;
-            }
-            else if (playerData != null && playerData.doubleJumpData != null && playerData.doubleJumpData.hasDoubleJump)
-            {
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
-                rb.AddForce(Vector2.up * CurrentJumpForce, ForceMode2D.Impulse);
-                if (anim != null) anim.SetTrigger("DoubleJump");
-
-                playerData.doubleJumpData.hasDoubleJump = false;
-                playerData.doubleJumpData.lastDoubleJumpTime = Time.time;
+                LastJumpTime = Time.time;
             }
         }
 
@@ -96,37 +91,42 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    [Header("Wall Jump Steering")]
+    public float wallJumpAirControl = 12f; // Higher = regains full control faster
+
     void FixedUpdate()
     {
-        // Nepřepisujeme rychlost, pokud hráč dashuje, visí na zdi, NEBO se právě odrazil ze zdi!
         if (playerStats != null && (playerStats.currentState == PlayerStats.States.isDashing || playerStats.currentState == PlayerStats.States.isSticking))
         {
             return;
         }
 
-        if (wallJumpLockTimer > 0f) return;
-
         if (rb != null)
         {
-            rb.linearVelocity = new Vector2(horizontalInput * CurrentSpeed, rb.linearVelocity.y);
+            float targetX = horizontalInput * CurrentSpeed;
+
+            if (wallJumpLockTimer > 0f)
+            {
+                // Smoothly blend player input into the wall-jump momentum instead of locking controls
+                float newX = Mathf.MoveTowards(rb.linearVelocity.x, targetX, wallJumpAirControl * Time.fixedDeltaTime);
+                rb.linearVelocity = new Vector2(newX, rb.linearVelocity.y);
+            }
+            else
+            {
+                rb.linearVelocity = new Vector2(targetX, rb.linearVelocity.y);
+            }
         }
     }
 
-    // --- OBNOVENÍ DOUBLE JUMPU AŽ PŘI SKUTEČNÉM DOPADU NA ZEM ---
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnCollisionStay2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        if (collision.gameObject.CompareTag("Ground") && rb.linearVelocity.y <= 0.1f)
         {
-            // Zkontrolujeme, jestli jsme na platformu dopadli shora (normála míří nahoru)
             foreach (ContactPoint2D contact in collision.contacts)
             {
                 if (contact.normal.y > 0.5f)
                 {
                     playerStats.isGrounded = true;
-                    if (playerData != null && playerData.doubleJumpData != null)
-                    {
-                        playerData.doubleJumpData.hasDoubleJump = true;
-                    }
                     break;
                 }
             }

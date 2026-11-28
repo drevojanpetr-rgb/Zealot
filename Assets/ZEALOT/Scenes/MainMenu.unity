@@ -1382,6 +1382,12 @@ MonoBehaviour:
     hasDoubleJump: 0
     lastDoubleJumpTime: 0
     doubleJumpCooldown: 2
+    doubleJumpGroundReset: 0
+    doubleJumpCount: 1
+    doubleJumpHeight: 5
+  arachnidData:
+    ArachnidStrength: 1
+    ArachnidDuration: 3
   shadowStepData:
     hasSS: 0
     lastSS: 0
@@ -1393,9 +1399,10 @@ MonoBehaviour:
     fallDamageMult: 1
   lockInData:
     secondChance: 10
-    secondWind: 1
+    secondWind: 0
     LockInCooldown: 10
-  money: 999
+  money: 0
+  maxMoney: 1000
   moneyMultiplier: 1
   flatMoneyAdd: 0
   skillPoints: 999
