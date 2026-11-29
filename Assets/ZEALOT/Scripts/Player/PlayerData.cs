@@ -17,6 +17,9 @@ public class Keybinds
     public KeyCode saveButton = KeyCode.O;
     public KeyCode loadButton = KeyCode.L;
     public KeyCode escape = KeyCode.Escape;
+    public KeyCode zoomKey = KeyCode.C;
+    public KeyCode inventoryKey = KeyCode.E;
+    public KeyCode dropKey = KeyCode.Q;
 }
 
 [System.Serializable]

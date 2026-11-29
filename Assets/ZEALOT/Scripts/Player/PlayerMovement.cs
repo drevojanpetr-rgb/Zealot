@@ -60,11 +60,11 @@ public class PlayerMovement : MonoBehaviour
 
         // 2. Pohyb do stran
         horizontalInput = 0f;
-        if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;
-        if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) horizontalInput = 1f;
+        if ((playerData != null ? Input.GetKey(playerData.keybinds.leftKey) : Keyboard.current.aKey.isPressed) || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;
+        if ((playerData != null ? Input.GetKey(playerData.keybinds.rightKey) : Keyboard.current.dKey.isPressed) || Keyboard.current.rightArrowKey.isPressed) horizontalInput = 1f;
 
         // 3. Normální skok (spustí se jen pokud wallJumpLockTimer už doběhl)
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && wallJumpLockTimer <= 0f)
+        if ((playerData != null ? Input.GetKeyDown(playerData.keybinds.jumpKey) : Keyboard.current.spaceKey.wasPressedThisFrame) && wallJumpLockTimer <= 0f)
         {
             if (playerStats.isGrounded)
             {

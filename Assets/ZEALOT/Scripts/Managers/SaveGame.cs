@@ -12,11 +12,11 @@ public class SaveSystem : MonoBehaviour
     private PlayerStats playerStats;
     public void Update()
     {
-        if (Keyboard.current.oKey.wasPressedThisFrame)
+        if (PlayerData.Instance != null && Input.GetKeyDown(PlayerData.Instance.keybinds.saveButton))
         {
             SaveGame();
         }
-        else if(Keyboard.current.lKey.wasPressedThisFrame)
+        else if (PlayerData.Instance != null && Input.GetKeyDown(PlayerData.Instance.keybinds.loadButton))
         {
             LoadGame();
         }
