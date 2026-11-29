@@ -25,7 +25,7 @@ public class CameraZoom : MonoBehaviour
 
         float target = defaultSize;
 
-        if (Keyboard.current != null && Keyboard.current.cKey.isPressed)
+        if (PlayerData.Instance != null ? Input.GetKey(PlayerData.Instance.keybinds.zoomKey) : (Keyboard.current != null && Keyboard.current.cKey.isPressed))
         {
             target = zoomSize;
         }

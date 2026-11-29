@@ -18,7 +18,7 @@ public class Inventory : MonoBehaviour
     }
 
     public const int HotbarSize = 5;
-    public const int BaseInventorySize = 30;
+    public const int BaseInventorySize = 18;
 
     public static Inventory Instance { get; private set; }
     public event Action Changed;

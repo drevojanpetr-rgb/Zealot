@@ -50,7 +50,7 @@ public class PlayerDoubleJump : MonoBehaviour
         // Zabrání spuštění ve stejný frame jako normální skok
         if (playerMovement != null && Time.time - playerMovement.LastJumpTime < 0.05f) return;
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && !playerStats.isGrounded && dj.hasDoubleJump && currentDoubleJumps > 0)
+        if (Input.GetKeyDown(playerData.keybinds.jumpKey) && !playerStats.isGrounded && dj.hasDoubleJump && currentDoubleJumps > 0)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, CurrentDoubleJumpForce);
             rb.AddForce(Vector2.up * CurrentDoubleJumpForce, ForceMode2D.Impulse);

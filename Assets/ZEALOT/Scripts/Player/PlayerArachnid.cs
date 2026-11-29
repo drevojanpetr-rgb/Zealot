@@ -63,12 +63,12 @@ public class PlayerArachnid : MonoBehaviour
             }
 
             // Odraz mezerníkem
-            if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            if (playerData != null ? Input.GetKeyDown(playerData.keybinds.jumpKey) : Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 WallJump();
             }
             // Když zmáčkne dolů, spadne
-            else if (Keyboard.current.sKey.wasPressedThisFrame || Keyboard.current.downArrowKey.wasPressedThisFrame)
+            else if ((playerData != null ? Input.GetKeyDown(playerData.keybinds.downKey) : Keyboard.current.sKey.wasPressedThisFrame) || Keyboard.current.downArrowKey.wasPressedThisFrame)
             {
                 lastWallJumpTime = Time.time;
                 DetachFromWall();

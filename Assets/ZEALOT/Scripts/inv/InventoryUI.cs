@@ -169,7 +169,7 @@ public class InventoryUI : MonoBehaviour
         var kb = Keyboard.current;
         if (kb != null)
         {
-            if (kb.eKey.wasPressedThisFrame)
+            if (OpenPressed(kb))
             {
                 if (IsOpen) Close();
                 else if (Time.timeScale > 0f) Open();
@@ -180,6 +180,12 @@ public class InventoryUI : MonoBehaviour
             }
         }
         UpdateTooltip();
+    }
+
+        static bool OpenPressed(UnityEngine.InputSystem.Keyboard kb)
+    {
+        var pd = PlayerData.Instance;
+        return pd != null ? Input.GetKeyDown(pd.keybinds.inventoryKey) : kb.eKey.wasPressedThisFrame;
     }
 
     void Open()
