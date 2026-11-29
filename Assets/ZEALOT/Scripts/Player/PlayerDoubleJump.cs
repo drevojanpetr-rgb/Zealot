@@ -38,7 +38,7 @@ public class PlayerDoubleJump : MonoBehaviour
         DoubleJumpData dj = playerData.doubleJumpData;
 
         // Obnovení po uplynutí cooldownu (funguje vždy, i když není doubleJumpGroundReset)
-        if (currentDoubleJumps < dj.doubleJumpCount && Time.time >= dj.lastDoubleJumpTime + dj.doubleJumpCooldown)
+        if (currentDoubleJumps < dj.doubleJumpCount && Time.time >= dj.lastDoubleJumpTime + dj.doubleJumpCooldown && playerStats.isGrounded)
         {
             currentDoubleJumps = dj.doubleJumpCount;
             dj.hasDoubleJump = true;
