@@ -8,6 +8,7 @@ public class Keybinds
     public KeyCode rightKey = KeyCode.D;
     public KeyCode leftKey = KeyCode.A;
     public KeyCode downKey = KeyCode.S;
+    public KeyCode interactKey = KeyCode.R;
 
     public KeyCode dashKey = KeyCode.LeftShift;
     public KeyCode attackKey = KeyCode.Mouse0;
@@ -99,6 +100,7 @@ public class PlayerData : MonoBehaviour
     public LockInData lockInData;
 
     //----------------------------|PLAYER |----------------------------
+    public Vector2 savePoint = new Vector2(-12, 9);
     public long money = 0;
     public long maxMoney = 1000;
     public float moneyMultiplier = 1;
