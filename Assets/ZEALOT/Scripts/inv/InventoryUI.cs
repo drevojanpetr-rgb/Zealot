@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public class InventoryUI : MonoBehaviour
 {
     const string GameScene = "MainArea";
-    const int Columns = 10;
+    const int Columns = 6;
     const float SlotSize = 80f;
     const float Gap = 8f;
     const float Pad = 24f;
@@ -52,7 +52,7 @@ public class InventoryUI : MonoBehaviour
         var go = new GameObject("InventoryCanvas", typeof(RectTransform));
         var canvas = go.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 100;
+        canvas.sortingOrder = -1;
 
         var scaler = go.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
@@ -73,7 +73,7 @@ public class InventoryUI : MonoBehaviour
         dimmer = new GameObject("Dimmer", typeof(RectTransform), typeof(Image));
         dimmer.transform.SetParent(transform, false);
         SlotView.Stretch((RectTransform)dimmer.transform, 0f);
-        dimmer.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.6f);
+        dimmer.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.5882353f);
 
         var p = new GameObject("Panel", typeof(RectTransform), typeof(Image));
         p.transform.SetParent(dimmer.transform, false);
