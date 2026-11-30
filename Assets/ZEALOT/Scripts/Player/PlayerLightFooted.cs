@@ -22,11 +22,13 @@ public class PlayerLightFooted : MonoBehaviour
     private float lastUsageTime = 0f;
     void Update()
     {
+        bool isGliding = false;
         if (Input.GetKey(playerData.keybinds.jumpKey) && (playerData.doubleJumpData.hasDoubleJump == false || Time.time-lastUsageTime < 0.2) && Time.time - playerData.doubleJumpData.lastDoubleJumpTime > 0.5f && playerData.lightFootedData.lightFootedLeft > 0 && playerStats.isGrounded == false && rb.linearVelocityY < 0f)
         {
 
             if (Time.time - lastUsageTime < 1 || playerData.lightFootedData.lightFootedLeft > 1)
             {
+                isGliding = true;
                 rb.linearVelocityY = -0.1f;
                 playerData.lightFootedData.lightFootedLeft -= Time.deltaTime;
                 Debug.Log("should be light");
@@ -60,5 +62,6 @@ public class PlayerLightFooted : MonoBehaviour
                 playerData.lightFootedData.lightFootedLeft += Time.deltaTime;
             }
         }
+        animator.SetBool("isGliding", isGliding);
     }
 }
