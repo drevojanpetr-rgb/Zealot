@@ -358,24 +358,141 @@ public class FpsCounter : MonoBehaviour
     }
 }
 
+static class Px
+{
+    public static Sprite Panel;
+    public static Sprite Btn;
+    public static Sprite BtnHover;
+    public static Sprite BtnPress;
+    public static Sprite TabOn;
+    public static Sprite Track;
+    public static Sprite Handle;
+    public static Sprite[] DataTiles;
+    public static Texture2D Backdrop;
+
+    static Color32 C(int r, int g, int b)
+    {
+        return new Color32((byte)r, (byte)g, (byte)b, 255);
+    }
+
+    public static void Build()
+    {
+        if (Panel != null && Btn != null && Backdrop != null && DataTiles != null && DataTiles[0] != null) return;
+
+        var grey = new[] { C(79, 79, 79), C(97, 97, 97), C(104, 104, 104), C(97, 97, 97), C(79, 79, 79) };
+        Panel = Frame(16, 3, new[] { C(40, 31, 104), C(63, 63, 116), C(203, 219, 252) }, C(165, 194, 255), 6);
+        Btn = Frame(16, 2, grey, C(146, 146, 146), 6);
+        BtnHover = Frame(16, 2, grey, C(176, 176, 176), 6);
+        BtnPress = Frame(16, 2, grey, C(112, 112, 112), 6);
+        TabOn = Frame(16, 2, new[] { C(40, 31, 104), C(63, 63, 116) }, C(165, 194, 255), 6);
+        Track = Frame(8, 1, new[] { C(23, 29, 62) }, C(34, 42, 91), 3);
+        Handle = Frame(8, 1, new[] { C(79, 79, 79), C(104, 104, 104) }, C(146, 146, 146), 3);
+        DataTiles = new[] { Tile(11), Tile(22), Tile(33) };
+        MakeBackdrop();
+    }
+
+    static Texture2D NewTex(int w, int h)
+    {
+        var t = new Texture2D(w, h, TextureFormat.RGBA32, false);
+        t.filterMode = FilterMode.Point;
+        t.wrapMode = TextureWrapMode.Clamp;
+        return t;
+    }
+
+    static Color32 FramePixel(int x, int y, int n, int chamfer, Color32[] rings, Color32 fill)
+    {
+        int dx = Mathf.Min(x, n - 1 - x);
+        int dy = Mathf.Min(y, n - 1 - y);
+        if (dx + dy < chamfer) return new Color32(0, 0, 0, 0);
+        int ring = Mathf.Min(dx, dy);
+        if (dx + dy == chamfer) ring = 0;
+        return ring < rings.Length ? rings[ring] : fill;
+    }
+
+    static Sprite Frame(int n, int chamfer, Color32[] rings, Color32 fill, int border)
+    {
+        var tex = NewTex(n, n);
+        var px = new Color32[n * n];
+        for (int y = 0; y < n; y++)
+        {
+            for (int x = 0; x < n; x++) px[y * n + x] = FramePixel(x, y, n, chamfer, rings, fill);
+        }
+        tex.SetPixels32(px);
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 25f, 0, SpriteMeshType.FullRect, new Vector4(border, border, border, border));
+    }
+
+    static Sprite Tile(int seed)
+    {
+        int n = 32;
+        var rnd = new System.Random(seed);
+        var rings = new[] { C(79, 79, 79), C(97, 97, 97), C(104, 104, 104), C(97, 97, 97), C(79, 79, 79) };
+        var tex = NewTex(n, n);
+        var px = new Color32[n * n];
+        for (int y = 0; y < n; y++)
+        {
+            for (int x = 0; x < n; x++)
+            {
+                var c = FramePixel(x, y, n, 2, rings, C(70, 109, 33));
+                int dx = Mathf.Min(x, n - 1 - x);
+                int dy = Mathf.Min(y, n - 1 - y);
+                if (c.a > 0 && dx >= 6 && dy >= 6)
+                {
+                    double r = rnd.NextDouble();
+                    if (r < 0.14) c = C(126, 255, 0);
+                    else if (r < 0.18) c = C(181, 255, 109);
+                }
+                px[y * n + x] = c;
+            }
+        }
+        tex.SetPixels32(px);
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 25f);
+    }
+
+    static void MakeBackdrop()
+    {
+        int w = 240;
+        int h = 135;
+        var tex = NewTex(w, h);
+        var px = new Color32[w * h];
+        var baseC = C(49, 77, 121);
+        for (int i = 0; i < px.Length; i++) px[i] = baseC;
+
+        var rnd = new System.Random(7);
+        for (int k = 0; k < 260; k++)
+        {
+            int x = rnd.Next(w);
+            int y = rnd.Next(h);
+            var c = rnd.NextDouble() < 0.6 ? C(41, 66, 106) : C(58, 90, 138);
+            int len = rnd.Next(2, 6);
+            for (int s = 0; s < len; s++)
+            {
+                if (x >= 0 && x < w && y >= 0 && y < h) px[y * w + x] = c;
+                if (rnd.NextDouble() < 0.5) x += rnd.Next(2) == 0 ? 1 : -1;
+                else y += rnd.Next(2) == 0 ? 1 : -1;
+            }
+        }
+        tex.SetPixels32(px);
+        tex.Apply();
+        Backdrop = tex;
+    }
+}
+
 public class SettingsMenu : MonoBehaviour
 {
     static SettingsMenu instance;
     static KeyCode[] allKeys;
 
-    static readonly Color BgDark = new Color32(5, 9, 16, 255);
-    static readonly Color GridCol = new Color32(0, 229, 255, 14);
-    static readonly Color PanelFill = new Color32(10, 17, 28, 245);
-    static readonly Color TrackFill = new Color32(16, 28, 42, 255);
-    static readonly Color Cyan = new Color32(0, 229, 255, 255);
-    static readonly Color CyanDim = new Color32(0, 120, 140, 255);
-    static readonly Color TextCol = new Color32(200, 235, 245, 255);
-    static readonly Color DimText = new Color32(100, 135, 150, 255);
-    static readonly Color BtnFill = new Color32(14, 26, 40, 255);
-    static readonly Color BtnHover = new Color32(0, 60, 75, 255);
-    static readonly Color BtnPress = new Color32(0, 95, 115, 255);
-    static readonly Color TabOn = new Color32(0, 75, 92, 255);
-    static readonly Color Warn = new Color32(255, 90, 110, 255);
+    static readonly Color Sky = new Color32(49, 77, 121, 255);
+    static readonly Color Ink = new Color32(40, 31, 104, 255);
+    static readonly Color BtnInk = new Color32(30, 30, 45, 255);
+    static readonly Color Blue = new Color32(78, 103, 255, 255);
+    static readonly Color OnCol = new Color32(40, 110, 40, 255);
+    static readonly Color OffCol = new Color32(150, 50, 50, 255);
+    static readonly Color Warn = new Color32(188, 60, 60, 255);
+    static readonly Color CableCol = new Color32(23, 29, 62, 255);
+    static readonly Color CableHi = new Color32(63, 63, 116, 255);
     static readonly Vector2 TL = new Vector2(0f, 1f);
     static readonly Vector2 Mid = new Vector2(0.5f, 0.5f);
 
@@ -392,12 +509,15 @@ public class SettingsMenu : MonoBehaviour
     Image promptRoot;
     TextMeshProUGUI promptText;
     readonly List<Action> refreshers = new List<Action>();
+    readonly List<Image> tiles = new List<Image>();
     List<Vector2Int> resList;
     int resIndex;
     int fpsIndex;
     bool fullscreen;
     int rebindIndex = -1;
     int rebindFrame;
+    float flick;
+    int flickStep;
 
     public static void TryBuild(Scene scene)
     {
@@ -413,7 +533,7 @@ public class SettingsMenu : MonoBehaviour
         if (cam != null)
         {
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = BgDark;
+            cam.backgroundColor = Sky;
         }
 
         if (FindFirstObjectByType<EventSystem>() == null)
@@ -449,6 +569,14 @@ public class SettingsMenu : MonoBehaviour
         return im;
     }
 
+    static Image Frame(Transform parent, string name, Sprite sprite)
+    {
+        var im = NewImage(name, parent, Color.white);
+        im.sprite = sprite;
+        im.type = Image.Type.Sliced;
+        return im;
+    }
+
     static TextMeshProUGUI NewText(Transform parent, string text, float size, Color color, TextAlignmentOptions align)
     {
         var rt = NewRect("Text", parent);
@@ -458,7 +586,7 @@ public class SettingsMenu : MonoBehaviour
         t.color = color;
         t.alignment = align;
         t.raycastTarget = false;
-        t.characterSpacing = 3f;
+        t.characterSpacing = 2f;
         return t;
     }
 
@@ -479,38 +607,37 @@ public class SettingsMenu : MonoBehaviour
         rt.sizeDelta = size;
     }
 
-    static RectTransform Box(Transform parent, string name, float border, Color borderColor, Color fillColor)
-    {
-        var outer = NewImage(name, parent, borderColor);
-        var fill = NewImage("Fill", outer.transform, fillColor);
-        Stretch(fill.rectTransform, border, border, border, border);
-        fill.raycastTarget = false;
-        return outer.rectTransform;
-    }
-
     static Button MakeButton(Transform parent, string label, Vector2 size, UnityAction onClick, out TextMeshProUGUI text)
     {
-        var box = Box(parent, label, 2f, CyanDim, Color.white);
-        box.sizeDelta = size;
-        var fill = box.Find("Fill").GetComponent<Image>();
-        var btn = box.gameObject.AddComponent<Button>();
-        btn.targetGraphic = fill;
-        var cb = btn.colors;
-        cb.normalColor = BtnFill;
-        cb.highlightedColor = BtnHover;
-        cb.pressedColor = BtnPress;
-        cb.selectedColor = BtnFill;
-        cb.disabledColor = BtnFill;
-        cb.colorMultiplier = 1f;
-        cb.fadeDuration = 0.05f;
-        btn.colors = cb;
+        var img = Frame(parent, label, Px.Btn);
+        img.rectTransform.sizeDelta = size;
+        var btn = img.gameObject.AddComponent<Button>();
+        btn.targetGraphic = img;
+        btn.transition = Selectable.Transition.SpriteSwap;
+        var ss = new SpriteState();
+        ss.highlightedSprite = Px.BtnHover;
+        ss.pressedSprite = Px.BtnPress;
+        ss.selectedSprite = Px.Btn;
+        ss.disabledSprite = Px.Btn;
+        btn.spriteState = ss;
         var nav = btn.navigation;
         nav.mode = Navigation.Mode.None;
         btn.navigation = nav;
-        text = NewText(box, label, size.y * 0.42f, TextCol, TextAlignmentOptions.Center);
-        Stretch(text.rectTransform, 6f, 0f, 6f, 0f);
+        text = NewText(img.transform, label, size.y * 0.42f, BtnInk, TextAlignmentOptions.Center);
+        Stretch(text.rectTransform, 8f, 0f, 8f, 0f);
         btn.onClick.AddListener(onClick);
         return btn;
+    }
+
+    static void SetTabStyle(Button b, bool on)
+    {
+        var img = (Image)b.targetGraphic;
+        img.sprite = on ? Px.TabOn : Px.Btn;
+        var ss = b.spriteState;
+        ss.highlightedSprite = on ? Px.TabOn : Px.BtnHover;
+        ss.pressedSprite = on ? Px.TabOn : Px.BtnPress;
+        ss.selectedSprite = img.sprite;
+        b.spriteState = ss;
     }
 
     static Slider MakeSlider(Transform parent, Vector2 pos, Vector2 size)
@@ -518,12 +645,12 @@ public class SettingsMenu : MonoBehaviour
         var rt = NewRect("Slider", parent);
         Place(rt, TL, TL, pos, size);
 
-        var bg = Box(rt, "Background", 2f, CyanDim, TrackFill);
-        Stretch(bg, 0f, 0f, 0f, 0f);
+        var track = Frame(rt, "Background", Px.Track);
+        Stretch(track.rectTransform, 0f, 0f, 0f, 0f);
 
         var fillArea = NewRect("Fill Area", rt);
-        Stretch(fillArea, 6f, 6f, 6f, 6f);
-        var fillImg = NewImage("Fill", fillArea, Cyan);
+        Stretch(fillArea, 12f, 12f, 12f, 12f);
+        var fillImg = NewImage("Fill", fillArea, Blue);
         fillImg.raycastTarget = false;
         var fillRt = fillImg.rectTransform;
         fillRt.anchorMin = Vector2.zero;
@@ -532,13 +659,13 @@ public class SettingsMenu : MonoBehaviour
         fillRt.offsetMax = Vector2.zero;
 
         var handleArea = NewRect("Handle Slide Area", rt);
-        Stretch(handleArea, 8f, 0f, 8f, 0f);
-        var handleImg = NewImage("Handle", handleArea, Cyan);
+        Stretch(handleArea, 18f, 0f, 18f, 0f);
+        var handleImg = Frame(handleArea, "Handle", Px.Handle);
         var handle = handleImg.rectTransform;
         handle.anchorMin = new Vector2(0f, 0f);
         handle.anchorMax = new Vector2(0f, 1f);
         handle.pivot = Mid;
-        handle.sizeDelta = new Vector2(16f, 16f);
+        handle.sizeDelta = new Vector2(36f, 24f);
         handle.anchoredPosition = Vector2.zero;
 
         var slider = rt.gameObject.AddComponent<Slider>();
@@ -580,6 +707,7 @@ public class SettingsMenu : MonoBehaviour
     {
         instance = this;
         root = (RectTransform)transform;
+        Px.Build();
 
         if (allKeys == null)
         {
@@ -609,39 +737,20 @@ public class SettingsMenu : MonoBehaviour
         fpsIndex = Array.IndexOf(GameSettings.FpsOptions, Application.targetFrameRate);
         if (fpsIndex < 0) fpsIndex = GameSettings.FpsOptions.Length - 1;
 
-        var bg = NewImage("Background", root, BgDark);
-        Stretch(bg.rectTransform, 0f, 0f, 0f, 0f);
-        bg.raycastTarget = false;
+        BuildBackdrop();
 
-        for (int x = -1536; x <= 1536; x += 96)
-        {
-            var v = NewImage("GridV", root, GridCol);
-            Place(v.rectTransform, Mid, Mid, new Vector2(x, 0f), new Vector2(2f, 2400f));
-            v.raycastTarget = false;
-        }
-        for (int y = -576; y <= 576; y += 96)
-        {
-            var h = NewImage("GridH", root, GridCol);
-            Place(h.rectTransform, Mid, Mid, new Vector2(0f, y), new Vector2(4000f, 2f));
-            h.raycastTarget = false;
-        }
-
-        var tag = NewText(root, "ZEALOT // SYSTEM CONFIG", 28f, DimText, TextAlignmentOptions.Left);
-        tag.characterSpacing = 6f;
-        Place(tag.rectTransform, TL, TL, new Vector2(40f, -30f), new Vector2(900f, 40f));
-
-        var panel = Box(root, "Panel", 3f, CyanDim, PanelFill);
+        var panelImg = Frame(root, "Panel", Px.Panel);
+        var panel = panelImg.rectTransform;
         Place(panel, Mid, Mid, Vector2.zero, new Vector2(1500f, 900f));
-        AddCorners(panel);
 
-        var title = NewText(panel, "SETTINGS", 72f, Cyan, TextAlignmentOptions.Center);
+        var title = NewText(panel, "SETTINGS", 72f, Ink, TextAlignmentOptions.Center);
         title.fontStyle = FontStyles.Bold;
-        title.characterSpacing = 14f;
-        Place(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -24f), new Vector2(900f, 90f));
+        title.characterSpacing = 8f;
+        Place(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -34f), new Vector2(900f, 90f));
 
-        var titleLine = NewImage("TitleLine", panel, CyanDim);
+        var titleLine = NewImage("TitleLine", panel, Ink);
         titleLine.raycastTarget = false;
-        Place(titleLine.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -122f), new Vector2(1380f, 2f));
+        Place(titleLine.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -132f), new Vector2(1380f, 6f));
 
         string[] tabNames = { "AUDIO", "VIDEO", "CONTROLS" };
         tabs = new Button[tabNames.Length];
@@ -653,52 +762,83 @@ public class SettingsMenu : MonoBehaviour
             TextMeshProUGUI tt;
             tabs[i] = MakeButton(panel, tabNames[i], new Vector2(300f, 64f), () => ShowPage(idx), out tt);
             tabTexts[i] = tt;
-            Place((RectTransform)tabs[i].transform, TL, TL, new Vector2(280f + i * 320f, -146f), new Vector2(300f, 64f));
+            Place((RectTransform)tabs[i].transform, TL, TL, new Vector2(280f + i * 320f, -152f), new Vector2(300f, 64f));
 
             var page = NewRect("Page" + i, panel);
-            Stretch(page, 60f, 232f, 60f, 130f);
+            Stretch(page, 60f, 240f, 60f, 130f);
             pages[i] = page;
         }
 
         TextMeshProUGUI rt1;
         var reset = MakeButton(panel, "RESET TO DEFAULTS", new Vector2(460f, 70f), OnReset, out rt1);
-        Place((RectTransform)reset.transform, Vector2.zero, Vector2.zero, new Vector2(60f, 40f), new Vector2(460f, 70f));
+        Place((RectTransform)reset.transform, Vector2.zero, Vector2.zero, new Vector2(60f, 44f), new Vector2(460f, 70f));
 
         TextMeshProUGUI rt2;
         var back = MakeButton(panel, "BACK", new Vector2(300f, 70f), OnBack, out rt2);
-        Place((RectTransform)back.transform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-60f, 40f), new Vector2(300f, 70f));
+        Place((RectTransform)back.transform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-60f, 44f), new Vector2(300f, 70f));
 
         BuildAudio(pages[0]);
         BuildVideo(pages[1]);
         BuildControls(pages[2]);
 
-        promptRoot = NewImage("Prompt", root, new Color(0f, 0f, 0f, 0.78f));
+        promptRoot = NewImage("Prompt", root, new Color(0f, 0f, 0f, 0.7f));
         Stretch(promptRoot.rectTransform, 0f, 0f, 0f, 0f);
-        var pbox = Box(promptRoot.transform, "Box", 3f, Cyan, PanelFill);
+        var pbox = Frame(promptRoot.transform, "Box", Px.Panel).rectTransform;
         Place(pbox, Mid, Mid, Vector2.zero, new Vector2(900f, 360f));
-        promptText = NewText(pbox, "", 52f, Cyan, TextAlignmentOptions.Center);
-        Stretch(promptText.rectTransform, 20f, 20f, 20f, 20f);
+        promptText = NewText(pbox, "", 52f, Ink, TextAlignmentOptions.Center);
+        Stretch(promptText.rectTransform, 30f, 30f, 30f, 30f);
         promptRoot.gameObject.SetActive(false);
 
         ShowPage(0);
         RefreshAll();
     }
 
-    void AddCorners(RectTransform panel)
+    void BuildBackdrop()
     {
-        for (int cx = 0; cx < 2; cx++)
+        var go = new GameObject("Backdrop", typeof(RectTransform), typeof(RawImage));
+        go.transform.SetParent(root, false);
+        var raw = go.GetComponent<RawImage>();
+        raw.texture = Px.Backdrop;
+        raw.raycastTarget = false;
+        Stretch((RectTransform)go.transform, 0f, 0f, 0f, 0f);
+
+        float rx = 855f;
+        AddCable(new Vector2(0f, 495f), new Vector2(2f * rx + 16f, 16f));
+        AddCable(new Vector2(0f, -495f), new Vector2(2f * rx + 16f, 16f));
+
+        for (int s = -1; s <= 1; s += 2)
         {
-            for (int cy = 0; cy < 2; cy++)
+            AddCable(new Vector2(s * rx, 434f), new Vector2(16f, 138f));
+            AddCable(new Vector2(s * rx, -434f), new Vector2(16f, 138f));
+
+            for (int i = 0; i < 5; i++)
             {
-                var anchor = new Vector2(cx, cy);
-                var h = NewImage("CornerH", panel, Cyan);
-                h.raycastTarget = false;
-                Place(h.rectTransform, anchor, anchor, Vector2.zero, new Vector2(60f, 6f));
-                var v = NewImage("CornerV", panel, Cyan);
-                v.raycastTarget = false;
-                Place(v.rectTransform, anchor, anchor, Vector2.zero, new Vector2(6f, 60f));
+                var tile = NewImage("Tile", root, Color.white);
+                tile.sprite = Px.DataTiles[(i + (s > 0 ? 1 : 0)) % Px.DataTiles.Length];
+                tile.raycastTarget = false;
+                Place(tile.rectTransform, Mid, Mid, new Vector2(s * rx, 300f - i * 150f), new Vector2(128f, 128f));
+                tiles.Add(tile);
             }
+
+            var plugTop = Frame(root, "PlugTop", Px.Handle);
+            plugTop.raycastTarget = false;
+            Place(plugTop.rectTransform, Mid, Mid, new Vector2(s * rx, 372f), new Vector2(56f, 28f));
+            var plugBot = Frame(root, "PlugBottom", Px.Handle);
+            plugBot.raycastTarget = false;
+            Place(plugBot.rectTransform, Mid, Mid, new Vector2(s * rx, -372f), new Vector2(56f, 28f));
         }
+    }
+
+    void AddCable(Vector2 center, Vector2 size)
+    {
+        var a = NewImage("Cable", root, CableCol);
+        a.raycastTarget = false;
+        Place(a.rectTransform, Mid, Mid, center, size);
+
+        var b = NewImage("CableHighlight", root, CableHi);
+        b.raycastTarget = false;
+        if (size.x > size.y) Place(b.rectTransform, Mid, Mid, center + new Vector2(0f, 4f), new Vector2(size.x, 4f));
+        else Place(b.rectTransform, Mid, Mid, center + new Vector2(-4f, 0f), new Vector2(4f, size.y));
     }
 
     void OnDestroy()
@@ -711,13 +851,9 @@ public class SettingsMenu : MonoBehaviour
     {
         for (int i = 0; i < pages.Length; i++)
         {
-            bool on = i == idx;
-            pages[i].gameObject.SetActive(on);
-            var cb = tabs[i].colors;
-            cb.normalColor = on ? TabOn : BtnFill;
-            cb.selectedColor = cb.normalColor;
-            tabs[i].colors = cb;
-            tabTexts[i].color = on ? Cyan : DimText;
+            pages[i].gameObject.SetActive(i == idx);
+            SetTabStyle(tabs[i], i == idx);
+            tabTexts[i].color = Ink;
         }
     }
 
@@ -728,7 +864,7 @@ public class SettingsMenu : MonoBehaviour
 
     TextMeshProUGUI Label(RectTransform page, string text, float y)
     {
-        var t = NewText(page, text, 38f, TextCol, TextAlignmentOptions.Left);
+        var t = NewText(page, text, 38f, Ink, TextAlignmentOptions.Left);
         Place(t.rectTransform, TL, TL, new Vector2(0f, y), new Vector2(380f, 64f));
         return t;
     }
@@ -736,8 +872,8 @@ public class SettingsMenu : MonoBehaviour
     void AddSliderRow(RectTransform page, string label, float y, Func<float> get, Action<float> set, Func<bool> getMute, Action<bool> setMute)
     {
         Label(page, label, y);
-        var slider = MakeSlider(page, new Vector2(400f, y - 12f), new Vector2(560f, 40f));
-        var pct = NewText(page, "100%", 36f, Cyan, TextAlignmentOptions.Center);
+        var slider = MakeSlider(page, new Vector2(400f, y - 8f), new Vector2(560f, 48f));
+        var pct = NewText(page, "100%", 36f, Ink, TextAlignmentOptions.Center);
         Place(pct.rectTransform, TL, TL, new Vector2(980f, y), new Vector2(120f, 64f));
         slider.onValueChanged.AddListener(v =>
         {
@@ -765,7 +901,7 @@ public class SettingsMenu : MonoBehaviour
             {
                 bool m = getMute();
                 muteText.text = m ? "MUTED" : "MUTE";
-                muteText.color = m ? Warn : TextCol;
+                muteText.color = m ? Warn : BtnInk;
             }
         });
     }
@@ -784,7 +920,7 @@ public class SettingsMenu : MonoBehaviour
         {
             bool on = get();
             txt.text = on ? "ON" : "OFF";
-            txt.color = on ? Cyan : DimText;
+            txt.color = on ? OnCol : OffCol;
         });
     }
 
@@ -799,7 +935,7 @@ public class SettingsMenu : MonoBehaviour
         }, out lt);
         Place((RectTransform)left.transform, TL, TL, new Vector2(400f, y), new Vector2(64f, 64f));
 
-        var val = NewText(page, "", 38f, Cyan, TextAlignmentOptions.Center);
+        var val = NewText(page, "", 38f, Ink, TextAlignmentOptions.Center);
         Place(val.rectTransform, TL, TL, new Vector2(470f, y), new Vector2(360f, 64f));
 
         TextMeshProUGUI rtx;
@@ -862,17 +998,16 @@ public class SettingsMenu : MonoBehaviour
             float x = col * 700f;
             float y = -row * 72f;
 
-            var lab = NewText(page, BindLabels[i], 32f, TextCol, TextAlignmentOptions.Left);
+            var lab = NewText(page, BindLabels[i], 32f, Ink, TextAlignmentOptions.Left);
             Place(lab.rectTransform, TL, TL, new Vector2(x, y), new Vector2(330f, 60f));
 
             TextMeshProUGUI kt;
             var b = MakeButton(page, "", new Vector2(300f, 60f), () => StartRebind(idx), out kt);
-            kt.color = Cyan;
             Place((RectTransform)b.transform, TL, TL, new Vector2(x + 340f, y), new Vector2(300f, 60f));
             refreshers.Add(() => kt.text = Pretty(GameSettings.GetKey(GameSettings.KeyFields[idx])));
         }
 
-        var note = NewText(page, "FIXED:   1-5 / MOUSE WHEEL = HOTBAR     ESC = PAUSE / CLOSE", 26f, DimText, TextAlignmentOptions.Left);
+        var note = NewText(page, "FIXED:   1-5 / MOUSE WHEEL = HOTBAR     ESC = PAUSE / CLOSE", 26f, Ink, TextAlignmentOptions.Left);
         Place(note.rectTransform, TL, TL, new Vector2(0f, -495f), new Vector2(1380f, 40f));
     }
 
@@ -908,6 +1043,17 @@ public class SettingsMenu : MonoBehaviour
 
     void Update()
     {
+        flick -= Time.unscaledDeltaTime;
+        if (flick <= 0f)
+        {
+            flick = 0.5f;
+            flickStep++;
+            for (int i = 0; i < tiles.Count; i++)
+            {
+                tiles[i].sprite = Px.DataTiles[(i + flickStep) % Px.DataTiles.Length];
+            }
+        }
+
         if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
         {
             EventSystem.current.SetSelectedGameObject(null);

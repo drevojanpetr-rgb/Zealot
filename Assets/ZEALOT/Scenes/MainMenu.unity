@@ -574,7 +574,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2166976641372369163, guid: 98676b429ad379041bca8efced360cf9, type: 3}
+  m_Sprite: {fileID: 3302847291567670297, guid: 0f7a6aba063644c4f915945a5d795829, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1362,6 +1362,7 @@ MonoBehaviour:
     rightKey: 100
     leftKey: 97
     downKey: 115
+    interactKey: 114
     dashKey: 304
     attackKey: 323
     shadowStepKey: 306
@@ -1369,6 +1370,9 @@ MonoBehaviour:
     saveButton: 111
     loadButton: 108
     escape: 27
+    zoomKey: 99
+    inventoryKey: 101
+    dropKey: 113
   dashData:
     dashSpeed: 20
     dashDuration: 0.3
@@ -1401,6 +1405,7 @@ MonoBehaviour:
     secondChance: 10
     secondWind: 0
     LockInCooldown: 10
+  savePoint: {x: -12, y: 9}
   money: 0
   maxMoney: 1000
   moneyMultiplier: 1
