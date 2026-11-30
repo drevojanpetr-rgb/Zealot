@@ -2,14 +2,14 @@ using UnityEngine;
 
 public class MovingPlatform : MonoBehaviour
 {
-    public GameObject startPos;
-    public GameObject endPos;
-    public float speed = 5f;
+    [SerializeField]public GameObject[] Positions;
+    [SerializeField] public float speed = 5f;
     public Vector3 moveTo; // Changed from Vector2 to Vector3
-
+    private short movingTowards = 0;
     void Start()
     {
-        moveTo = endPos.transform.position;
+        moveTo = Positions[0].transform.position;
+        movingTowards = 0;
     }
 
     void Update()
@@ -18,14 +18,15 @@ public class MovingPlatform : MonoBehaviour
 
         if (Vector2.Distance(transform.position, moveTo) < 0.05f)
         {
-            if (moveTo == endPos.transform.position)
+            if(movingTowards >= Positions.Length-1)
             {
-                moveTo = startPos.transform.position;
+                movingTowards = 0;
             }
             else
             {
-                moveTo = endPos.transform.position;
+                movingTowards += 1;
             }
+            moveTo = Positions[movingTowards].transform.position;
         }
     }
     private void OnCollisionEnter2D(Collision2D collision)
