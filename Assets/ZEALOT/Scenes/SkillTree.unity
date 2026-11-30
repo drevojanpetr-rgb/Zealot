@@ -645,14 +645,13 @@ MonoBehaviour:
     desc: Gives you more dashes
     requirementID: 0
     requiredSkillID: 4
-    prices: 0a0014001e002800
+    prices: 280000003c000000500000006400000096000000
     values:
-    - 0
-    - 1
     - 2
     - 3
-    - 4
     - 5
+    - 7
+    - 10
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -1150,14 +1149,13 @@ MonoBehaviour:
     desc: You have multiple double jumps
     requirementID: 1
     requiredSkillID: 10
-    prices: 0a0014001e002800
+    prices: 1e00000028000000320000003c00000046000000
     values:
-    - 0
-    - 1
     - 2
     - 3
-    - 4
     - 5
+    - 7
+    - 10
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -1694,13 +1692,13 @@ MonoBehaviour:
     desc: Makes you ligher so you jump higher and fall slower
     requirementID: -1
     requiredSkillID: -1
-    prices: 0100000002000000030000000400000005000000
+    prices: 1e00000032000000410000004c00000063000000
     values:
+    - 80
     - 67
-    - 60
-    - 30
-    - 20
-    - 10
+    - 53
+    - 44
+    - 36
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -2017,14 +2015,13 @@ MonoBehaviour:
     desc: Makes you jump higher
     requirementID: 1
     requiredSkillID: 8
-    prices: 0a0014001e002800
+    prices: 0a0000001e000000320000004100000050000000
     values:
-    - 0
-    - 1
-    - 2
-    - 3
-    - 4
-    - 5
+    - 12
+    - 15
+    - 20
+    - 25
+    - 30
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -3256,10 +3253,13 @@ MonoBehaviour:
     desc: Makes You faster
     requirementID: -1
     requiredSkillID: -1
-    prices: 010000000d000000
+    prices: 0f00000019000000240000003200000043000000
     values:
-    - 10
-    - 25
+    - 5.5
+    - 6
+    - 6.25
+    - 6.5
+    - 7
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -3650,14 +3650,13 @@ MonoBehaviour:
     desc: You can use double jump more often
     requirementID: 1
     requiredSkillID: 9
-    prices: 0a0014001e002800
+    prices: 1e00000028000000370000004600000050000000
     values:
-    - 0
+    - 1.8
+    - 1.5
+    - 1.3
     - 1
-    - 2
-    - 3
-    - 4
-    - 5
+    - 0.67
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -3966,14 +3965,13 @@ MonoBehaviour:
     desc: Lets you dash more often
     requirementID: 0
     requiredSkillID: 2
-    prices: 0a0014001e002800
+    prices: 1e0000002d000000320000003c0000004b000000
     values:
-    - 0
-    - 1
-    - 2
     - 3
-    - 4
-    - 5
+    - 2.5
+    - 2.22
+    - 2
+    - 1.5
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -5202,14 +5200,9 @@ MonoBehaviour:
     desc: Resets double jump on ground
     requirementID: 1
     requiredSkillID: 10
-    prices: 0a0014001e002800
+    prices: 43000000
     values:
-    - 0
     - 1
-    - 2
-    - 3
-    - 4
-    - 5
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -5439,10 +5432,11 @@ MonoBehaviour:
     desc: Makes your dash longer
     requirementID: 0
     requiredSkillID: 1
-    prices: 0100000001000000
+    prices: 19000000270000003c000000
     values:
-    - 0
-    - 1
+    - 0.35
+    - 0.4
+    - 0.5
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -6038,10 +6032,11 @@ MonoBehaviour:
     desc: Makes your dash faster
     requirementID: 0
     requiredSkillID: 2
-    prices: 0a0014001e002800
+    prices: 14000000230000003c000000
     values:
-    - 0
-    - 1
+    - 25
+    - 30
+    - 40
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
