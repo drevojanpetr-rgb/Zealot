@@ -182,7 +182,7 @@ public class InventoryUI : MonoBehaviour
         UpdateTooltip();
     }
 
-        static bool OpenPressed(UnityEngine.InputSystem.Keyboard kb)
+    static bool OpenPressed(UnityEngine.InputSystem.Keyboard kb)
     {
         var pd = PlayerData.Instance;
         return pd != null ? Input.GetKeyDown(pd.keybinds.inventoryKey) : kb.eKey.wasPressedThisFrame;
@@ -286,7 +286,6 @@ public class SlotView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 {
     static readonly Color Normal = new Color(0.35f, 0.35f, 0.4f, 1f);
     static readonly Color Selected = new Color(1f, 0.85f, 0.3f, 1f);
-    static readonly Dictionary<int, Sprite> sprites = new Dictionary<int, Sprite>();
     static Font font;
     static SlotView dragSource;
     static GameObject ghost;
@@ -301,6 +300,7 @@ public class SlotView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     Image icon;
     Text countText;
     Text keyText;
+    int shownId;
 
     public static SlotView Create(Transform parent, bool hotbar, int idx, float size, Vector2 pos)
     {
@@ -376,15 +376,6 @@ public class SlotView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         return t;
     }
 
-    static Sprite LoadSprite(int id)
-    {
-        Sprite s;
-        if (sprites.TryGetValue(id, out s)) return s;
-        s = Resources.Load<Sprite>("Items/" + id);
-        sprites[id] = s;
-        return s;
-    }
-
     public void Refresh(bool selected)
     {
         var inv = Inventory.Instance;
@@ -394,12 +385,14 @@ public class SlotView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
         if (data == null)
         {
+            shownId = 0;
             icon.enabled = false;
             countText.text = "";
         }
         else
         {
-            var sp = LoadSprite(id);
+            var sp = ItemIcons.Get(id);
+            shownId = id;
             icon.enabled = true;
             icon.sprite = sp;
             icon.color = sp != null ? Color.white : data.color;
@@ -407,6 +400,12 @@ public class SlotView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         }
 
         border.color = selected ? Selected : Normal;
+    }
+
+    void Update()
+    {
+        if (shownId != 10 || icon == null || !icon.enabled || icon.sprite != null) return;
+        icon.color = Color.HSVToRGB(Mathf.Repeat(Time.unscaledTime * 0.4f, 1f), 0.55f, 1f);
     }
 
     public void OnPointerEnter(PointerEventData e)
