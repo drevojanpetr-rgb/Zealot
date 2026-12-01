@@ -220,6 +220,10 @@ public class PlayerData : MonoBehaviour
             case 27:
                 lockInData.secondWind = true;
                 break;
+            case 28:
+                break;
+            case 29:
+                break;
             default:
                 Debug.LogWarning($"Unhandled skill ID: {id}");
                 break;
