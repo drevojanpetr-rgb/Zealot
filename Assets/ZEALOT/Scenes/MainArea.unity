@@ -7218,6 +7218,7 @@ GameObject:
   - component: {fileID: 1436765141}
   - component: {fileID: 1436765143}
   - component: {fileID: 1436765142}
+  - component: {fileID: 1436765144}
   m_Layer: 0
   m_Name: High
   m_TagString: Untagged
@@ -7282,6 +7283,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1436765140}
   m_CullTransparentMesh: 1
+--- !u!114 &1436765144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436765140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcb57ddcd80a40247806706adbbb0a78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  fill: {fileID: 0}
+  regenDelaySeconds: 5
+  regenIntervalMs: 500
+  regenAmount: 1
+  smoothSpeed: 12
 --- !u!1001 &1454086514
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21323,6 +21341,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1777952236}
+  - component: {fileID: 1777952237}
   m_Layer: 0
   m_Name: HPBAR
   m_TagString: Untagged
@@ -21346,6 +21365,23 @@ Transform:
   - {fileID: 757331445}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1777952237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1777952235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcb57ddcd80a40247806706adbbb0a78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  fill: {fileID: 0}
+  regenDelaySeconds: 10
+  regenIntervalMs: 50
+  regenAmount: 0
+  smoothSpeed: 12
 --- !u!1001 &1808408216
 PrefabInstance:
   m_ObjectHideFlags: 0
