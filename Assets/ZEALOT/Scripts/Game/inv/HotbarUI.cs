@@ -15,22 +15,18 @@ public class HotbarUI : MonoBehaviour
     };
 
     readonly List<SlotView> slots = new List<SlotView>();
+    RectTransform bar;
     Inventory subscribed;
+    int builtSize = -1;
 
     void Awake()
     {
         var go = new GameObject("Hotbar", typeof(RectTransform));
         go.transform.SetParent(transform, false);
 
-        var rt = (RectTransform)go.transform;
-        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 0f);
-        rt.sizeDelta = new Vector2(Inventory.HotbarSize * SlotSize + (Inventory.HotbarSize - 1) * Gap, SlotSize);
-        rt.anchoredPosition = new Vector2(-MarginRight, MarginBottom);
-
-        for (int i = 0; i < Inventory.HotbarSize; i++)
-        {
-            slots.Add(SlotView.Create(rt, true, i, SlotSize, new Vector2(i * (SlotSize + Gap), 0f)));
-        }
+        bar = (RectTransform)go.transform;
+        bar.anchorMin = bar.anchorMax = bar.pivot = new Vector2(1f, 0f);
+        bar.anchoredPosition = new Vector2(-MarginRight, MarginBottom);
     }
 
     void Start()
@@ -49,10 +45,27 @@ public class HotbarUI : MonoBehaviour
         if (subscribed != null) subscribed.Changed -= Refresh;
     }
 
+    void Rebuild(int size)
+    {
+        for (int i = 0; i < slots.Count; i++)
+        {
+            if (slots[i] != null) Destroy(slots[i].gameObject);
+        }
+        slots.Clear();
+        builtSize = size;
+
+        bar.sizeDelta = new Vector2(size * SlotSize + (size - 1) * Gap, SlotSize);
+        for (int i = 0; i < size; i++)
+        {
+            slots.Add(SlotView.Create(bar, true, i, SlotSize, new Vector2(i * (SlotSize + Gap), 0f)));
+        }
+    }
+
     void Refresh()
     {
         var inv = Inventory.Instance;
         if (inv == null) return;
+        if (inv.HotbarSize != builtSize) Rebuild(inv.HotbarSize);
         for (int i = 0; i < slots.Count; i++) slots[i].Refresh(i == inv.SelectedHotbar);
     }
 
@@ -65,7 +78,7 @@ public class HotbarUI : MonoBehaviour
         var kb = Keyboard.current;
         if (kb != null)
         {
-            for (int i = 0; i < Keys.Length; i++)
+            for (int i = 0; i < Keys.Length && i < inv.HotbarSize; i++)
             {
                 if (kb[Keys[i]].wasPressedThisFrame)
                 {

@@ -26,7 +26,8 @@ public class ItemData
         new ItemData(6, "Checkpoint", 20, new Color(0.95f, 0.85f, 0.2f)),
         new ItemData(7, "Health Potion", 20, new Color(0.9f, 0.2f, 0.25f)),
         new ItemData(8, "Launch Pad", 20, new Color(0.95f, 0.55f, 0.15f)),
-        new ItemData(9, "White Monster", 20, new Color(0.95f, 0.95f, 0.95f))
+        new ItemData(9, "White Monster", 20, new Color(0.95f, 0.95f, 0.95f)),
+        new ItemData(10, "Prismatic Monster", 20, new Color(0.8f, 0.4f, 0.95f))
     };
 
     public static IReadOnlyList<ItemData> All => all;
