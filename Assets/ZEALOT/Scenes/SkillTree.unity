@@ -7270,8 +7270,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
     id: 21
-    name: More Unique items
-    desc: You can have more different items
+    name: Hotbar Upgrade
+    desc: You can have more hotbar slots
     requirementID: -1
     requiredSkillID: 20
     prices: 140000003200000064000000

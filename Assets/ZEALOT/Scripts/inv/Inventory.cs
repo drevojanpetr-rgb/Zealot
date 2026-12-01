@@ -17,7 +17,9 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    public const int HotbarSize = 5;
+    public const int HotbarMax = 5;
+    public const int BaseHotbarSize = 2;
+    public const int HotbarSkillId = 21;
     public const int BaseInventorySize = 18;
 
     public static Inventory Instance { get; private set; }
@@ -27,6 +29,7 @@ public class Inventory : MonoBehaviour
     [SerializeField] Slot[] inventory;
     [SerializeField] int selected;
 
+    public int HotbarSize => hotbar.Length;
     public int InventorySize => inventory.Length;
     public int SelectedHotbar => selected;
 
@@ -48,11 +51,19 @@ public class Inventory : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        hotbar = new Slot[HotbarSize];
+        hotbar = new Slot[BaseHotbarSize];
         for (int i = 0; i < hotbar.Length; i++) hotbar[i] = new Slot();
         inventory = new Slot[BaseInventorySize];
         for (int i = 0; i < inventory.Length; i++) inventory[i] = new Slot();
         selected = 0;
+    }
+
+    void Update()
+    {
+        if (Instance != this) return;
+        var pd = PlayerData.Instance;
+        if (pd == null || pd.skillLevels == null || pd.skillLevels.Length <= HotbarSkillId) return;
+        SetHotbarSize(BaseHotbarSize + pd.skillLevels[HotbarSkillId]);
     }
 
     void OnDestroy()
@@ -95,6 +106,20 @@ public class Inventory : MonoBehaviour
         for (int i = 0; i < inventory.Length; i++)
         {
             if (!inventory[i].IsEmpty && inventory[i].itemId == itemId) total += inventory[i].count;
+        }
+        return total;
+    }
+
+    public int TotalItems()
+    {
+        int total = 0;
+        for (int i = 0; i < hotbar.Length; i++)
+        {
+            if (!hotbar[i].IsEmpty) total += hotbar[i].count;
+        }
+        for (int i = 0; i < inventory.Length; i++)
+        {
+            if (!inventory[i].IsEmpty) total += inventory[i].count;
         }
         return total;
     }
@@ -221,7 +246,7 @@ public class Inventory : MonoBehaviour
 
     public void Select(int index)
     {
-        index = Mathf.Clamp(index, 0, HotbarSize - 1);
+        index = Mathf.Clamp(index, 0, hotbar.Length - 1);
         if (index == selected) return;
         selected = index;
         Changed?.Invoke();
@@ -231,7 +256,18 @@ public class Inventory : MonoBehaviour
     {
         if (direction == 0) return;
         int step = direction > 0 ? 1 : -1;
-        selected = ((selected + step) % HotbarSize + HotbarSize) % HotbarSize;
+        int n = hotbar.Length;
+        selected = ((selected + step) % n + n) % n;
+        Changed?.Invoke();
+    }
+
+    public void SetHotbarSize(int size)
+    {
+        size = Mathf.Min(size, HotbarMax);
+        if (size <= hotbar.Length) return;
+        int old = hotbar.Length;
+        Array.Resize(ref hotbar, size);
+        for (int i = old; i < size; i++) hotbar[i] = new Slot();
         Changed?.Invoke();
     }
 

@@ -3,38 +3,36 @@ using UnityEngine;
 public class ItemManager : MonoBehaviour
 {
     private PlayerData playerData => PlayerData.Instance;
+
     public bool ValidateItemPurchase(Items item)
     {
+        Inventory inv = Inventory.Instance;
+        if (playerData == null || inv == null) return false;
+
+        int id = item.itemData.id;
+
         if (playerData.money < item.itemData.price)
         {
             Debug.Log("NO MONEY");
             return false;
         }
-        int uniqueItems = 0;
-        int items = 0;
-        foreach(int i in playerData.items)
-        {
-            if(i> 0) uniqueItems++;
 
-            items += i;
-        }
-        if (items >= playerData.maxItems)
+        if (inv.TotalItems() >= playerData.maxItems)
         {
             Debug.Log("Too many items");
             return false;
         }
-        if (uniqueItems >= playerData.maxUniqueItems && playerData.items[item.itemData.id] == 0)
+
+        if (!inv.CanAdd(id, 1))
         {
-            Debug.Log("Too many diff items");
+            Debug.Log("Inventory full");
             return false;
         }
 
-        playerData.itemCount = (short)items;
-        playerData.items[item.itemData.id]++;
-        playerData.money -= item.itemData.price;
-        Debug.Log(playerData.money);
-        Debug.Log(playerData.items);
-        return true;
+        if (inv.Add(id, 1) != 0) return false;
 
+        playerData.money -= item.itemData.price;
+        playerData.itemCount = (short)inv.TotalItems();
+        return true;
     }
 }
