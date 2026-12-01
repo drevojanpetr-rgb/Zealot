@@ -1,2 +1,454 @@
 fileFormatVersion: 2
 guid: ef92430e9beef414e9f7322ea54b3e30
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6878484699529863645
+    second: WindyAnim_0
+  - first:
+      213: -1387965412559208885
+    second: WindyAnim_1
+  - first:
+      213: -8656857874813851069
+    second: WindyAnim_2
+  - first:
+      213: 1774807798331809827
+    second: WindyAnim_3
+  - first:
+      213: 6510583616826289827
+    second: WindyAnim_4
+  - first:
+      213: 3833410412746524879
+    second: WindyAnim_5
+  - first:
+      213: -2085216369981328820
+    second: WindyAnim_6
+  - first:
+      213: 1227181350799760913
+    second: WindyAnim_7
+  - first:
+      213: 4589707230647023289
+    second: WindyAnim_8
+  - first:
+      213: -5166911673672212418
+    second: WindyAnim_9
+  - first:
+      213: -5362860703264238706
+    second: WindyAnim_10
+  - first:
+      213: 8620668067743563134
+    second: WindyAnim_11
+  - first:
+      213: 2845942775776886253
+    second: WindyAnim_12
+  - first:
+      213: 6060479112364628395
+    second: WindyAnim_13
+  - first:
+      213: 5399431663027675988
+    second: WindyAnim_14
+  - first:
+      213: -3550202191746057004
+    second: WindyAnim_15
+  - first:
+      213: -8942819511364592948
+    second: WindyAnim_16
+  - first:
+      213: -8463964085838585017
+    second: WindyAnim_17
+  - first:
+      213: 7791551988153356879
+    second: WindyAnim_18
+  - first:
+      213: 6027288232640148707
+    second: WindyAnim_19
+  - first:
+      213: 1021621438567737202
+    second: WindyAnim_20
+  - first:
+      213: -4347210776745273133
+    second: WindyAnim_21
+  - first:
+      213: -5529022354630660296
+    second: WindyAnim_22
+  - first:
+      213: -713348967019754669
+    second: WindyAnim_23
+  - first:
+      213: 8313690657547724543
+    second: WindyAnim_24
+  - first:
+      213: -2190974129022748381
+    second: WindyAnim_25
+  - first:
+      213: 4573685835158522475
+    second: WindyAnim_26
+  - first:
+      213: 4771896644696713136
+    second: WindyAnim_27
+  - first:
+      213: 1215920360301783928
+    second: WindyAnim_28
+  - first:
+      213: -2225514665259054788
+    second: WindyAnim_29
+  - first:
+      213: -692787823478780461
+    second: WindyAnim_30
+  - first:
+      213: -8062290152555640303
+    second: WindyAnim_31
+  - first:
+      213: -7877359671424656360
+    second: WindyAnim_32
+  - first:
+      213: 3901790444432136442
+    second: WindyAnim_33
+  - first:
+      213: 6225550884259733301
+    second: WindyAnim_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WindyAnim_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32e109b0c96ba80a0800000000000000
+      internalID: -6878484699529863645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WindyAnim_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e31ef9fc4fcbce0800000000000000
+      internalID: -1387965412559208885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WindyAnim_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a6dacf0a9acd780800000000000000
+      internalID: -8656857874813851069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WindyAnim_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 320292c0a4261a810800000000000000
+      internalID: 1774807798331809827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WindyAnim_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aea8611e4d3a5a50800000000000000
+      internalID: 6510583616826289827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WindyAnim_5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc84a0ac572033530800000000000000
+      internalID: 3833410412746524879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WindyAnim_6
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c42fe6b62c2df03e0800000000000000
+      internalID: -2085216369981328820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WindyAnim_7
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e5769cfe2d70110800000000000000
+      internalID: 1227181350799760913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WindyAnim_8
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b6f1c1b86ae1bf30800000000000000
+      internalID: 4589707230647023289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WindyAnim_9
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e30e2f055317b48b0800000000000000
+      internalID: -5166911673672212418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8caebe06cd52cbf4ebaf692c94fd51e2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      WindyAnim_0: -6878484699529863645
+      WindyAnim_1: -1387965412559208885
+      WindyAnim_2: -8656857874813851069
+      WindyAnim_3: 1774807798331809827
+      WindyAnim_4: 6510583616826289827
+      WindyAnim_5: 3833410412746524879
+      WindyAnim_6: -2085216369981328820
+      WindyAnim_7: 1227181350799760913
+      WindyAnim_8: 4589707230647023289
+      WindyAnim_9: -5166911673672212418
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
