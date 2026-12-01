@@ -116,6 +116,7 @@ public class PlayerData : MonoBehaviour
     public int maxHealth = 100;
     public int health = 100;
     public bool shield = false;
+    public bool defensivePotion = false;
 
     // Base stats & multipliers (weight 100 = normal, higher weight = slower & smaller jump)
     public float speed = 5f;
@@ -222,6 +223,33 @@ public class PlayerData : MonoBehaviour
             default:
                 Debug.LogWarning($"Unhandled skill ID: {id}");
                 break;
+        }
+    }
+    public bool Damage(float damage)
+    {
+        if (shield)
+        {
+            shield = false;
+            return true;
+        }
+        else
+        {
+            if(defensivePotion)
+            {
+                damage = damage / 2;
+            }
+            if(health-damage >0)
+            {
+                health -= (int)damage;
+                Debug.Log("Player got damaged current health is :" + health);
+                return true;
+            }
+            else
+            {
+                Debug.Log("Player Died");
+                health = maxHealth;
+                return false;
+            }
         }
     }
 }
