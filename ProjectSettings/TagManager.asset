@@ -6,6 +6,9 @@ TagManager:
   tags:
   - Ground
   - wall
+  - wind
+  - save
+  - kill
   layers:
   - Default
   - TransparentFX
