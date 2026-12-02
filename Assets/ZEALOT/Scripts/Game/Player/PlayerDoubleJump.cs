@@ -37,7 +37,6 @@ public class PlayerDoubleJump : MonoBehaviour
 
         DoubleJumpData dj = playerData.doubleJumpData;
 
-        // Obnovení po uplynutí cooldownu (funguje vždy, i když není doubleJumpGroundReset)
         if (currentDoubleJumps < dj.doubleJumpCount && Time.time >= dj.lastDoubleJumpTime + dj.doubleJumpCooldown && playerStats.isGrounded)
         {
             currentDoubleJumps = dj.doubleJumpCount;
@@ -45,9 +44,9 @@ public class PlayerDoubleJump : MonoBehaviour
         }
 
         if (playerStats.currentState != PlayerStats.States.isFree) return;
+        if (CameraZoom.InputBlocked) return;
         if (playerMovement != null && playerMovement.IsWallJumpLocked) return;
 
-        // Zabrání spuštění ve stejný frame jako normální skok
         if (playerMovement != null && Time.time - playerMovement.LastJumpTime < 0.05f) return;
 
         if (Input.GetKeyDown(playerData.keybinds.jumpKey) && !playerStats.isGrounded && dj.hasDoubleJump && currentDoubleJumps > 0)
@@ -77,7 +76,6 @@ public class PlayerDoubleJump : MonoBehaviour
         }
     }
 
-    // --- OBNOVENÍ DOUBLE JUMPU PŘI DOPADU NA ZEM (JEN POKUD JE doubleJumpGroundReset == true) ---
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (playerData == null || playerData.doubleJumpData == null || !playerData.doubleJumpData.doubleJumpGroundReset) return;

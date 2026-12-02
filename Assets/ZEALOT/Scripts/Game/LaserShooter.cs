@@ -56,7 +56,6 @@ public class LaserShooter : MonoBehaviour
 
         Vector2 direction = (endPos - startPos).normalized;
         laser.transform.right = direction;
-
         float distance = Vector2.Distance(startPos, endPos);
         SpriteRenderer sr = laser.GetComponentInChildren<SpriteRenderer>();
 

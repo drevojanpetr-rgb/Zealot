@@ -1006,7 +1006,17 @@ public class SettingsMenu : MonoBehaviour
             Place((RectTransform)b.transform, TL, TL, new Vector2(x + 340f, y), new Vector2(300f, 60f));
             refreshers.Add(() => kt.text = Pretty(GameSettings.GetKey(GameSettings.KeyFields[idx])));
         }
+        var zoomLab = NewText(page, "Zoom Mode", 32f, Ink, TextAlignmentOptions.Left);
+        Place(zoomLab.rectTransform, TL, TL, new Vector2(700f, -432f), new Vector2(330f, 60f));
 
+        TextMeshProUGUI zt;
+        var zb = MakeButton(page, "", new Vector2(300f, 60f), () =>
+        {
+            CameraZoom.SetToggleMode(!CameraZoom.ToggleMode);
+            RefreshAll();
+        }, out zt);
+        Place((RectTransform)zb.transform, TL, TL, new Vector2(1040f, -432f), new Vector2(300f, 60f));
+        refreshers.Add(() => zt.text = CameraZoom.ToggleMode ? "TOGGLE" : "HOLD");
         var note = NewText(page, "FIXED:   1-5 / MOUSE WHEEL = HOTBAR     ESC = PAUSE / CLOSE", 26f, Ink, TextAlignmentOptions.Left);
         Place(note.rectTransform, TL, TL, new Vector2(0f, -495f), new Vector2(1380f, 40f));
     }
