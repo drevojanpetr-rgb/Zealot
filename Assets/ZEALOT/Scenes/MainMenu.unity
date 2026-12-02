@@ -1388,7 +1388,7 @@ MonoBehaviour:
     doubleJumpCooldown: 2
     doubleJumpGroundReset: 0
     doubleJumpCount: 1
-    doubleJumpHeight: 5
+    doubleJumpHeight: 10
   arachnidData:
     ArachnidStrength: 1
     ArachnidDuration: 3
@@ -1420,7 +1420,7 @@ MonoBehaviour:
   defensivePotion: 0
   speed: 5
   speedBoost: 1
-  jumpPower: 10
+  jumpPower: 11
   jumpPowerBoost: 1
   weight: 100
   items: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
