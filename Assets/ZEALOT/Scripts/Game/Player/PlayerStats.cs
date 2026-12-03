@@ -57,7 +57,7 @@ public class PlayerStats : MonoBehaviour
     {
         if (groundCheck != null)
         {
-
+            Debug.Log("IsGrounded");
             isGrounded = Physics2D.OverlapBox(groundCheck.position, new Vector2(0.45f, 0.05f), 0f, groundLayer);
             if (!isGrounded) { lastGroundTouch = Time.time; }
         }

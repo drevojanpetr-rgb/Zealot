@@ -43,7 +43,7 @@ public class DoubleJumpData
     public float doubleJumpCooldown = 2f;
     public bool doubleJumpGroundReset = false;
     public short doubleJumpCount = 1;
-    public float doubleJumpHeight = 10f;
+    public float doubleJumpHeight = 5f;
 }
 
 [System.Serializable]

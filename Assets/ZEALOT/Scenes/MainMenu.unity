@@ -1388,7 +1388,7 @@ MonoBehaviour:
     doubleJumpCooldown: 2
     doubleJumpGroundReset: 0
     doubleJumpCount: 1
-    doubleJumpHeight: 10
+    doubleJumpHeight: 5
   arachnidData:
     ArachnidStrength: 1
     ArachnidDuration: 3

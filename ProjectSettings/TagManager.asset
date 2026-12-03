@@ -9,6 +9,7 @@ TagManager:
   - wind
   - save
   - kill
+  - JustDatable
   layers:
   - Default
   - TransparentFX

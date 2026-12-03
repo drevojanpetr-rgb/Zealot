@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
@@ -7,16 +8,19 @@ public class Dash : MonoBehaviour
     private PlayerData playerData => PlayerData.Instance;
     private Rigidbody2D rb;
     private Animator animator;
+    private Collider2D playerCollider;
+
     void Start()
     {
         playerStats = GetComponent<PlayerStats>();
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        playerCollider = GetComponent<Collider2D>();
     }
 
-
     void Update()
-    {   //dash
+    {
+        // Dash
         if (Input.GetKeyDown(playerData.keybinds.dashKey) && !CameraZoom.InputBlocked)
         {
             if (playerStats.currentState == PlayerStats.States.isFree)
@@ -40,23 +44,27 @@ public class Dash : MonoBehaviour
                 }
             }
         }
-        //ending dash
+
+        // Ending dash
         if (Time.time - playerData.dashData.lastDashTime > playerData.dashData.dashDuration && playerStats.currentState == PlayerStats.States.isDashing)
         {
             playerStats.currentState = PlayerStats.States.isFree;
             rb.linearVelocity = Vector2.zero;
         }
-        //make it so u dont fall mid dash
+
+        // Make it so you don't fall mid-dash
         if (playerStats.currentState == PlayerStats.States.isDashing)
         {
             rb.linearVelocityY = 0f;
         }
-        //dash recharge
+
+        // Dash recharge
         if (Time.time - playerData.dashData.lastDashTime > playerData.dashData.dashCooldown && playerData.dashData.dashCount < playerData.dashData.maxdashCount)
         {
             playerData.dashData.dashCount++;
             playerData.dashData.lastDashTime += playerData.dashData.dashCooldown;
         }
+
         if (playerData.dashData.dashGroundReset == true)
         {
             if (playerStats.isGrounded)
@@ -64,9 +72,49 @@ public class Dash : MonoBehaviour
                 playerData.dashData.dashCount = playerData.dashData.maxdashCount;
             }
         }
-
-
-
     }
 
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        TryDashThrough(other);
+    }
+
+    // Handles dashing when already standing right next to the wall inside the trigger
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        TryDashThrough(other);
+    }
+
+    private void TryDashThrough(Collider2D other)
+    {
+        if (playerData.dashData.justData && playerStats.currentState == PlayerStats.States.isDashing)
+        {
+            if (other.CompareTag("JustDatable"))
+            {
+                foreach (Collider2D col in other.GetComponents<Collider2D>())
+                {
+                    // Find the solid collider on the block (not the trigger) and ignore it
+                    if (!col.isTrigger && !Physics2D.GetIgnoreCollision(playerCollider, col))
+                    {
+                        Physics2D.IgnoreCollision(playerCollider, col, true);
+                        StartCoroutine(DashThrough(col));
+                    }
+                }
+            }
+        }
+    }
+
+    private IEnumerator DashThrough(Collider2D solidBlockCollider)
+    {
+        // Wait until the dash finishes AND the player is completely out of the block
+        while (solidBlockCollider != null && (playerStats.currentState == PlayerStats.States.isDashing || playerCollider.IsTouching(solidBlockCollider)))
+        {
+            yield return null;
+        }
+
+        if (solidBlockCollider != null)
+        {
+            Physics2D.IgnoreCollision(playerCollider, solidBlockCollider, false);
+        }
+    }
 }
