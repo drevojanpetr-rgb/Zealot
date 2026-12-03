@@ -1,7 +1,25 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+
+public static class ItemIcons
+{
+    static readonly Dictionary<int, Sprite> icons = new Dictionary<int, Sprite>();
+
+    public static void Set(int id, Sprite sprite)
+    {
+        if (sprite != null) icons[id] = sprite;
+    }
+
+    public static Sprite Get(int id)
+    {
+        Sprite s;
+        icons.TryGetValue(id, out s);
+        return s;
+    }
+}
 
 [System.Serializable]
 public class ItemInfo
@@ -27,8 +45,24 @@ public class Items : MonoBehaviour
     private Coroutine feedbackRoutine;
     private PlayerData playerData => PlayerData.Instance;
 
+    private int Owned => Inventory.Instance != null ? Inventory.Instance.CountOf(itemData.id) : 0;
+
+    private void RegisterIcon()
+    {
+        Transform parent = transform.parent;
+        if (parent == null) return;
+
+        Transform iconTransform = parent.Find("Image");
+        if (iconTransform == null) return;
+
+        Image iconImage = iconTransform.GetComponent<Image>();
+        if (iconImage != null) ItemIcons.Set(itemData.id, iconImage.sprite);
+    }
+
     private void Start()
     {
+        RegisterIcon();
+
         if (itemData.BuyButton != null && itemData.BuyButton.image != null)
             originalButtonColor = itemData.BuyButton.image.color;
 
@@ -44,9 +78,11 @@ public class Items : MonoBehaviour
             originalButtonText = itemData.ButtonText.text;
         }
 
-        if (itemData.MoneyText != null)
+        if (itemData.MoneyText != null && playerData != null)
             itemData.MoneyText.text = playerData.money + " $";
-        itemData.ButtonText.text = "Owned : " + playerData.items[itemData.id].ToString() + "  /  Price : " + itemData.price;
+
+        if (itemData.ButtonText != null)
+            itemData.ButtonText.text = "Owned : " + Owned + "  /  Price : " + itemData.price;
     }
 
     public void BuyItem()
@@ -62,7 +98,9 @@ public class Items : MonoBehaviour
         {
             ShowFailed();
         }
-        itemData.ButtonText.text = "Owned : " + playerData.items[itemData.id].ToString() + "  /  Price : " + itemData.price;
+
+        if (itemData.ButtonText != null)
+            itemData.ButtonText.text = "Owned : " + Owned + "  /  Price : " + itemData.price;
     }
 
     private void ShowFailed()
@@ -106,7 +144,7 @@ public class Items : MonoBehaviour
             itemData.BuyButton.image.color = Color.green;
 
         if (itemData.ButtonText != null)
-            itemData.ButtonText.text = "Owned: " + playerData.items[itemData.id];
+            itemData.ButtonText.text = "Owned: " + Owned;
 
         yield return new WaitForSeconds(2f);
 

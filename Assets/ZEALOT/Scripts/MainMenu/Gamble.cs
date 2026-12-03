@@ -5,8 +5,6 @@ public class Gamble : MonoBehaviour
 {
     private PlayerData playerData => PlayerData.Instance;
     public int price = 10;
-    private int items = 0;
-    private int uniqueItems = 0;
     [SerializeField] public TextMeshProUGUI gambleText;
     [SerializeField] public TextMeshProUGUI Popup;
 
@@ -24,42 +22,31 @@ public class Gamble : MonoBehaviour
         "White Monster\nTastes perfect and looks even better. Will make you sped . . ."
     };
 
+    private int TotalItems()
+    {
+        return Inventory.Instance != null ? Inventory.Instance.TotalItems() : 0;
+    }
+
     void Start()
     {
         Popup.text = "";
-        price = 10 + 10 * playerData.itemCount;
+        price = 10 + 10 * TotalItems();
         gambleText.text = price.ToString();
     }
 
     public void GambleForItem()
     {
-        if (playerData == null)
+        Inventory inv = Inventory.Instance;
+        if (playerData == null || inv == null)
         {
             return;
         }
 
-        items = 0;
-        uniqueItems = 0;
-        int onlyMonsterCounter = 0;
-        int index = 0;
-        foreach (int item in playerData.items)
-        {
-            if (item != 0)
-            {
-                uniqueItems++;
-                items += item;
-            }
-            if (item == 0 || index == 3 || index == 9)
-            {
-                onlyMonsterCounter++;
-            }
-            index++;
-        }
-
-        price = 10 + 10 * playerData.itemCount;
+        int total = inv.TotalItems();
+        price = 10 + 10 * total;
         gambleText.text = price.ToString();
 
-        if (items >= playerData.maxItems)
+        if (total >= playerData.maxItems)
         {
             gambleText.text = "YOU HAVE MAXIMUM ITEMS";
             return;
@@ -70,43 +57,45 @@ public class Gamble : MonoBehaviour
             return;
         }
 
-        int random = 1;
-        bool limitReached = uniqueItems >= playerData.maxUniqueItems;
-        if (onlyMonsterCounter == playerData.items.Length && items > 0)
+        int random;
+        int monsters = inv.CountOf(3) + inv.CountOf(9);
+        if (total > 0 && monsters == total)
         {
-            random = 0;
+            random = 10;
         }
         else
         {
-            do
+            int roll = Random.Range(1, 101);
+
+            if (roll <= 70)
             {
-                int roll = Random.Range(1, 101);
-
-                if (roll <= 70)
-                {
-                    random = Random.Range(1, 5);
-                }
-                else if (roll <= 95)
-                {
-                    random = Random.Range(5, 9);
-                }
-                else
-                {
-                    random = 9;
-                }
-
-            } while (limitReached && playerData.items[random] == 0);
+                random = Random.Range(1, 5);
+            }
+            else if (roll <= 95)
+            {
+                random = Random.Range(5, 9);
+            }
+            else
+            {
+                random = 9;
+            }
         }
 
-        playerData.money -= price;
-        playerData.items[random]++;
-        playerData.itemCount++;
+        if (!inv.CanAdd(random, 1))
+        {
+            gambleText.text = "INVENTORY FULL";
+            return;
+        }
 
-        Popup.text = itemInfo[random];
+        inv.Add(random, 1);
+        playerData.money -= price;
+        playerData.itemCount = (short)inv.TotalItems();
+
+        Popup.text = itemInfo[random == 10 ? 0 : random];
         CancelInvoke(nameof(HidePopup));
         Invoke(nameof(HidePopup), 5f);
 
-        price = 10 + 10 * playerData.itemCount;
+        price = 10 + 10 * inv.TotalItems();
         gambleText.text = price.ToString();
     }
 
