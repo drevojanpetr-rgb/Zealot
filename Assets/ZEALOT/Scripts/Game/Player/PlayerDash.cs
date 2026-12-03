@@ -32,6 +32,10 @@ public class Dash : MonoBehaviour
                     else if (playerStats.lastFlatMove == PlayerStats.Movement.left) { dashDir = -1f; }
                     if (dashDir != 0f)
                     {
+                        if (AudioManager.Instance != null)
+                        {
+                            AudioManager.Instance.SFXmusic("Dash" + Random.Range(1, 4));
+                        }
                         rb.linearVelocity = new Vector2(dashDir * playerData.dashData.dashSpeed, 0f);
                         playerData.dashData.dashCount--;
                         playerStats.currentState = PlayerStats.States.isDashing;

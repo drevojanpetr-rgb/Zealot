@@ -47,9 +47,109 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   musicsounds:
-  - name: Theme
+  - name: Menu
     Clip: {fileID: 8300000, guid: 6c857975e41360a49a22b6ed5dbb4605, type: 3}
+  - name: Game
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
   sfxsounds:
+  - name: Jump
+    Clip: {fileID: 8300000, guid: a219abccffe117e40940c7bb18273f83, type: 3}
+  - name: Coin
+    Clip: {fileID: 8300000, guid: 9279f33099dde3544802505d2b3b5eb7, type: 3}
+  - name: Dash1
+    Clip: {fileID: 8300000, guid: 17faac3e8bab3744cbf9514a9f3ce5e6, type: 3}
+  - name: Dash2
+    Clip: {fileID: 8300000, guid: 08ed12f8c3ca6624ebbe5d305087a006, type: 3}
+  - name: Dash3
+    Clip: {fileID: 8300000, guid: a6789d2e7c7e7854b89cc4662e534dbb, type: 3}
+  - name: Save
+    Clip: {fileID: 8300000, guid: 1b0d068d386545645a6e5eea5a8cb7f8, type: 3}
+  - name: Doors
+    Clip: {fileID: 8300000, guid: 398ac63de9981f0439fb89393023e21e, type: 3}
+  - name: Death
+    Clip: {fileID: 8300000, guid: 6f64d944ed14a0e4aa39aa7964cd29ac, type: 3}
+  - name: SkillUpgrade
+    Clip: {fileID: 8300000, guid: af1d40a5fb6b2894791250c1aac92e15, type: 3}
+  - name: Trampoline
+    Clip: {fileID: 8300000, guid: 16fb2c0a4f5619f4c9f566da817ffd67, type: 3}
+  - name: Save2
+    Clip: {fileID: 8300000, guid: b8b34fe518ce6014e8c855b856fd7cf7, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
+  - name: Play
+    Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
   - name: Play
     Clip: {fileID: 8300000, guid: 08189ffb98c2ad143a2863e7956c3476, type: 3}
   musicSource: {fileID: 19512409614329883}
