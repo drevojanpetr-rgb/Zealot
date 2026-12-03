@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 8167245007632640793}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -60.41, y: -158.93, z: 0}
+  m_LocalPosition: {x: -53.753628, y: -166.73259, z: 0}
   m_LocalScale: {x: 1, y: 0.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -137,7 +137,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.48, y: 0.56}
+  m_Size: {x: 0.32, y: 0.1}
   m_EdgeRadius: 0
 --- !u!114 &1158438082911690351
 MonoBehaviour:

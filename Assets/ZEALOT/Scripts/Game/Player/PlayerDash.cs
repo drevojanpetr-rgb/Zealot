@@ -43,7 +43,14 @@ public class Dash : MonoBehaviour
                     }
                     if (animator != null)
                     {
-                        animator.SetTrigger("Dash");
+                        if (playerData.dashData.justData)
+                        {
+                            animator.SetTrigger("JustData");
+                        }
+                        else
+                        {
+                            animator.SetTrigger("Dash");
+                        }
                     }
                 }
             }
