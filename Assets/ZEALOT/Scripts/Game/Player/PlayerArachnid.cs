@@ -146,6 +146,8 @@ public class PlayerArachnid : MonoBehaviour
         isSticking = false;
         rb.gravityScale = defaultGravity;
 
+        if (animator != null) animator.SetBool("isSticking", false);
+
         if (playerStats.currentState == PlayerStats.States.isSticking)
         {
             playerStats.currentState = PlayerStats.States.isFree;
@@ -168,6 +170,7 @@ public class PlayerArachnid : MonoBehaviour
                 if (isSameWallSide && Time.time < lastWallJumpTime + reStickCooldown) return;
 
                 isSticking = true;
+                if (animator != null) animator.SetBool("isSticking", true);
                 wallNormal = normal;
                 timeSticking = 0f;
                 totalStickDuration = playerData.arachnidData != null ? playerData.arachnidData.ArachnidDuration : 3f;
