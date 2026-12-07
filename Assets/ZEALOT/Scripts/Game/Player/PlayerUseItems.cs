@@ -1,10 +1,14 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
-public class  DefensivePotion
+using UnityEngine.InputSystem;
+using static Inventory;
+[System.Serializable] //bez tohohle je pole v Inspectoru null (efekty)
+public class DefensivePotion
 {
     public float duration = 50f;
 }
+[System.Serializable] //tady
 public class MonsterData
 {
     public float duration = 20f;
@@ -12,6 +16,7 @@ public class MonsterData
     public float speedBoost = 2f;
 
 }
+[System.Serializable] //tady 
 public class HealthPot
 {
     public float healAmmount = 50f;
@@ -32,21 +37,29 @@ public class PlayerUseItems : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            UseItem();
+        }
     }
 
-    public bool UseItem(int itemID)
+    public bool UseItem()
     {
-        
+        Inventory inv = Inventory.Instance;
+        if (inv == null) return false;
+        int slot = inv.SelectedHotbar;
+        int itemID = inv.GetItemId(true, slot);
+
         switch (itemID)
         {
-            case 0:  //prismatic monster
+            case 1:
+                StartCoroutine(DefensivePotion());
                 break;
-            case 1:  DefensivePotion();
+            case 2:
+                Shield();
                 break;
-            case 2: Shield();
-                break;
-            case 3: Monster();
+            case 3:
+                StartCoroutine(Monster());
                 break;
             case 4:  //cloud
                 break;
@@ -54,16 +67,19 @@ public class PlayerUseItems : MonoBehaviour
                 break;
             case 6:  //checkpoint
                 break;
-            case 7:  HealthPot();
+            case 7:
+                StartCoroutine(HealthPot());
                 break;
             case 8: //jumpPad
                 break;
             case 9: //whiteMonster
                 break;
+            case 10: //prismatic monster
+                break;
             default:
                 return false;
-                
         }
+        inv.Remove(true, slot, 1);
         return true;
     }
     IEnumerator DefensivePotion()
