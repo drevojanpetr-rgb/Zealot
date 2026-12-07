@@ -1405,7 +1405,7 @@ MonoBehaviour:
     secondChance: 10
     secondWind: 0
     LockInCooldown: 10
-  savePoint: {x: -12, y: 9}
+  savePoint: {x: -46, y: -169}
   money: 0
   maxMoney: 1000
   moneyMultiplier: 1
