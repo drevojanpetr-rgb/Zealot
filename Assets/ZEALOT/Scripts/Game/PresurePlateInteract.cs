@@ -20,14 +20,17 @@ public class PresurePlateInteract : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-
+            Debug.Log("GotBefore Disable");
+            StartCoroutine(DisableEnabeGates());
         }
     }
 
     IEnumerator DisableEnabeGates()
     {
+        Debug.Log("Disable");
         foreach (GameObject gate in GateBlocks)
         {
+            Debug.Log("Disabledd");
             gate.SetActive(false);
         }
         yield return new WaitForSeconds(disabledDuration);
