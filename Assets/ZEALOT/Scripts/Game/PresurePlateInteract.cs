@@ -6,6 +6,9 @@ public class PresurePlateInteract : MonoBehaviour
 {
     [SerializeField]public GameObject[] GateBlocks;
     [SerializeField] public float disabledDuration;
+
+    private float LastTouchTime;
+    private bool isDisabled = false;
     void Start()
     {
         
@@ -20,23 +23,25 @@ public class PresurePlateInteract : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            Debug.Log("GotBefore Disable");
-            StartCoroutine(DisableEnabeGates());
+            LastTouchTime = Time.time;
+        }
+        if(Time.time - LastTouchTime <= disabledDuration && !isDisabled)
+        {
+            isDisabled = true;
+            foreach (GameObject gate in GateBlocks)
+            {
+                Debug.Log("Disabledd");
+                gate.SetActive(false);
+            }
+        }
+        else if (Time.time - LastTouchTime > disabledDuration  && isDisabled)
+        {
+            isDisabled = false;
+            foreach (GameObject gate in GateBlocks)
+            {
+                gate.SetActive(true);
+            }
         }
     }
 
-    IEnumerator DisableEnabeGates()
-    {
-        Debug.Log("Disable");
-        foreach (GameObject gate in GateBlocks)
-        {
-            Debug.Log("Disabledd");
-            gate.SetActive(false);
-        }
-        yield return new WaitForSeconds(disabledDuration);
-        foreach (GameObject gate in GateBlocks)
-        {
-            gate.SetActive(true);
-        }
-    }
 }
