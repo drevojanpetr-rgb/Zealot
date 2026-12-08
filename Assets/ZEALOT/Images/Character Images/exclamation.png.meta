@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f6cf8762bfb4ae540bca6ef4c5b3b521
+guid: f515966592f990a44b19900fe4214a8d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7914328096293145497
-    second: ShadowStep_0
+      213: 5522654982662980753
+    second: exclamation_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,17 +96,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ShadowStep_0
+      name: exclamation_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 2
         y: 0
-        width: 32
-        height: 52
+        width: 30
+        height: 62
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 99b427fb87755dd60800000000000000
-      internalID: 7914328096293145497
+      spriteID: 1940baa427964ac40800000000000000
+      internalID: 5522654982662980753
       vertices: []
       indices: 
       edges: []
@@ -135,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ShadowStep_0: 7914328096293145497
+      exclamation_0: 5522654982662980753
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
