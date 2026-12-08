@@ -54,6 +54,7 @@ public class PlayerDoubleJump : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, CurrentDoubleJumpForce);
             rb.AddForce(Vector2.up * CurrentDoubleJumpForce, ForceMode2D.Impulse);
             Debug.Log("DoubleJumped");
+            AudioManager.Instance?.SFXmusic("Jump");
             if (anim != null) anim.SetTrigger("DoubleJump");
 
             currentDoubleJumps -= 1;

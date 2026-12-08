@@ -67,6 +67,7 @@ public class PlayerMovement : MonoBehaviour
             if (playerStats.isGrounded)
             {
                 Debug.Log("Jumped");
+                if (AudioManager.Instance != null) AudioManager.Instance.SFXmusic("Jump");
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, CurrentJumpForce);
                 if (anim != null) anim.SetTrigger("Jump");
                 playerStats.isGrounded = false;

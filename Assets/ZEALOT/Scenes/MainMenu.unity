@@ -1084,18 +1084,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 9151444170962443348, guid: 1890629446d87d240861d1c79e274ff3, type: 3}
-      propertyPath: sfxsounds.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9151444170962443348, guid: 1890629446d87d240861d1c79e274ff3, type: 3}
-      propertyPath: sfxsounds.Array.data[1].Clip
-      value: 
-      objectReference: {fileID: 8300000, guid: 11a3e5554d9f2384f88a5b9dd04e8d99, type: 3}
-    - target: {fileID: 9151444170962443348, guid: 1890629446d87d240861d1c79e274ff3, type: 3}
-      propertyPath: sfxsounds.Array.data[1].name
-      value: Button
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

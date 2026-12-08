@@ -61,7 +61,7 @@ public static class GameSettings
         if (am == null) return;
         if (am.musicSource != null)
         {
-            if (PlayerPrefs.HasKey(KMusic)) am.musicSource.volume = PlayerPrefs.GetFloat(KMusic, 1f);
+            if (PlayerPrefs.HasKey(KMusic)) am.MusicVolume(PlayerPrefs.GetFloat(KMusic, 1f));
             if (PlayerPrefs.HasKey(KMusicMute)) am.musicSource.mute = PlayerPrefs.GetInt(KMusicMute, 0) == 1;
         }
         if (am.sfxSource != null)
@@ -119,7 +119,7 @@ public static class GameSettings
         get
         {
             var am = AudioManager.Instance;
-            if (am != null && am.musicSource != null) return am.musicSource.volume;
+            if (am != null && am.musicSource != null) return am.musicUserVolume;
             return PlayerPrefs.GetFloat(KMusic, 1f);
         }
     }
@@ -128,7 +128,7 @@ public static class GameSettings
     {
         PlayerPrefs.SetFloat(KMusic, v);
         var am = AudioManager.Instance;
-        if (am != null && am.musicSource != null) am.musicSource.volume = v;
+        if (am != null && am.musicSource != null) am.MusicVolume(v);
     }
 
     public static bool MusicMuted

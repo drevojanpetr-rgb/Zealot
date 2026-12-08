@@ -251,6 +251,7 @@ public class PlayerData : MonoBehaviour
             else
             {
                 Debug.Log("Player Died");
+                AudioManager.Instance?.SFXmusic("Death");
                 health = maxHealth;
                 return false;
             }

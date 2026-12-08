@@ -19,7 +19,7 @@ public class UIcontroler : MonoBehaviour
     {
         var am = AudioManager.Instance;
         if (am == null) return;
-        if (_musicSlider != null && am.musicSource != null) _musicSlider.SetValueWithoutNotify(am.musicSource.volume);
+        if (_musicSlider != null && am.musicSource != null) _musicSlider.SetValueWithoutNotify(am.musicUserVolume);
         if (_sfxSlider != null && am.sfxSource != null) _sfxSlider.SetValueWithoutNotify(am.sfxSource.volume);
     }
 

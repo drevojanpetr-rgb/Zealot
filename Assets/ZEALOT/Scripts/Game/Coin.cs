@@ -16,6 +16,7 @@ public class Coin : MonoBehaviour
             if (playerData.money + (Value + playerData.flatMoneyAdd ) * playerData.moneyMultiplier <= playerData.maxMoney)
             {
                 playerData.money += (long)((Value + playerData.flatMoneyAdd) * playerData.moneyMultiplier);
+                AudioManager.Instance?.SFXmusic("Coin");
                 if (moneyPlus != null)
                 {
                     Instantiate(moneyPlus, spawnPos, Quaternion.identity);
