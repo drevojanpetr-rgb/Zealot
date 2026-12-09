@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: wall thingy
+  m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.Tilemaps.AnimatedTile
+  m_AnimatedSprites:
+  - {fileID: -4832643760871452733, guid: 1d72dc0125eb29a419db22efd9aa5579, type: 3}
+  - {fileID: 4985839402673916299, guid: 1d72dc0125eb29a419db22efd9aa5579, type: 3}
+  - {fileID: -7225380422861066225, guid: 1d72dc0125eb29a419db22efd9aa5579, type: 3}
+  - {fileID: -4810827640518913477, guid: 1d72dc0125eb29a419db22efd9aa5579, type: 3}
+  - {fileID: -515007874972812111, guid: 1d72dc0125eb29a419db22efd9aa5579, type: 3}
+  - {fileID: -1936791785699278440, guid: 1d72dc0125eb29a419db22efd9aa5579, type: 3}
+  - {fileID: 2232967111777929344, guid: 1d72dc0125eb29a419db22efd9aa5579, type: 3}
+  - {fileID: 1117175217491126152, guid: 1d72dc0125eb29a419db22efd9aa5579, type: 3}
+  m_MinSpeed: 1
+  m_MaxSpeed: 1
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0
