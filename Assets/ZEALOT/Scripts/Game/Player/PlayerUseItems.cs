@@ -53,12 +53,14 @@ public class PlayerUseItems : MonoBehaviour
         switch (itemID)
         {
             case 1:
+                AudioManager.Instance?.SFXmusic("Drink");
                 StartCoroutine(DefensivePotion());
                 break;
             case 2:
                 Shield();
                 break;
             case 3:
+                AudioManager.Instance?.SFXmusic("Drink");
                 StartCoroutine(Monster());
                 break;
             case 4:  //cloud
@@ -73,8 +75,10 @@ public class PlayerUseItems : MonoBehaviour
             case 8: //jumpPad
                 break;
             case 9: //whiteMonster
+                AudioManager.Instance?.SFXmusic("Drink");
                 break;
             case 10: //prismatic monster
+                AudioManager.Instance?.SFXmusic("Drink");
                 break;
             default:
                 return false;

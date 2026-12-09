@@ -86,7 +86,8 @@ public class SkillsManager : MonoBehaviour
         {
             Debug.LogWarning($"Values array too short on {data.name} (ID {data.id}).");
         }
-
+        AudioManager.Instance?.SFXmusic("SkillUpgrade");
         return true;
+        
     }
 }
