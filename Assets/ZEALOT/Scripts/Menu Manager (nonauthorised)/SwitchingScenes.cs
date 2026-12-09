@@ -38,4 +38,8 @@ public class Scene_Manager : MonoBehaviour
     {
         SceneManager.LoadScene("Settings");
     }
+    public void Tutorial()
+    {
+        SceneManager.LoadScene("Tutorial");
+    }
 }

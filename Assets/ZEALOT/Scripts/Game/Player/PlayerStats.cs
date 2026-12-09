@@ -27,7 +27,7 @@ public class PlayerStats : MonoBehaviour
         isDashing,
         isSticking,
         isLockedIn,
-
+        isGrapling,
 
 
     }
