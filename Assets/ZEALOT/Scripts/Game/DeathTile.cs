@@ -17,6 +17,7 @@ public class DeathTile : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
+            AudioManager.Instance?.SFXmusic("Death");
             playerData.money -= (playerData.money / 100) * 10; //lose 10% money
             other.transform.position = playerData.savePoint;
         }

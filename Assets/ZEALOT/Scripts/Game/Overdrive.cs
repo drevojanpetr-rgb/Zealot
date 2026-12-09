@@ -29,6 +29,7 @@ public class Overdrive : MonoBehaviour
     IEnumerator doOverdrive()
     {
         isActive = true; 
+        AudioManager.Instance?.SFXmusic("Overdrive");
         playerData.speedBoost += speedBoost;
         playerData.jumpPowerBoost += jumpBoost;
         yield return new WaitForSeconds(boostDuration);

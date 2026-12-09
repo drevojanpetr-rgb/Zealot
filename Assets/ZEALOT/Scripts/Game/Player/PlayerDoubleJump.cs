@@ -12,6 +12,7 @@ public class PlayerDoubleJump : MonoBehaviour
     private PlayerData playerData => PlayerData.Instance;
 
     private int currentDoubleJumps;
+    public int CurrentDoubleJumps => currentDoubleJumps;
 
     private float CurrentDoubleJumpForce => playerData != null ? playerData.FinalDoubleJumpPower : fallbackDoubleJumpForce;
 

@@ -14,7 +14,18 @@ public class PlayerLockIn : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
     }
-    private float lastLockIn = 0;
+    private float lastLockIn = -999f;
+
+    public float CooldownRemaining =>
+        playerData == null || playerData.lockInData == null
+            ? 0f
+            : Mathf.Max(0f, (lastLockIn + playerData.lockInData.LockInCooldown) - Time.time);
+
+    public bool IsReady =>
+        playerData != null
+        && playerData.lockInData != null
+        && playerData.lockInData.secondChance > 0f
+        && CooldownRemaining <= 0f;
     void Update()
     {
         if (Input.GetKeyDown(playerData.keybinds.lockInKey))
@@ -40,6 +51,7 @@ public class PlayerLockIn : MonoBehaviour
     {
         lastLockIn = Time.time;
         playerStats.currentState = PlayerStats.States.isLockedIn;
+        AudioManager.Instance?.SFXmusic("LockIn");
 
 
         if (playerData.health + playerData.lockInData.secondChance <= playerData.maxHealth)

@@ -234,17 +234,19 @@ public class PlayerData : MonoBehaviour
         if (shield)
         {
             shield = false;
+            AudioManager.Instance?.SFXmusic("ShieldBlock");
             return true;
         }
         else
         {
-            if(defensivePotion)
+            if (defensivePotion)
             {
                 damage = damage / 2;
             }
-            if(health-damage >0)
+            if (health - damage > 0)
             {
                 health -= (int)damage;
+                AudioManager.Instance?.SFXmusic("ElectricDamage", 0.18f);
                 Debug.Log("Player got damaged current health is :" + health);
                 return true;
             }

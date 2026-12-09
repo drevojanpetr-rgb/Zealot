@@ -93,7 +93,10 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (playerStats != null && (playerStats.currentState == PlayerStats.States.isDashing || playerStats.currentState == PlayerStats.States.isSticking))
+        if (playerStats != null && (
+     playerStats.currentState == PlayerStats.States.isDashing ||
+     playerStats.currentState == PlayerStats.States.isSticking ||
+     playerStats.currentState == PlayerStats.States.isGrapling))
         {
             return;
         }
