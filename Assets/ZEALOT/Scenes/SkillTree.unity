@@ -333,9 +333,8 @@ MonoBehaviour:
     desc: Makes your grip better and you slide down less
     requirementID: 2
     requiredSkillID: 8
-    prices: 0a0014001e002800
+    prices: 3200000046000000460000005000000042000000
     values:
-    - 0
     - 1
     - 2
     - 3
@@ -1717,11 +1716,11 @@ MonoBehaviour:
     requiredSkillID: -1
     prices: 1e00000032000000410000004c00000063000000
     values:
-    - 80
-    - 67
-    - 53
-    - 44
-    - 36
+    - 90
+    - 85
+    - 75
+    - 70
+    - 60
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -2154,11 +2153,11 @@ MonoBehaviour:
     requiredSkillID: 8
     prices: 0a0000001e000000320000004100000050000000
     values:
-    - 12
-    - 15
-    - 20
-    - 25
-    - 30
+    - 2
+    - 3
+    - 4
+    - 5
+    - 7
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -2906,14 +2905,14 @@ MonoBehaviour:
     desc: You can hold on longer
     requirementID: 2
     requiredSkillID: 13
-    prices: 0a0014001e002800
+    prices: 3c0000004600000050000000640000007d00000096000000
     values:
-    - 0
-    - 1
     - 2
     - 3
     - 4
     - 5
+    - 6
+    - 8
   overlayTemplate: {fileID: 3460122766115639138, guid: 997795c9f8200434fbcb2bbd795542fa, type: 3}
   canvasParent: {fileID: 690898781}
   lockedIcon: {fileID: 1637954016605795844, guid: 2bb9b92b8cfadb04fa629645cd00b643, type: 3}
@@ -4248,7 +4247,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 15
+    id: 29
     name: Light Footed
     desc: You can float and you take less fall damage
     requirementID: -1
@@ -6634,7 +6633,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
-    id: 15
+    id: 28
     name: Light Footed
     desc: You can float and you take less fall damage
     requirementID: -1
