@@ -7,7 +7,7 @@ public class PresurePlateInteract : MonoBehaviour
     [SerializeField]public GameObject[] GateBlocks;
     [SerializeField] public float disabledDuration;
 
-    private float LastTouchTime;
+    private float LastTouchTime = 99;
     private bool isDisabled = false;
     void Start()
     {
@@ -41,7 +41,10 @@ public class PresurePlateInteract : MonoBehaviour
             AudioManager.Instance?.SFXmusic("Doors", 0.25f);
             foreach (GameObject gate in GateBlocks)
             {
-                gate.SetActive(true);
+                if (gate != null)
+                {
+                    gate.SetActive(true);
+                }
             }
         }
     }

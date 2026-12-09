@@ -1505,8 +1505,8 @@ MonoBehaviour:
     dashSpeed: 20
     dashDuration: 0.3
     dashCooldown: 3
-    dashCount: 4
-    maxdashCount: 4
+    dashCount: 1
+    maxdashCount: 1
     lastDashTime: 0
     dashGroundReset: 0
     justData: 0
@@ -1526,15 +1526,15 @@ MonoBehaviour:
     SScd: 10
     SSduration: 5
   lightFootedData:
-    maxLightFooted: 25
-    lightFootedLeft: 25
+    maxLightFooted: 3
+    lightFootedLeft: 3
     fallDamageMult: 1
   lockInData:
     secondChance: 10
     secondWind: 0
     LockInCooldown: 10
   savePoint: {x: -46, y: -169}
-  money: 0
+  money: 9999
   maxMoney: 1000
   moneyMultiplier: 1
   flatMoneyAdd: 0
