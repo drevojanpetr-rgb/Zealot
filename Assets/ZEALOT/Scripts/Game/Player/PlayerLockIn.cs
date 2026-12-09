@@ -51,6 +51,7 @@ public class PlayerLockIn : MonoBehaviour
     {
         lastLockIn = Time.time;
         playerStats.currentState = PlayerStats.States.isLockedIn;
+        animator.SetBool("isLockedIn", true);
         AudioManager.Instance?.SFXmusic("LockIn");
 
 
@@ -93,5 +94,6 @@ public class PlayerLockIn : MonoBehaviour
         rb.gravityScale = oldGravity;
         rb.linearVelocity = oldVelocity;
         playerStats.currentState = PlayerStats.States.isFree;
+        animator.SetBool("isLockedIn", false);
     }
 }
