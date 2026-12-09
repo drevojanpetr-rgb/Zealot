@@ -102,7 +102,7 @@ public class Dash : MonoBehaviour
         {
             if (other.CompareTag("JustDatable"))
             {
-                foreach (Collider2D col in other.GetComponents<Collider2D>())
+                foreach (Collider2D col in other.GetComponentsInParent<Collider2D>())
                 {
                     // Find the solid collider on the block (not the trigger) and ignore it
                     if (!col.isTrigger && !Physics2D.GetIgnoreCollision(playerCollider, col))
