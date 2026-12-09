@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e860790514a6959438b977e9ad8d7880, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletScript
-  damage: 15
+  damage: 50
 --- !u!61 &-6583761031871376315
 BoxCollider2D:
   m_ObjectHideFlags: 0
