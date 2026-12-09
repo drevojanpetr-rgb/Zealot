@@ -1216,6 +1216,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9151444170962443348, guid: 1890629446d87d240861d1c79e274ff3, type: 3}
+      propertyPath: sfxsounds.Array.data[25].Clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 0b458d705c7f62d4bae62e257679afb8, type: 3}
+    - target: {fileID: 9151444170962443348, guid: 1890629446d87d240861d1c79e274ff3, type: 3}
+      propertyPath: sfxsounds.Array.data[24].volume
+      value: 0.15
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

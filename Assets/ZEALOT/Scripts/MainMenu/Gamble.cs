@@ -49,11 +49,13 @@ public class Gamble : MonoBehaviour
         if (total >= playerData.maxItems)
         {
             gambleText.text = "YOU HAVE MAXIMUM ITEMS";
+            AudioManager.Instance?.SFXmusic("FailedToBuy");
             return;
         }
         if (price > playerData.money)
         {
             gambleText.text = "YOU DONT HAVE ENOUGH MONEY";
+            AudioManager.Instance?.SFXmusic("FailedToBuy");
             return;
         }
 
@@ -84,10 +86,12 @@ public class Gamble : MonoBehaviour
         if (!inv.CanAdd(random, 1))
         {
             gambleText.text = "INVENTORY FULL";
+            AudioManager.Instance?.SFXmusic("FailedToBuy");
             return;
         }
 
         inv.Add(random, 1);
+        AudioManager.Instance?.SFXmusic("GambleWin");
         playerData.money -= price;
         playerData.itemCount = (short)inv.TotalItems();
 

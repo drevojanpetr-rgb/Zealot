@@ -106,6 +106,7 @@ public class PlayerArachnid : MonoBehaviour
     {
         lastWallJumpTime = Time.time;
         DetachFromWall();
+        AudioManager.Instance?.SFXmusic("WallJump");
 
         // Zapne plynulé míchání pohybu v PlayerMovement místo tvrdého zamknutí
         if (playerMovement != null)
@@ -170,6 +171,7 @@ public class PlayerArachnid : MonoBehaviour
                 if (isSameWallSide && Time.time < lastWallJumpTime + reStickCooldown) return;
 
                 isSticking = true;
+                AudioManager.Instance?.SFXmusic("WallStick");
                 if (animator != null) animator.SetBool("isSticking", true);
                 wallNormal = normal;
                 timeSticking = 0f;

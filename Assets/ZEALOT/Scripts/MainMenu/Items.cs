@@ -89,6 +89,8 @@ public class Items : MonoBehaviour
     {
         if (manager.ValidateItemPurchase(this))
         {
+            AudioManager.Instance?.SFXmusic("SuccessBought");
+
             if (itemData.MoneyText != null)
                 itemData.MoneyText.text = playerData.money + " $";
 
@@ -96,6 +98,7 @@ public class Items : MonoBehaviour
         }
         else
         {
+            AudioManager.Instance?.SFXmusic("FailedToBuy");
             ShowFailed();
         }
 

@@ -83,6 +83,7 @@ public class PlayerUseItems : MonoBehaviour
             case 6:  //checkpoint
                 break;
             case 7:
+                AudioManager.Instance?.SFXmusic("Heal");
                 StartCoroutine(HealthPot());
                 break;
             case 8: //jumpPad
@@ -111,6 +112,7 @@ public class PlayerUseItems : MonoBehaviour
     public void Shield()
     {
         playerData.shield = true;
+        AudioManager.Instance?.SFXmusic("ShieldActivate");
     }
     IEnumerator Monster()
     {

@@ -51,6 +51,7 @@ public class PlayerLockIn : MonoBehaviour
     {
         lastLockIn = Time.time;
         playerStats.currentState = PlayerStats.States.isLockedIn;
+        AudioManager.Instance?.SFXmusic("LockIn");
 
 
         if (playerData.health + playerData.lockInData.secondChance <= playerData.maxHealth)

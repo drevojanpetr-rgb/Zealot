@@ -90,6 +90,54 @@ MonoBehaviour:
   - name: Button
     Clip: {fileID: 8300000, guid: 11a3e5554d9f2384f88a5b9dd04e8d99, type: 3}
     volume: 1
+  - name: SuccessBought
+    Clip: {fileID: 8300000, guid: bdacf2432dadb1c48827f937ac9428bd, type: 3}
+    volume: 0.8
+  - name: FailedToBuy
+    Clip: {fileID: 8300000, guid: 9c763a67524e2e84a86f633650aaebb8, type: 3}
+    volume: 0.8
+  - name: GambleWin
+    Clip: {fileID: 8300000, guid: 5b5faf67ed7c4c042bbbcfad3563adc4, type: 3}
+    volume: 0.9
+  - name: ElectricDamage
+    Clip: {fileID: 8300000, guid: 9ad60667d478d3347bdaedfebf9b4182, type: 3}
+    volume: 0.85
+  - name: Wind
+    Clip: {fileID: 8300000, guid: 631d63dc9b4b64746a7fd719374b6753, type: 3}
+    volume: 0.6
+  - name: ShieldActivate
+    Clip: {fileID: 8300000, guid: 9d2e2591d29498b4494ff3d9791c2ebe, type: 3}
+    volume: 0.8
+  - name: ShieldBlock
+    Clip: {fileID: 8300000, guid: 70190649b05fb6b4385944f6fde015ee, type: 3}
+    volume: 0.85
+  - name: ShadowStepPlace
+    Clip: {fileID: 8300000, guid: c39cc875e5afd6f4092562d990cde940, type: 3}
+    volume: 0.85
+  - name: ShadowStepTeleport
+    Clip: {fileID: 8300000, guid: 6bbd070a6e95ff049a07480a6c2e89e7, type: 3}
+    volume: 0.9
+  - name: LockIn
+    Clip: {fileID: 8300000, guid: 2349c513183810147928287225da9b62, type: 3}
+    volume: 0.9
+  - name: WallStick
+    Clip: {fileID: 8300000, guid: 42835ceddbd0157468e4ae9dc95b172a, type: 3}
+    volume: 0.55
+  - name: WallJump
+    Clip: {fileID: 8300000, guid: 875d4fb40d14ba3428c753a151ea40f1, type: 3}
+    volume: 0.75
+  - name: Glide
+    Clip: {fileID: 8300000, guid: 245ab238db9f1c7429736bcc7a240e40, type: 3}
+    volume: 0.55
+  - name: Drink
+    Clip: {fileID: 8300000, guid: ebd9d0978fdd5324aa98c2997f7093ca, type: 3}
+    volume: 0.8
+  - name: Heal
+    Clip: {fileID: 8300000, guid: 36f91a6432fdeeb40936e1cbdd5a715a, type: 3}
+    volume: 0.8
+  - name: Overdrive
+    Clip: {fileID: 8300000, guid: 87e714031da3aaa46a7d638879682c51, type: 3}
+    volume: 0.85
   musicSource: {fileID: 19512409614329883}
   sfxSource: {fileID: 5521579333593147240}
   musicUserVolume: 1
