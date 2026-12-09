@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,11 +10,13 @@ public class AudioManager : MonoBehaviour
     public AudioSource musicSource, sfxSource;
     public float musicUserVolume = 1f;
     private Sounds currentMusic;
+    private readonly Dictionary<string, float> lastSfxTimes = new Dictionary<string, float>();
 
     private void Update()
     {
         if (currentMusic != null) musicSource.volume = musicUserVolume * currentMusic.volume;
     }
+
     private void Awake()
     {
         if (Instance == null)
@@ -67,15 +70,27 @@ public class AudioManager : MonoBehaviour
 
         musicSource.clip = s.Clip;
         musicSource.Play();
-        Debug.Log("Music: " + name + ", volume " + musicSource.volume + ", mute " + musicSource.mute + ", hraje " + musicSource.isPlaying);
     }
 
-    public void SFXmusic(string name)
+    public void SFXmusic(string name, float minInterval = 0f)
     {
+        if (minInterval > 0f && lastSfxTimes.TryGetValue(name, out float lastTime))
+        {
+            if (Time.unscaledTime - lastTime < minInterval) return;
+        }
+
         Sounds s = Array.Find(sfxsounds, x => x.name == name);
 
-        if (s == null) Debug.Log("Sound not found: " + name);
-        else sfxSource.PlayOneShot(s.Clip, s.volume);
+        if (s == null)
+        {
+            Debug.Log("Sound not found: " + name);
+            return;
+        }
+
+        if (s.Clip == null) return;
+
+        lastSfxTimes[name] = Time.unscaledTime;
+        sfxSource.PlayOneShot(s.Clip, s.volume);
     }
 
     public void MusicVolume(float volume)

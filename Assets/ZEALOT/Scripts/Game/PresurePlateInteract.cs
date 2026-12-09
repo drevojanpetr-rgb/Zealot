@@ -28,6 +28,7 @@ public class PresurePlateInteract : MonoBehaviour
         if(Time.time - LastTouchTime <= disabledDuration && !isDisabled)
         {
             isDisabled = true;
+            AudioManager.Instance?.SFXmusic("Doors", 0.25f);
             foreach (GameObject gate in GateBlocks)
             {
                 Debug.Log("Disabledd");
@@ -37,6 +38,7 @@ public class PresurePlateInteract : MonoBehaviour
         else if (Time.time - LastTouchTime > disabledDuration  && isDisabled)
         {
             isDisabled = false;
+            AudioManager.Instance?.SFXmusic("Doors", 0.25f);
             foreach (GameObject gate in GateBlocks)
             {
                 gate.SetActive(true);

@@ -24,6 +24,7 @@ public class Wind : MonoBehaviour
             Rigidbody2D rb = other.GetComponent<Rigidbody2D>();
             if (rb != null)
             {
+                AudioManager.Instance?.SFXmusic("Wind", 1.1f);
                 if (dir == 2 && rb.linearVelocity.x < speedCap)
                 {
                     rb.linearVelocity = new Vector2(rb.linearVelocity.x + speed, rb.linearVelocity.y);

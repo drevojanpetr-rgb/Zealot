@@ -1,4 +1,3 @@
-using UnityEditor;
 using UnityEngine;
 
 public class PlayerShadowStep : MonoBehaviour
@@ -18,13 +17,11 @@ public class PlayerShadowStep : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
 
-
         playerData.shadowStepData.hasSS = true;
     }
 
     void Update()
     {
-
         if (hasClone && Time.time - playerData.shadowStepData.lastSS >= playerData.shadowStepData.SSduration)
         {
             hasClone = false;
@@ -51,10 +48,11 @@ public class PlayerShadowStep : MonoBehaviour
                             if (playerStats.isGrounded)
                             {
                                 clonePosition = transform.position;
-                                hasClone = true; 
+                                hasClone = true;
                                 playerData.shadowStepData.hasSS = false;
                                 playerData.shadowStepData.lastSS = Time.time;
                                 spawnedClone = Instantiate(ShadowStepClone, transform.position, transform.rotation);
+                                AudioManager.Instance?.SFXmusic("ShadowStepPlace");
 
                                 Destroy(spawnedClone, playerData.shadowStepData.SSduration);
                             }
@@ -63,10 +61,10 @@ public class PlayerShadowStep : MonoBehaviour
                     else
                     {
                         transform.position = clonePosition;
-                        rb.linearVelocity = Vector2.zero; 
+                        rb.linearVelocity = Vector2.zero;
                         hasClone = false;
+                        AudioManager.Instance?.SFXmusic("ShadowStepTeleport");
                         Destroy(spawnedClone);
-                        
                     }
                 }
             }

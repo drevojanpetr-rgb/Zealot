@@ -29,6 +29,7 @@ public class PlayerLightFooted : MonoBehaviour
             if (Time.time - lastUsageTime < 1 || playerData.lightFootedData.lightFootedLeft > 1)
             {
                 isGliding = true;
+                AudioManager.Instance?.SFXmusic("Glide", 0.85f);
                 rb.linearVelocityY = -0.1f;
                 playerData.lightFootedData.lightFootedLeft -= Time.deltaTime;
                 Debug.Log("should be light");
