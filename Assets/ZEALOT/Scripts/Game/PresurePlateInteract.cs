@@ -7,7 +7,7 @@ public class PresurePlateInteract : MonoBehaviour
     [SerializeField]public GameObject[] GateBlocks;
     [SerializeField] public float disabledDuration;
 
-    private float LastTouchTime = -99999;
+    private float LastTouchTime = 0;
     private bool isDisabled = false;
     void Start()
     {
