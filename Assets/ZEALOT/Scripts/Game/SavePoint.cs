@@ -31,6 +31,7 @@ public class SavePoint : MonoBehaviour
             {
                 StartCoroutine(ShowSuccessPopup());
                 playerData.savePoint = player.position;
+                AudioManager.Instance?.SFXmusic("Save");
             }
         }
         else

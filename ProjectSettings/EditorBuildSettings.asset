@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/ZEALOT/Scenes/SkillTree.unity
     guid: b332d21bebc1fef4fac2105e016c1e41
   - enabled: 1
+    path: Assets/ZEALOT/Scenes/Tutorial.unity
+    guid: 9204525dec7b2ea4283d5df0ab80c6e4
+  - enabled: 1
     path: Assets/ZEALOT/Scenes/Shop.unity
     guid: e930781473ebd554cb685b3218a03d7f
   - enabled: 0
