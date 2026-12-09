@@ -5057,7 +5057,7 @@ GameObject:
   - component: {fileID: 905702805}
   - component: {fileID: 905702804}
   m_Layer: 0
-  m_Name: Flame
+  m_Name: FlameBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5152,12 +5152,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 905702803}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -24.7, y: -165.11, z: 0}
   m_LocalScale: {x: 1.938114, y: 1.4632454, z: 1.121}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1824816886}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &906047555
 PrefabInstance:
@@ -22765,6 +22765,7 @@ Transform:
   - {fileID: 1532264844}
   - {fileID: 369007764}
   - {fileID: 1983820646}
+  - {fileID: 905702806}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1834780984
@@ -42851,4 +42852,3 @@ SceneRoots:
   - {fileID: 1421779062}
   - {fileID: 465484785}
   - {fileID: 1554402536}
-  - {fileID: 905702806}
