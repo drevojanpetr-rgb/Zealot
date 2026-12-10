@@ -21,7 +21,7 @@ public class Dash : MonoBehaviour
     void Update()
     {
         // Dash
-        if (Input.GetKeyDown(playerData.keybinds.dashKey) && !CameraZoom.InputBlocked)
+        if (Input.GetKeyDown(playerData.keybinds.dashKey))
         {
             if (playerStats.currentState == PlayerStats.States.isFree)
             {

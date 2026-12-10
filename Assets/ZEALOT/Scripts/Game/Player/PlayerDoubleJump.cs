@@ -45,7 +45,6 @@ public class PlayerDoubleJump : MonoBehaviour
         }
 
         if (playerStats.currentState != PlayerStats.States.isFree) return;
-        if (CameraZoom.InputBlocked) return;
         if (playerMovement != null && playerMovement.IsWallJumpLocked) return;
 
         if (playerMovement != null && Time.time - playerMovement.LastJumpTime < 0.05f) return;

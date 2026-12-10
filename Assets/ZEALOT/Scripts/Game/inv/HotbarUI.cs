@@ -6,7 +6,7 @@ public class HotbarUI : MonoBehaviour
 {
     const float SlotSize = 80f;
     const float Gap = 6f;
-    const float MarginRight = 30f;
+    const float MarginRight = CoinUI.MarginRight + CoinUI.PanelWidth + 12f;
     const float MarginBottom = 30f;
 
     static readonly Key[] Keys =
