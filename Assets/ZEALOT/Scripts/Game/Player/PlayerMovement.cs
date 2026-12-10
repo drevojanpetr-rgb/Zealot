@@ -53,16 +53,11 @@ public class PlayerMovement : MonoBehaviour
 
         if (playerStats == null || playerStats.currentState != PlayerStats.States.isFree) return;
 
-        bool blocked = CameraZoom.InputBlocked;
-
         horizontalInput = 0f;
-        if (!blocked)
-        {
-            if ((playerData != null ? Input.GetKey(playerData.keybinds.leftKey) : Keyboard.current.aKey.isPressed) || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;
-            if ((playerData != null ? Input.GetKey(playerData.keybinds.rightKey) : Keyboard.current.dKey.isPressed) || Keyboard.current.rightArrowKey.isPressed) horizontalInput = 1f;
-        }
+        if ((playerData != null ? Input.GetKey(playerData.keybinds.leftKey) : Keyboard.current.aKey.isPressed) || Keyboard.current.leftArrowKey.isPressed) horizontalInput = -1f;
+        if ((playerData != null ? Input.GetKey(playerData.keybinds.rightKey) : Keyboard.current.dKey.isPressed) || Keyboard.current.rightArrowKey.isPressed) horizontalInput = 1f;
 
-        if (!blocked && (playerData != null ? Input.GetKeyDown(playerData.keybinds.jumpKey) : Keyboard.current.spaceKey.wasPressedThisFrame) && wallJumpLockTimer <= 0f)
+        if ((playerData != null ? Input.GetKeyDown(playerData.keybinds.jumpKey) : Keyboard.current.spaceKey.wasPressedThisFrame) && wallJumpLockTimer <= 0f)
         {
             if (playerStats.isGrounded)
             {

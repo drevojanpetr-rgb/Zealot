@@ -4248,8 +4248,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
     id: 29
-    name: Light Footed
-    desc: You can float and you take less fall damage
+    name: Zoom size
+    desc: You can see bigger proportion of the map
     requirementID: -1
     requiredSkillID: 28
     prices: 0a00000014000000190000001e00000023000000
@@ -6634,8 +6634,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Skills
   SkillData:
     id: 28
-    name: Light Footed
-    desc: You can float and you take less fall damage
+    name: 'Zoom '
+    desc: You can zoom out while mooving
     requirementID: -1
     requiredSkillID: -1
     prices: 0a000000

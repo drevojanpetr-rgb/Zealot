@@ -71,6 +71,13 @@ public class LightFootedData
 }
 
 [System.Serializable]
+public class ZoomData
+{
+    public bool moveWhileZoom = false;
+    public int zoomLevel = 0;
+}
+
+[System.Serializable]
 public class LockInData
 {
     public float secondChance = 10;
@@ -92,6 +99,11 @@ public class PlayerData : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        if (skillLevels == null || skillLevels.Length < 30)
+        {
+            System.Array.Resize(ref skillLevels, 30);
+        }
     }
 
     public Keybinds keybinds;
@@ -101,6 +113,7 @@ public class PlayerData : MonoBehaviour
     public ShadowStepData shadowStepData;
     public LightFootedData lightFootedData;
     public LockInData lockInData;
+    public ZoomData zoomData = new ZoomData();
 
     //----------------------------|PLAYER |----------------------------
     public Vector2 savePoint = new Vector2(-12, 9);
@@ -205,8 +218,10 @@ public class PlayerData : MonoBehaviour
                 maxUniqueItems = (short)value;
                 break;
             case 22:
+                zoomData.moveWhileZoom = value > 0f;
                 break;
             case 23:
+                zoomData.zoomLevel = (int)value;
                 break;
             case 24:
                 break;

@@ -3,8 +3,6 @@ using UnityEngine.InputSystem;
 
 public class CameraZoom : MonoBehaviour
 {
-    public const int MoveSkillId = 22;
-    public const int RangeSkillId = 23;
     const string ToggleKey = "set_zoom_toggle";
     static readonly float[] ZoomSizes = { 8f, 13f, 19f, 25f };
 
@@ -14,22 +12,6 @@ public class CameraZoom : MonoBehaviour
     public static void SetToggleMode(bool value)
     {
         PlayerPrefs.SetInt(ToggleKey, value ? 1 : 0);
-    }
-
-    public static bool InputBlocked
-    {
-        get
-        {
-            if (!Zooming) return false;
-            return SkillLevel(MoveSkillId) <= 0;
-        }
-    }
-
-    static int SkillLevel(int id)
-    {
-        var pd = PlayerData.Instance;
-        if (pd == null || pd.skillLevels == null || id >= pd.skillLevels.Length) return 0;
-        return pd.skillLevels[id];
     }
 
     [Range(0.01f, 0.2f)]
@@ -65,6 +47,41 @@ public class CameraZoom : MonoBehaviour
         return Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame;
     }
 
+    bool CanZoomWhileMoving()
+    {
+        PlayerData pd = PlayerData.Instance;
+        return pd != null && pd.zoomData != null && pd.zoomData.moveWhileZoom;
+    }
+
+    bool PlayerIsMoving()
+    {
+        PlayerStats ps = PlayerStats.Instance;
+        if (ps == null) return false;
+
+        if (!ps.isGrounded) return true;
+
+        if (ps.currentState == PlayerStats.States.isDashing ||
+            ps.currentState == PlayerStats.States.isSticking ||
+            ps.currentState == PlayerStats.States.isGrapling) return true;
+
+        PlayerData pd = PlayerData.Instance;
+        if (pd != null)
+        {
+            if (Input.GetKey(pd.keybinds.leftKey) || Input.GetKey(pd.keybinds.rightKey)) return true;
+        }
+        else if (Keyboard.current != null)
+        {
+            if (Keyboard.current.aKey.isPressed || Keyboard.current.dKey.isPressed) return true;
+        }
+
+        if (Keyboard.current != null)
+        {
+            if (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.rightArrowKey.isPressed) return true;
+        }
+
+        return false;
+    }
+
     void Update()
     {
         bool toggleMode = ToggleMode;
@@ -76,13 +93,16 @@ public class CameraZoom : MonoBehaviour
 
         if (Time.timeScale == 0f) return;
 
+        bool blockedByMovement = !CanZoomWhileMoving() && PlayerIsMoving();
+
         if (toggleMode)
         {
-            if (KeyDown()) Zooming = !Zooming;
+            if (blockedByMovement) Zooming = false;
+            else if (KeyDown()) Zooming = !Zooming;
         }
         else
         {
-            Zooming = KeyHeld();
+            Zooming = KeyHeld() && !blockedByMovement;
         }
     }
 
@@ -93,7 +113,10 @@ public class CameraZoom : MonoBehaviour
         float target = defaultSize;
         if (Zooming)
         {
-            int level = Mathf.Clamp(SkillLevel(RangeSkillId), 0, ZoomSizes.Length - 1);
+            int level = 0;
+            PlayerData pd = PlayerData.Instance;
+            if (pd != null && pd.zoomData != null) level = pd.zoomData.zoomLevel;
+            level = Mathf.Clamp(level, 0, ZoomSizes.Length - 1);
             target = ZoomSizes[level];
         }
 
